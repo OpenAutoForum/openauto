@@ -104,6 +104,10 @@ export NPM_CONFIG_USERCONFIG="$USERCONFIG"
 
 step "Setting package versions to ${VERSION} (restored on exit)"
 oa_stamp_versions "$ROOT" "$BACKUP" "$VERSION" "$USERCONFIG"
+# publishConfig.provenance is for npmjs CI; a local registry cannot attest it (restored with the backup).
+for p in "${PACKAGES[@]}"; do
+	(cd "$p" && npm pkg set publishConfig.provenance=false --userconfig "$USERCONFIG" >/dev/null)
+done
 
 step "Building"
 pnpm build
