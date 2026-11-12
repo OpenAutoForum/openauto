@@ -1,0 +1,2024 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Open Auto Domain Types",
+	"description": "Open Auto domain model types from spec §3.1 $defs. Generated from @openauto/standards Zod schemas. Shared types use $ref for deduplication.",
+	"$defs": {
+		"AddressType": {
+			"type": "string",
+			"enum": ["postal", "physical", "both"]
+		},
+		"AddressUseType": {
+			"type": "string",
+			"enum": ["home", "work", "billing", "shipping", "other"]
+		},
+		"BodyStyleType": {
+			"type": "string",
+			"enum": [
+				"COUPE",
+				"SEDAN",
+				"SPORTS",
+				"WAGON",
+				"HATCHBACK",
+				"CONVERTIBLE",
+				"CROSSOVER",
+				"LUXURY",
+				"SUV",
+				"MINI_VAN",
+				"TRUCK",
+				"COMMERCIAL_VAN",
+				"PASSENGER_VAN",
+				"CARGO_VAN",
+				"VAN",
+				"BIKE",
+				"SERVICE",
+				"DUMP",
+				"CONTRACTOR",
+				"SPORTBACK",
+				"OTHER",
+				"UNKNOWN"
+			]
+		},
+		"ContactMethodType": {
+			"type": "string",
+			"enum": ["phone", "email", "mail", "pager", "url", "sms", "other"]
+		},
+		"ContactUseType": {
+			"type": "string",
+			"enum": ["home", "work", "mobile", "other"]
+		},
+		"DayOfWeekType": {
+			"type": "string",
+			"enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+		},
+		"DealerServiceType": {
+			"type": "string",
+			"enum": ["SERVICE_CENTER", "SALES", "CATEGORY", "OEM"]
+		},
+		"DistanceUnit": {
+			"type": "string",
+			"enum": ["MILES", "KILOMETERS"]
+		},
+		"EngineType": {
+			"type": "string",
+			"enum": ["ICE", "ELECTRIC", "HYBRID", "OTHER"]
+		},
+		"FuelType": {
+			"type": "string",
+			"enum": [
+				"GASOLINE",
+				"FLEX",
+				"DIESEL",
+				"BIO_DIESEL",
+				"ETHANOL",
+				"ELECTRIC",
+				"HYDROGEN",
+				"NATURAL_GAS",
+				"PROPANE",
+				"OTHER"
+			],
+			"description": "STAR fuel type; FLEX is an [Open Auto extension] for gasoline/ethanol flexible-fuel vehicles in Brazil."
+		},
+		"InventoryStatusType": {
+			"type": "string",
+			"enum": [
+				"AVAILABLE",
+				"RESERVED",
+				"ON_HOLD",
+				"SALES_HOLD",
+				"PRE_SOLD",
+				"SERVICE_HOLD",
+				"RECALL_HOLD",
+				"IN_TRANSIT",
+				"RECEIVED",
+				"STOCKED_IN",
+				"ON_ORDER",
+				"PREPARATION",
+				"SOLD",
+				"WHOLESALE",
+				"ON_DEALER_LOT",
+				"ON_CENTRAL_LOT",
+				"ASSIGNED_BY_MANUFACTURER",
+				"DAMAGED",
+				"UNAVAILABLE",
+				"RETURNED",
+				"DISPOSAL",
+				"UNKNOWN"
+			]
+		},
+		"OdometerUnit": {
+			"type": "string",
+			"enum": ["mi", "km"]
+		},
+		"OptionTypes": {
+			"type": "string",
+			"enum": [
+				"PARTS",
+				"ACCESSORY",
+				"EQUIPMENT",
+				"PACKAGE_GOODS",
+				"SERVICE_PLAN",
+				"WARRANTY_PLAN",
+				"SUBSCRIPTION",
+				"SOFTWARE",
+				"OTHER"
+			]
+		},
+		"PriceType": {
+			"type": "string",
+			"enum": [
+				"MSRP",
+				"BASE_MSRP",
+				"TOTAL_MSRP",
+				"TOTAL_OPTION_MSRP",
+				"ADJUSTED_MSRP",
+				"DEALER_COST",
+				"TOTAL_DEALER_COST",
+				"RETAIL",
+				"WHOLESALE",
+				"LIST",
+				"NET_SALE",
+				"GROSS_SALE",
+				"DISCOUNT_TOTAL",
+				"REBATE_TOTAL",
+				"FEE_TOTAL",
+				"TAX_TOTAL",
+				"TRADE_IN_TOTAL",
+				"TRADE_IN_EQUITY_TOTAL",
+				"RESIDUAL_VALUE",
+				"FREIGHT_CHARGE",
+				"TOTAL",
+				"OTHER"
+			]
+		},
+		"ProductStateType": {
+			"type": "string",
+			"enum": [
+				"NEW",
+				"USED",
+				"REFURBISHED",
+				"CERTIFIED",
+				"DEMO",
+				"RENTAL",
+				"IN_TRANSIT",
+				"DISCONTINUED",
+				"ARCHIVED",
+				"CUSTOMER_OWNED",
+				"PARTNER_OWNED",
+				"THIRD_PARTY_OWNED",
+				"COMPANY_OWNED",
+				"UNKNOWN"
+			]
+		},
+		"ReminderPreference": {
+			"type": "string",
+			"enum": ["text", "email"]
+		},
+		"SortField": {
+			"type": "string",
+			"enum": ["DISTANCE", "PRICE_ASC", "PRICE_DESC", "MODEL_YEAR", "RELEVANCE"]
+		},
+		"VehicleHistoryEventType": {
+			"type": "string",
+			"enum": [
+				"OWNER_HISTORY",
+				"NEW_TITLE",
+				"SALE",
+				"MAJOR_ACCIDENT",
+				"MINOR_ACCIDENT",
+				"STRUCTURAL_DAMAGE",
+				"TOTAL_LOSS",
+				"MAINT_SERVICE",
+				"RECALL_SERVICE",
+				"REBUILD",
+				"ODOMETER_CHECK",
+				"ODOMETER_ROLLBACK",
+				"OTHER",
+				"UNKNOWN"
+			]
+		},
+		"WarrantyTermType": {
+			"type": "string",
+			"enum": [
+				"BASE_WARRANTY",
+				"EXTENDED_WARRANTY",
+				"SERVICE_CONTRACT",
+				"LIMITED_WARRANTY",
+				"MAINTENANCE_PLAN",
+				"OTHER"
+			]
+		},
+		"MetricValue": {
+			"type": "object",
+			"properties": {
+				"metricValueId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"value": {
+					"type": "number",
+					"description": "Numeric value. Open Auto uses number; STAR uses string."
+				},
+				"uom": {
+					"type": "string",
+					"description": "STAR NarrativeUomTypes enum value"
+				},
+				"codes": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "STAR classification codes"
+				},
+				"display": {
+					"type": "string",
+					"description": "[Open Auto extension] Pre-formatted string for consumer display, e.g. '12,500 mi'"
+				}
+			},
+			"required": ["value", "uom"],
+			"additionalProperties": false,
+			"description": "STAR sales_operations — MetricValue. Open Auto uses number for value (STAR uses string for interchange precision). display is an Open Auto extension for consumer-formatted output."
+		},
+		"Price": {
+			"type": "object",
+			"properties": {
+				"priceId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"value": {
+					"type": "number",
+					"description": "Numeric value. Open Auto uses number; STAR uses string."
+				},
+				"displayValue": {
+					"type": "string"
+				},
+				"currencyCode": {
+					"type": "string"
+				},
+				"priceDescription": {
+					"type": "string"
+				},
+				"priceTypes": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/PriceType"
+					}
+				},
+				"taxIncludedIndicator": {
+					"type": "boolean"
+				},
+				"locale": {
+					"type": "string"
+				}
+			},
+			"required": ["value", "displayValue", "currencyCode"],
+			"additionalProperties": false,
+			"description": "STAR sales_operations — Price. Open Auto uses number for value (STAR uses string for interchange precision)."
+		},
+		"PriceSummary": {
+			"type": "object",
+			"properties": {
+				"prices": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Price"
+					}
+				},
+				"locale": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — PriceSummary (system ids omitted)"
+		},
+		"PriceRange": {
+			"type": "object",
+			"properties": {
+				"min": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"currencyCode": {
+					"type": "string"
+				}
+			},
+			"required": ["min", "max", "currencyCode"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Price range bounds for inventory filtering."
+		},
+		"Name": {
+			"type": "object",
+			"properties": {
+				"firstName": {
+					"type": "string"
+				},
+				"lastName": {
+					"type": "string"
+				},
+				"prefix": {
+					"type": "string"
+				},
+				"suffix": {
+					"type": "string"
+				}
+			},
+			"required": ["firstName", "lastName"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Name. Note: STAR defines firstName and prefix as arrays; simplified to single strings for consumer context."
+		},
+		"ContactMethod": {
+			"type": "object",
+			"properties": {
+				"type": {
+					"$ref": "#/$defs/ContactMethodType"
+				},
+				"value": {
+					"type": "string"
+				},
+				"use": {
+					"$ref": "#/$defs/ContactUseType"
+				},
+				"rank": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"preferredContactTime": {
+					"type": "string"
+				},
+				"consent": {
+					"type": "boolean"
+				}
+			},
+			"required": ["type", "value"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — ContactMethod. Note: required fields are an Open Auto addition; STAR does not declare required."
+		},
+		"Communication": {
+			"type": "object",
+			"properties": {
+				"language": {
+					"type": "string"
+				},
+				"preferred": {
+					"type": "boolean"
+				}
+			},
+			"required": ["language"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Communication (language preferences)"
+		},
+		"Address": {
+			"type": "object",
+			"properties": {
+				"use": {
+					"$ref": "#/$defs/AddressUseType"
+				},
+				"type": {
+					"$ref": "#/$defs/AddressType"
+				},
+				"address": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"city": {
+					"type": "string"
+				},
+				"state": {
+					"type": "string"
+				},
+				"country": {
+					"type": "string"
+				},
+				"postalCode": {
+					"type": "string"
+				}
+			},
+			"required": ["address", "city", "state", "country", "postalCode"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Address"
+		},
+		"CustomerVehicle": {
+			"type": "object",
+			"properties": {
+				"vehicleKey": {
+					"type": "string"
+				},
+				"vin": {
+					"type": "string"
+				},
+				"make": {
+					"type": "string"
+				},
+				"model": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "string"
+				},
+				"trim": {
+					"type": "string"
+				},
+				"color": {
+					"type": "string"
+				},
+				"isPrimary": {
+					"type": "boolean"
+				},
+				"odometer": {
+					"$ref": "#/$defs/MetricValue"
+				},
+				"stockImage": {
+					"type": "string",
+					"format": "uri"
+				}
+			},
+			"required": ["vehicleKey", "vin", "make", "model", "modelYear", "isPrimary"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Customer-facing vehicle view combining STAR VehicleIdentifier fields with isPrimary flag."
+		},
+		"AppointmentCustomer": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"$ref": "#/$defs/Name"
+				},
+				"contactMethod": {
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/ContactMethod"
+					}
+				},
+				"address": {
+					"$ref": "#/$defs/Address"
+				},
+				"emailDeclined": {
+					"type": "boolean"
+				},
+				"communication": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Communication"
+					}
+				}
+			},
+			"required": ["name", "contactMethod"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Input variant of Customer for appointment requests. STAR uses Customer for both; identifier is server-assigned so not required on input."
+		},
+		"Customer": {
+			"type": "object",
+			"properties": {
+				"identifier": {
+					"type": "string",
+					"description": "STAR customer identifier (server-assigned)"
+				},
+				"name": {
+					"$ref": "#/$defs/Name"
+				},
+				"address": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Address"
+					}
+				},
+				"contactMethod": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/ContactMethod"
+					}
+				},
+				"emailDeclined": {
+					"type": "boolean"
+				},
+				"phoneDeclined": {
+					"type": "boolean"
+				},
+				"communication": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Communication"
+					}
+				},
+				"preferredDealerId": {
+					"type": "string",
+					"description": "[Open Auto extension] Not in STAR. Sourced from OEM customer profile."
+				},
+				"timezone": {
+					"type": "string",
+					"description": "[Open Auto extension] Not in STAR. IANA timezone for localized scheduling."
+				}
+			},
+			"required": ["identifier", "name"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Customer. Open Auto extensions noted."
+		},
+		"ColorDetail": {
+			"type": "object",
+			"properties": {
+				"colorDetailId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"colorCode": {
+					"type": "string"
+				},
+				"descColor": {
+					"type": "string"
+				},
+				"oemName": {
+					"type": "string"
+				},
+				"marketingName": {
+					"type": "string"
+				},
+				"dealerColor": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — ColorDetail"
+		},
+		"FilterFacet": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "string"
+				},
+				"name": {
+					"type": "string"
+				},
+				"count": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				}
+			},
+			"required": ["id", "name", "count"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Search facet for inventory filtering."
+		},
+		"VehicleIdentifier": {
+			"type": "object",
+			"properties": {
+				"vehicleIdentifierId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"vin": {
+					"type": "string"
+				},
+				"stockNumber": {
+					"type": "string"
+				},
+				"make": {
+					"type": "string"
+				},
+				"model": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "string"
+				},
+				"trim": {
+					"type": "string"
+				},
+				"modelCode": {
+					"type": "string"
+				},
+				"oemModelCode": {
+					"type": "string"
+				},
+				"brand": {
+					"type": "string"
+				},
+				"oemName": {
+					"type": "string"
+				},
+				"modelDescription": {
+					"type": "string"
+				},
+				"odometer": {
+					"$ref": "#/$defs/MetricValue"
+				}
+			},
+			"required": ["vin", "stockNumber", "make", "model", "modelYear"],
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleIdentifier (system key fields omitted)"
+		},
+		"VehicleSpecification": {
+			"type": "object",
+			"properties": {
+				"bodyStyle": {
+					"type": "string"
+				},
+				"vehicleBodyStyleType": {
+					"$ref": "#/$defs/BodyStyleType"
+				},
+				"doorsCount": {
+					"type": "string"
+				},
+				"driveTrain": {
+					"type": "string"
+				},
+				"transmission": {
+					"type": "string"
+				},
+				"engineTypeDescription": {
+					"type": "string"
+				},
+				"engineType": {
+					"$ref": "#/$defs/EngineType"
+				},
+				"fuelType": {
+					"$ref": "#/$defs/FuelType"
+				},
+				"marketingDescription": {
+					"type": "string"
+				},
+				"vehicleFuelCapacity": {
+					"type": "string"
+				},
+				"powerTrain": {
+					"type": "string"
+				},
+				"horsePower": {
+					"type": "string"
+				},
+				"torque": {
+					"type": "string"
+				},
+				"cylinderCount": {
+					"type": "string"
+				},
+				"seatingCapacity": {
+					"type": "string"
+				},
+				"wheelBase": {
+					"type": "string"
+				},
+				"grossVehicleWeight": {
+					"$ref": "#/$defs/MetricValue"
+				},
+				"towingCapacity": {
+					"$ref": "#/$defs/MetricValue"
+				},
+				"exteriorColor": {
+					"$ref": "#/$defs/ColorDetail"
+				},
+				"interiorColor": {
+					"$ref": "#/$defs/ColorDetail"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleSpecification. Consumer-relevant subset with flat, typed fields designed for direct cross-vehicle comparison. Commercial vehicle fields omitted."
+		},
+		"VehicleOption": {
+			"type": "object",
+			"properties": {
+				"vehicleOptionId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"optionName": {
+					"type": "string"
+				},
+				"optionLongName": {
+					"type": "string"
+				},
+				"optionCode": {
+					"type": "string"
+				},
+				"optionType": {
+					"$ref": "#/$defs/OptionTypes"
+				},
+				"manufacturerName": {
+					"type": "string"
+				},
+				"shortDescription": {
+					"type": "string"
+				},
+				"priceSummary": {
+					"$ref": "#/$defs/PriceSummary"
+				}
+			},
+			"required": ["optionName"],
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleOption"
+		},
+		"Efficiency": {
+			"type": "object",
+			"properties": {
+				"city": {
+					"type": "string"
+				},
+				"highway": {
+					"type": "string"
+				},
+				"combined": {
+					"type": "string"
+				},
+				"unit": {
+					"type": "string",
+					"description": "[Open Auto extension] Unit of measurement"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — Efficiency. unit is [Open Auto extension]."
+		},
+		"VehicleEconomy": {
+			"type": "object",
+			"properties": {
+				"vehicleEconomyId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"fuelType": {
+					"$ref": "#/$defs/FuelType"
+				},
+				"efficiency": {
+					"$ref": "#/$defs/Efficiency"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleEconomy"
+		},
+		"VehiclePriceSummary": {
+			"type": "object",
+			"properties": {
+				"vehiclePriceSummaryId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"vehiclePriceName": {
+					"type": "string"
+				},
+				"price": {
+					"$ref": "#/$defs/Price"
+				},
+				"priceCode": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehiclePriceSummary (dealer-facing flags omitted)"
+		},
+		"VehicleMedia": {
+			"type": "object",
+			"properties": {
+				"mediaId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"vehicleMediaKey": {
+					"type": "string"
+				},
+				"mediaHref": {
+					"type": "string",
+					"format": "uri"
+				},
+				"mediaName": {
+					"type": "string"
+				}
+			},
+			"required": ["vehicleMediaKey", "mediaHref"],
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleMedia"
+		},
+		"Warranty": {
+			"type": "object",
+			"properties": {
+				"warrantyId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"warrantyKey": {
+					"type": "string"
+				},
+				"warrantyType": {
+					"$ref": "#/$defs/WarrantyTermType"
+				},
+				"description": {
+					"type": "string"
+				},
+				"expirationDate": {
+					"type": "string"
+				},
+				"endMileage": {
+					"type": "string"
+				}
+			},
+			"required": ["warrantyKey"],
+			"additionalProperties": false,
+			"description": "[Open Auto projection] Consumer-facing subset of STAR sales_operations Warranty. STAR defines nested warrantyCoverages[] and warrantyTerms[]."
+		},
+		"VehicleEvent": {
+			"type": "object",
+			"properties": {
+				"vehicleEventId": {
+					"type": "string",
+					"description": "STAR system identifier. Optional in consumer context."
+				},
+				"vehicleEventType": {
+					"$ref": "#/$defs/VehicleHistoryEventType"
+				},
+				"eventSource": {
+					"type": "string"
+				},
+				"eventDetail": {
+					"type": "string"
+				},
+				"occurrenceDateTime": {
+					"type": "string"
+				},
+				"odometer": {
+					"$ref": "#/$defs/MetricValue"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR sales_operations — VehicleEvent (consumer-relevant subset)"
+		},
+		"InventorySearchResult": {
+			"type": "object",
+			"properties": {
+				"vehicleKey": {
+					"type": "string"
+				},
+				"vin": {
+					"type": "string"
+				},
+				"stockNumber": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "string"
+				},
+				"make": {
+					"type": "string"
+				},
+				"model": {
+					"type": "string"
+				},
+				"trim": {
+					"type": "string"
+				},
+				"productState": {
+					"$ref": "#/$defs/ProductStateType"
+				},
+				"inventoryStatus": {
+					"$ref": "#/$defs/InventoryStatusType"
+				},
+				"odometer": {
+					"$ref": "#/$defs/MetricValue"
+				},
+				"driveTrain": {
+					"type": "string"
+				},
+				"transmission": {
+					"type": "string"
+				},
+				"engineTypeDescription": {
+					"type": "string"
+				},
+				"fuelType": {
+					"$ref": "#/$defs/FuelType"
+				},
+				"exteriorColor": {
+					"$ref": "#/$defs/ColorDetail"
+				},
+				"interiorColor": {
+					"$ref": "#/$defs/ColorDetail"
+				},
+				"price": {
+					"$ref": "#/$defs/PriceSummary"
+				},
+				"primaryImageHref": {
+					"type": "string",
+					"format": "uri"
+				},
+				"imageHrefs": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"format": "uri"
+					}
+				},
+				"dealer": {
+					"$ref": "#/$defs/Dealer"
+				},
+				"bodyStyle": {
+					"type": "string",
+					"description": "[Open Auto extension] Body style for filtering and card display, e.g. SUV, Sedan, Wagon."
+				},
+				"features": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "[Open Auto extension] Notable equipment and feature keywords for search and display."
+				},
+				"availableDate": {
+					"type": "string"
+				},
+				"highlights": {
+					"maxItems": 12,
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/InventoryHighlight"
+					}
+				}
+			},
+			"required": [
+				"vehicleKey",
+				"stockNumber",
+				"modelYear",
+				"make",
+				"model",
+				"trim",
+				"productState",
+				"inventoryStatus"
+			],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Composite projection of STAR Vehicle fields for search result card rendering."
+		},
+		"InventoryHighlight": {
+			"type": "object",
+			"properties": {
+				"code": {
+					"type": "string",
+					"maxLength": 80,
+					"pattern": "^[A-Z][A-Z0-9_]*(?::[A-Z][A-Z0-9_]*)?$"
+				},
+				"label": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 80,
+					"pattern": "\\S"
+				},
+				"labelLocale": {
+					"type": "string",
+					"minLength": 2,
+					"maxLength": 35
+				},
+				"labelOverride": {
+					"description": "[Open Auto extension] Preserve an explicitly configured client label instead of a built-in code translation.",
+					"type": "boolean"
+				},
+				"category": {
+					"type": "string",
+					"enum": ["COMMERCIAL", "CERTIFICATION", "POWERTRAIN"]
+				},
+				"source": {
+					"$ref": "#/$defs/InventoryHighlightSource"
+				},
+				"priceChange": {
+					"$ref": "#/$defs/InventoryPriceChange"
+				}
+			},
+			"required": ["code", "label", "labelLocale", "category", "source"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Evidence-backed listing highlight. Codes may use a client namespace; ordering is resolved by the server."
+		},
+		"InventoryHighlightSource": {
+			"type": "object",
+			"properties": {
+				"kind": {
+					"type": "string",
+					"enum": ["PROVIDER", "RULE", "DEMO"]
+				},
+				"sourceId": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 120
+				},
+				"ruleVersion": {
+					"type": "string",
+					"maxLength": 80
+				},
+				"observedAt": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+				},
+				"snapshotDate": {
+					"type": "string",
+					"format": "date",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+				},
+				"expiresAt": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+				}
+			},
+			"required": ["kind", "sourceId"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Provenance of a listing highlight. DEMO identifies simulated merchandising, never a provider claim."
+		},
+		"InventoryPriceChange": {
+			"type": "object",
+			"properties": {
+				"currentPrice": {
+					"$ref": "#/$defs/Price"
+				},
+				"previousPrice": {
+					"$ref": "#/$defs/Price"
+				},
+				"comparisonBasis": {
+					"type": "string",
+					"enum": ["LISTING_PRICE", "LISTING_PRICE_WITH_FEES"]
+				},
+				"changedAt": {
+					"type": "string",
+					"format": "date-time",
+					"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+				}
+			},
+			"required": ["currentPrice", "previousPrice", "comparisonBasis"],
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Comparable current and previous listing prices. Does not replace the current asking price."
+		},
+		"AppliedFilters": {
+			"type": "object",
+			"properties": {
+				"models": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"modelYears": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"trims": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"bodyStyles": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/BodyStyleType"
+					}
+				},
+				"fuelTypes": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/FuelType"
+					}
+				},
+				"driveTrains": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"transmissions": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"exteriorColors": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"interiorColors": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"productStates": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/ProductStateType"
+					}
+				},
+				"inventoryStatuses": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/InventoryStatusType"
+					}
+				},
+				"makes": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"minPrice": {
+					"type": "number"
+				},
+				"maxPrice": {
+					"type": "number"
+				},
+				"postalCode": {
+					"type": "string"
+				},
+				"maxDistance": {
+					"type": "number"
+				}
+			},
+			"additionalProperties": false,
+			"description": "[Open Auto extension] Echo of applied search filters for UI state management."
+		},
+		"Discount": {
+			"type": "object",
+			"properties": {
+				"code": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				},
+				"price": {
+					"type": "number"
+				}
+			},
+			"required": ["code"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Discount"
+		},
+		"Operation": {
+			"type": "object",
+			"properties": {
+				"opCodeID": {
+					"type": "string",
+					"description": "Service operation code ID, e.g. \"SVC-001\""
+				},
+				"opCodeDescription": {
+					"type": "string"
+				},
+				"customerComments": {
+					"type": "string"
+				},
+				"serviceOperationsDescription": {
+					"type": "string"
+				},
+				"package": {
+					"type": "string"
+				},
+				"maintenance": {
+					"type": "boolean"
+				},
+				"validation": {
+					"type": "boolean"
+				},
+				"price": {
+					"type": "number",
+					"description": "Bare number per STAR service spec"
+				},
+				"laborHours": {
+					"type": "number"
+				},
+				"discounts": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Discount"
+					}
+				}
+			},
+			"required": ["opCodeID"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Operation"
+		},
+		"Advisor": {
+			"type": "object",
+			"properties": {
+				"advisorId": {
+					"type": "string"
+				},
+				"name": {
+					"type": "string"
+				},
+				"jobTitle": {
+					"type": "string"
+				},
+				"email": {
+					"type": "string",
+					"format": "email",
+					"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+				},
+				"imageUrl": {
+					"type": "string",
+					"format": "uri"
+				}
+			},
+			"required": ["advisorId"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Advisor"
+		},
+		"TransportationOption": {
+			"type": "object",
+			"properties": {
+				"code": {
+					"type": "string"
+				},
+				"name": {
+					"type": "string"
+				},
+				"isValet": {
+					"type": "boolean"
+				},
+				"isLoanerAvailable": {
+					"type": "boolean"
+				},
+				"enabled": {
+					"type": "boolean"
+				},
+				"comments": {
+					"type": "string"
+				}
+			},
+			"required": ["code", "name"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — TransportationOption"
+		},
+		"HoursOfOperation": {
+			"type": "object",
+			"properties": {
+				"availabilityStartTime": {
+					"type": "string"
+				},
+				"availabilityEndTime": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — HoursOfOperation"
+		},
+		"TimeSlot": {
+			"type": "object",
+			"properties": {
+				"time": {
+					"type": "string"
+				},
+				"isOpen": {
+					"type": "boolean"
+				}
+			},
+			"required": ["time", "isOpen"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — TimeSlot"
+		},
+		"DayOfWeek": {
+			"type": "object",
+			"properties": {
+				"calendarDate": {
+					"type": "string"
+				},
+				"dayOfWeek": {
+					"$ref": "#/$defs/DayOfWeekType"
+				},
+				"isOpen": {
+					"type": "boolean"
+				},
+				"isToday": {
+					"type": "boolean"
+				},
+				"hoursOfOperation": {
+					"$ref": "#/$defs/HoursOfOperation"
+				},
+				"timeslots": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/TimeSlot"
+					}
+				}
+			},
+			"required": ["calendarDate", "dayOfWeek", "isOpen"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — DayOfWeek"
+		},
+		"AppointmentTimeSlots": {
+			"type": "object",
+			"properties": {
+				"dealerDetails": {
+					"$ref": "#/$defs/Dealer"
+				},
+				"availableTimeslots": {
+					"type": "object",
+					"properties": {
+						"days": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/DayOfWeek"
+							}
+						}
+					},
+					"required": ["days"],
+					"additionalProperties": false
+				}
+			},
+			"required": ["availableTimeslots"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — AppointmentTimeSlots response"
+		},
+		"Transport": {
+			"type": "object",
+			"properties": {
+				"code": {
+					"type": "string"
+				},
+				"name": {
+					"type": "string"
+				},
+				"comments": {
+					"type": "string"
+				},
+				"preferences": {
+					"type": "object",
+					"properties": {
+						"isValetRequired": {
+							"type": "boolean"
+						},
+						"isLoanerRequired": {
+							"type": "boolean"
+						},
+						"isPickupRequired": {
+							"type": "boolean"
+						},
+						"isDropoffRequired": {
+							"type": "boolean"
+						},
+						"reminders": {
+							"$ref": "#/$defs/ReminderPreference"
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"required": ["code"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Transport (used in AppointmentRequest)"
+		},
+		"Appointment": {
+			"type": "object",
+			"properties": {
+				"appointmentId": {
+					"type": "string"
+				},
+				"dealerId": {
+					"type": "string"
+				},
+				"dealerName": {
+					"type": "string",
+					"description": "[Open Auto extension] Resolved from dealer data. Not in STAR appointment response."
+				},
+				"appointmentDate": {
+					"type": "string"
+				},
+				"appointmentTime": {
+					"type": "string"
+				},
+				"appointmentTimezone": {
+					"type": "string"
+				},
+				"vin": {
+					"type": "string",
+					"description": "[Open Auto simplification] STAR nests as vehicle: Vehicle. Flattened for consumer context."
+				},
+				"customer": {
+					"$ref": "#/$defs/Customer"
+				},
+				"serviceOperations": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Operation"
+					}
+				},
+				"transport": {
+					"$ref": "#/$defs/Transport"
+				},
+				"advisor": {
+					"$ref": "#/$defs/Advisor"
+				},
+				"pickUpAddress": {
+					"$ref": "#/$defs/Address"
+				},
+				"dropOffAddress": {
+					"$ref": "#/$defs/Address"
+				},
+				"additionalComments": {
+					"type": "string"
+				},
+				"estimatedTotal": {
+					"description": "[Open Auto extension] Computed from service operation prices. Not in STAR appointment response.",
+					"$ref": "#/$defs/Price"
+				},
+				"estimatedDuration": {
+					"type": "object",
+					"properties": {
+						"hours": {
+							"type": "number"
+						},
+						"displayText": {
+							"type": "string"
+						}
+					},
+					"required": ["hours"],
+					"additionalProperties": false,
+					"description": "[Open Auto extension] Computed from service operation labor hours. Not in STAR appointment response."
+				},
+				"status": {
+					"type": "string",
+					"enum": ["SCHEDULED", "CANCELLED"],
+					"description": "[Open Auto extension] Appointment lifecycle status. Not in STAR appointment response."
+				},
+				"confirmationNumber": {
+					"type": "string",
+					"description": "[Open Auto extension] Human-readable confirmation code (CONF-{uuid}). Not in STAR appointment response."
+				}
+			},
+			"required": ["appointmentId", "dealerId", "appointmentDate", "appointmentTime", "vin"],
+			"additionalProperties": false,
+			"description": "STAR Service Booking API — Appointment response. Open Auto extensions noted. Note: STAR nests vehicle as Vehicle object; simplified to vin string for consumer context."
+		},
+		"AppointmentUpdates": {
+			"type": "object",
+			"properties": {
+				"appointmentDate": {
+					"type": "string"
+				},
+				"appointmentTime": {
+					"type": "string"
+				},
+				"serviceOperations": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/Operation"
+					}
+				},
+				"transport": {
+					"$ref": "#/$defs/Transport"
+				},
+				"advisor": {
+					"$ref": "#/$defs/Advisor"
+				},
+				"additionalComments": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false,
+			"description": "[Open Auto type] Partial update payload for an existing appointment."
+		},
+		"AppointmentVehicle": {
+			"type": "object",
+			"properties": {
+				"vin": {
+					"type": "string",
+					"minLength": 17,
+					"maxLength": 17
+				},
+				"year": {
+					"type": "string"
+				},
+				"make": {
+					"type": "string"
+				},
+				"modelName": {
+					"type": "string"
+				},
+				"odometer": {
+					"type": "object",
+					"properties": {
+						"value": {
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						},
+						"uom": {
+							"$ref": "#/$defs/OdometerUnit"
+						}
+					},
+					"required": ["value", "uom"],
+					"additionalProperties": false
+				}
+			},
+			"required": ["vin"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Input variant of Vehicle for appointment requests. Simplified from STAR Vehicle."
+		},
+		"CapabilityEntry": {
+			"type": "object",
+			"properties": {
+				"resource": {
+					"type": "string",
+					"description": "Resource domain identifier, e.g. \"vehicle_catalog\"."
+				},
+				"description": {
+					"type": "string",
+					"description": "Human-readable description of what this capability covers."
+				},
+				"tools": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "MCP tool names that back this capability."
+				}
+			},
+			"required": ["resource", "description", "tools"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] A single resource capability — its domain, description, and backing tools."
+		},
+		"MakeType": {
+			"type": "string",
+			"minLength": 1,
+			"description": "[Open Auto type] Vehicle make identifier. Any non-empty make name is accepted (e.g. \"Example Motors\")."
+		},
+		"ComparisonCategoryType": {
+			"type": "string",
+			"enum": [
+				"general",
+				"engine",
+				"transmission",
+				"fuelEconomy",
+				"hybrid",
+				"dimensions",
+				"safety",
+				"comfort",
+				"interior",
+				"exterior",
+				"infotainment",
+				"suspension",
+				"warranty",
+				"pricing"
+			],
+			"description": "[Open Auto type] Vehicle feature categories for comparison. camelCase slugs normalized from provider display names (e.g. \"Comfort & Convenience\" → comfort). Used for focusCategories input on compare_products and as category identifiers in comparison responses."
+		},
+		"ProductModel": {
+			"type": "object",
+			"properties": {
+				"make": {
+					"$ref": "#/$defs/MakeType"
+				},
+				"modelName": {
+					"type": "string",
+					"description": "Display name e.g. \"Model A\"."
+				},
+				"urlModelName": {
+					"type": "string",
+					"description": "URL-safe model slug. Returned for reference; not used as input to other Open Auto tools."
+				},
+				"modelYears": {
+					"type": "array",
+					"items": {
+						"type": "number"
+					},
+					"description": "Available model years, ascending. Aggregated from provider data."
+				},
+				"bodyStyles": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/BodyStyleType"
+					},
+					"description": "Available body styles. Server normalizes provider values to BodyStyleType enum."
+				},
+				"minMSRP": {
+					"type": "number",
+					"description": "Starting MSRP across all trims."
+				},
+				"maxMSRP": {
+					"description": "[ENRICHED] Highest MSRP across all trims. Requires fetching version-level data.",
+					"type": "number"
+				},
+				"engineTypes": {
+					"description": "[ENRICHED] Available engine types (ICE, HYBRID, ELECTRIC). Requires aggregating from version-level features. Included despite enrichment cost because the scenario \"what are the hybrid or electric options\" must resolve in a single search_products call.",
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/EngineType"
+					}
+				},
+				"fuelTypes": {
+					"description": "[ENRICHED] Available fuel types. Same sourcing as engineTypes.",
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/FuelType"
+					}
+				},
+				"modelOverview": {
+					"description": "Editorial description of the model.",
+					"type": "string"
+				}
+			},
+			"required": ["make", "modelName", "urlModelName", "modelYears", "bodyStyles", "minMSRP"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Model-level catalog entry. Core fields sourced from vehicle data provider; enriched fields require server-side aggregation from version-level data. Server aggregates provider rows (one per model+year+bodyStyle) into a single ProductModel per model."
+		},
+		"ProductTrim": {
+			"type": "object",
+			"properties": {
+				"vehicleId": {
+					"type": "string",
+					"description": "15-digit integer serialized as string to prevent JSON precision loss in JavaScript. Primary input for compare_products. Mutable — changes on order guide refresh."
+				},
+				"uid": {
+					"type": "string",
+					"description": "Stable vehicle identifier across order guide releases. For persistent mapping only, not used in API calls."
+				},
+				"make": {
+					"$ref": "#/$defs/MakeType"
+				},
+				"modelName": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"trimName": {
+					"type": "string"
+				},
+				"versionName": {
+					"type": "string"
+				},
+				"msrp": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"invoice": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"delivery": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"drivenWheels": {
+					"type": "string"
+				},
+				"transmissionType": {
+					"type": "string"
+				},
+				"fuelEconCity": {
+					"description": "City fuel economy. String type to accommodate formatted values.",
+					"type": "string"
+				},
+				"fuelEconHwy": {
+					"type": "string"
+				},
+				"numberOfDoors": {
+					"description": "Provider types door count as string.",
+					"type": "string"
+				},
+				"bodyStyleName": {
+					"type": "string"
+				},
+				"imageUrl": {
+					"description": "Full S3 URL.",
+					"type": "string",
+					"format": "uri"
+				},
+				"headerDescription": {
+					"type": "string"
+				}
+			},
+			"required": ["vehicleId", "uid", "make", "modelName", "modelYear", "trimName", "versionName", "msrp"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Trim-level entry from vehicle data provider. Provides vehicleId for compare_products input."
+		},
+		"ComparisonBadge": {
+			"type": "object",
+			"properties": {
+				"vehicleId": {
+					"type": "string"
+				},
+				"label": {
+					"type": "string",
+					"maxLength": 30,
+					"description": "3–5 word positioning label, preferably starting with \"Best for\" (e.g. \"Best for families\"). Highlights vehicle's primary strength relative to user needs."
+				}
+			},
+			"required": ["vehicleId", "label"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] LLM-generated vehicle positioning label. Input to compare_products, passed through by server to structuredContent for widget rendering. Server performs no intelligence on this value."
+		},
+		"ComparisonFeatureValue": {
+			"type": "object",
+			"properties": {
+				"vehicleId": {
+					"type": "string"
+				},
+				"content": {
+					"type": "string"
+				}
+			},
+			"required": ["vehicleId", "content"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] A single vehicle's value for a comparison feature."
+		},
+		"ComparisonFeature": {
+			"type": "object",
+			"properties": {
+				"feature": {
+					"type": "string",
+					"description": "Feature name e.g. \"Horsepower\", \"Seating capacity\"."
+				},
+				"values": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/ComparisonFeatureValue"
+					},
+					"description": "One entry per vehicle, in same order as structuredContent.vehicles[]."
+				}
+			},
+			"required": ["feature", "values"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Single feature row in a comparison. Symmetric — no privileged vehicle."
+		},
+		"ComparisonCategory": {
+			"type": "object",
+			"properties": {
+				"categoryId": {
+					"type": "string",
+					"description": "Data provider category identifier."
+				},
+				"category": {
+					"$ref": "#/$defs/ComparisonCategoryType"
+				},
+				"features": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/ComparisonFeature"
+					}
+				}
+			},
+			"required": ["categoryId", "category", "features"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Feature category in a vehicle comparison. The 13 canonical categories defined in ComparisonCategoryType are the complete contract — the server normalizes provider values to this set."
+		},
+		"ComparisonVehicle": {
+			"type": "object",
+			"properties": {
+				"vehicleId": {
+					"type": "string"
+				},
+				"make": {
+					"$ref": "#/$defs/MakeType"
+				},
+				"model": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"trimName": {
+					"type": "string"
+				},
+				"versionName": {
+					"description": "Full version name (e.g. \"Touring 2.0T AWD\").",
+					"type": "string"
+				},
+				"msrp": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"invoice": {
+					"description": "Dealer invoice price.",
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"imageUrl": {
+					"type": "string",
+					"format": "uri"
+				},
+				"badge": {
+					"description": "LLM-generated positioning label passed through from compare_products input badges[]. Omitted if not provided.",
+					"type": "string"
+				}
+			},
+			"required": ["vehicleId", "make", "model", "modelYear", "trimName", "msrp"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Vehicle card data for the comparison widget. Assembled by server from version data + LLM-provided badge passthrough."
+		},
+		"VehicleStateSignalType": {
+			"type": "string",
+			"enum": [
+				"oil-life-low",
+				"oil-level-low",
+				"brake-fluid-low",
+				"brake-pad-wear",
+				"tire-pressure-low",
+				"battery-voltage-low",
+				"hv-battery-health-low",
+				"mileage-interval-due",
+				"time-interval-due",
+				"engine-air-filter-due",
+				"cabin-air-filter-due",
+				"dtc-active",
+				"dtc-pending"
+			],
+			"description": "[Open Auto type] Vehicle state signal types inspired by COVESA VSS v6.0. Simplified kebab-case identifiers."
+		},
+		"VehicleStateSignal": {
+			"type": "object",
+			"properties": {
+				"signal": {
+					"$ref": "#/$defs/VehicleStateSignalType"
+				},
+				"severity": {
+					"type": "string",
+					"enum": ["critical", "warning", "info"]
+				},
+				"currentValue": {
+					"type": "string"
+				},
+				"threshold": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				}
+			},
+			"required": ["signal", "severity", "currentValue", "description"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Single vehicle state signal from the telematics platform. Reports conditions, not service recommendations."
+		},
+		"TelematicsAlert": {
+			"type": "object",
+			"properties": {
+				"code": {
+					"type": "string"
+				},
+				"severity": {
+					"type": "string",
+					"enum": ["info", "warning", "critical"]
+				},
+				"message": {
+					"type": "string"
+				},
+				"vehicleStateSignals": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/VehicleStateSignal"
+					}
+				}
+			},
+			"required": ["code", "severity", "message", "vehicleStateSignals"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Telematics alert grouping related vehicle state signals."
+		},
+		"TelematicsStatus": {
+			"type": "object",
+			"properties": {
+				"vin": {
+					"type": "string"
+				},
+				"serviceDue": {
+					"type": "boolean"
+				},
+				"nextServiceMileage": {
+					"type": "number"
+				},
+				"nextServiceDate": {
+					"type": "string"
+				},
+				"currentMileage": {
+					"type": "number"
+				},
+				"lastServiceDate": {
+					"type": ["string", "null"]
+				},
+				"lastServiceMileage": {
+					"type": ["number", "null"]
+				},
+				"alerts": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/TelematicsAlert"
+					}
+				}
+			},
+			"required": [
+				"vin",
+				"serviceDue",
+				"nextServiceMileage",
+				"nextServiceDate",
+				"currentMileage",
+				"lastServiceDate",
+				"lastServiceMileage",
+				"alerts"
+			],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Overall telematics status for a vehicle including service due state and alerts."
+		},
+		"Position": {
+			"type": "object",
+			"properties": {
+				"latitude": {
+					"type": "number",
+					"description": "Open Auto uses number for client agent compatibility"
+				},
+				"longitude": {
+					"type": "number",
+					"description": "Open Auto uses number for client agent compatibility"
+				}
+			},
+			"required": ["latitude", "longitude"],
+			"additionalProperties": false,
+			"description": "STAR inventory_vehicle — Position (system ids omitted). Note: STAR types lat/lng as strings."
+		},
+		"Dealer": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string",
+					"description": "[Open Auto] Dealer identifier. STAR uses dealerId as path parameter."
+				},
+				"dealerName": {
+					"type": "string",
+					"description": "STAR DealerDetails.name"
+				},
+				"website": {
+					"type": "string",
+					"format": "uri",
+					"description": "STAR DealerDetails.website"
+				},
+				"address": {
+					"type": "string",
+					"description": "STAR DealerDetails.address — full formatted address as single string"
+				},
+				"street": {
+					"type": "string",
+					"description": "STAR DealerDetails.street"
+				},
+				"city": {
+					"type": "string",
+					"description": "STAR DealerDetails.city"
+				},
+				"state": {
+					"type": "string",
+					"description": "STAR DealerDetails.state"
+				},
+				"country": {
+					"type": "string",
+					"description": "STAR DealerDetails.country"
+				},
+				"zip": {
+					"type": "string",
+					"description": "STAR DealerDetails.zip. Open Auto uses string; STAR uses number. Zip/postal codes are identifiers, not numeric values."
+				},
+				"contactDetails": {
+					"type": "string",
+					"description": "STAR DealerDetails.contactDetails — phone number"
+				},
+				"addressTitle": {
+					"type": "string",
+					"description": "STAR DealerDetails.addressTitle — display name for location"
+				},
+				"position": {
+					"description": "[Open Auto extension] Geo coordinates for map rendering and distance calc.",
+					"$ref": "#/$defs/Position"
+				},
+				"distance": {
+					"description": "[Open Auto extension] Computed at query time from user location.",
+					"$ref": "#/$defs/MetricValue"
+				}
+			},
+			"required": ["dealerId", "dealerName"],
+			"additionalProperties": false,
+			"description": "[Open Auto type] Consumer-facing dealer view. Fields sourced from STAR Service Scheduling DealerDetails where noted. Extensions marked."
+		},
+		"DealerService": {
+			"type": "object",
+			"properties": {
+				"dealerServiceKey": {
+					"type": "string"
+				},
+				"dealerServiceType": {
+					"$ref": "#/$defs/DealerServiceType"
+				},
+				"dealerServiceCodes": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"additionalProperties": false,
+			"description": "STAR party_identity — DealerService"
+		}
+	},
+	"$id": "openauto-domain.schema.json"
+}

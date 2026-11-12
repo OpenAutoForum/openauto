@@ -1,0 +1,855 @@
+.inventory-browser,
+.inventory-vehicle {
+	--inv-bg: var(--color-background-primary, light-dark(#fff, #17191d));
+	--inv-surface: var(--color-background-secondary, light-dark(#f4f6f9, #22252b));
+	--inv-text: var(--color-text-primary, light-dark(#17202b, #f1f4f8));
+	--inv-muted: var(--color-text-secondary, light-dark(#536173, #b3bdcc));
+	--inv-line: var(--color-border-primary, light-dark(#d9dfe8, #3b424d));
+	--inv-accent: var(--color-text-info, var(--brand));
+	color: var(--inv-text);
+}
+.inventory-browser {
+	container-type: inline-size;
+	min-width: 0;
+	padding: 20px;
+	background: var(--inv-bg);
+	border: 1px solid var(--inv-line);
+	border-radius: 20px;
+}
+.inventory-browser :is(button, input, select):focus-visible {
+	outline: 2px solid var(--color-ring-primary, var(--inv-accent));
+	outline-offset: 3px;
+}
+.inventory-browser button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.inventory-identity {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin-bottom: 12px;
+	color: var(--inv-muted);
+	font-size: 12px;
+}
+.inventory-identity strong {
+	color: var(--inv-accent);
+	font-size: 15px;
+	font-weight: 650;
+}
+.inventory-browser-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+.inventory-browser-header h1 {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.inventory-browser-header p {
+	color: var(--inv-muted);
+	font-size: 13px;
+	margin-top: 4px;
+}
+.inventory-layout {
+	display: flex;
+	gap: 4px;
+}
+.inventory-layout button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 8px 12px;
+	border-radius: 9px;
+	border: 1px solid var(--inv-line);
+}
+.inventory-layout button[aria-pressed="true"] {
+	background: var(--inv-surface);
+	color: var(--inv-accent);
+}
+.inventory-filters {
+	margin-bottom: 16px;
+}
+.inventory-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px;
+}
+.inventory-toolbar label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 170px;
+	min-width: 0;
+	color: var(--inv-muted);
+	font-size: 12px;
+}
+.inventory-toolbar label:has(select[name="bodyStyles"]) {
+	width: 185px;
+}
+.inventory-toolbar label:has(select[name="sort"]) {
+	width: 190px;
+}
+.inventory-control {
+	height: 44px;
+	min-height: 44px;
+	border: 1px solid var(--inv-line);
+	border-radius: 9px;
+	background: var(--inv-bg);
+	color: var(--inv-text);
+	font-size: 14px;
+	padding: 10px 12px;
+}
+.inventory-select {
+	display: block;
+	position: relative;
+	width: 100%;
+}
+.inventory-select select {
+	width: 100%;
+	min-width: 0;
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: none;
+	padding-right: 44px;
+	text-overflow: ellipsis;
+}
+.inventory-select > svg {
+	position: absolute;
+	right: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+	color: var(--inv-muted);
+	width: 16px;
+	height: 16px;
+}
+.inventory-make-trigger {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	text-align: left;
+}
+.inventory-make-trigger span {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.inventory-more {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+.inventory-secondary {
+	display: contents;
+}
+.inventory-picker {
+	margin-top: 12px;
+	max-width: 680px;
+	padding: 16px;
+	border: 1px solid var(--inv-line);
+	border-radius: 14px;
+	background: var(--inv-surface);
+}
+.inventory-picker-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.inventory-picker-header h2 {
+	font-size: 15px;
+	font-weight: 600;
+}
+.inventory-picker button {
+	min-height: 44px;
+	padding: 8px;
+}
+.inventory-picker-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--inv-line);
+	border-radius: 9px;
+	background: var(--inv-bg);
+}
+.inventory-picker-search input {
+	background: transparent;
+	border: 0;
+	width: 100%;
+	min-width: 0;
+	color: var(--inv-text);
+	font-size: 16px;
+}
+.inventory-make-options {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: 12px 0;
+}
+.inventory-make-options legend {
+	font-size: 12px;
+	color: var(--inv-muted);
+	padding-bottom: 8px;
+}
+.inventory-make-options label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 8px;
+	background: var(--inv-bg);
+	border-radius: 8px;
+}
+.inventory-make-options input {
+	width: 17px;
+	height: 17px;
+	flex-shrink: 0;
+	accent-color: var(--inv-accent);
+}
+.inventory-make-options span {
+	overflow-wrap: anywhere;
+}
+.inventory-make-options small {
+	margin-left: auto;
+	color: var(--inv-muted);
+}
+.inventory-picker-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.inventory-active-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 7px;
+	margin-top: 12px;
+}
+.inventory-filter-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	border-radius: 8px;
+	background: var(--inv-surface);
+	color: var(--inv-accent);
+	padding: 6px 9px;
+	font-size: 12px;
+}
+.inventory-clear {
+	color: var(--inv-accent);
+	min-height: 36px;
+	padding: 6px;
+	font-size: 13px;
+}
+.inventory-vehicle {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	height: 100%;
+	border: 1px solid var(--inv-line);
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--inv-bg);
+}
+.inventory-photo {
+	position: relative;
+	aspect-ratio: 8 / 5;
+	min-width: 0;
+	overflow: hidden;
+	background: var(--inv-surface);
+}
+.inventory-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+.inventory-photo-badges {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	right: 12px;
+	pointer-events: none;
+}
+.inventory-photo-badges > div > span {
+	background-color: var(--inv-bg);
+	color: var(--inv-text);
+	border-radius: 7px;
+	min-height: 28px;
+	padding: 5px 8px;
+	white-space: normal;
+}
+.inventory-vehicle-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	padding: 16px;
+	flex: 1;
+	min-width: 0;
+}
+.inventory-year {
+	color: var(--inv-muted);
+	font-size: 12px;
+}
+.inventory-vehicle-heading h2 {
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+.inventory-trim {
+	color: var(--inv-muted);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+	margin-top: 3px;
+}
+.inventory-mileage {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--inv-muted);
+	font-size: 13px;
+}
+.inventory-mileage svg,
+.inventory-dealer svg {
+	flex-shrink: 0;
+}
+.inventory-price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+	margin-top: 6px;
+}
+.inventory-price strong {
+	font-size: 25px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.inventory-price del {
+	font-size: 12px;
+	color: var(--inv-muted);
+}
+.inventory-price-caption {
+	font-size: 11px;
+	color: var(--inv-muted);
+}
+.inventory-dealer {
+	display: flex;
+	align-items: start;
+	gap: 6px;
+	border-top: 1px solid var(--inv-line);
+	margin-top: 5px;
+	padding-top: 11px;
+	font-size: 12px;
+	color: var(--inv-muted);
+	overflow-wrap: anywhere;
+}
+.inventory-view {
+	margin-top: auto;
+	padding-top: 12px;
+	display: flex;
+}
+.inventory-view button {
+	width: 100%;
+}
+.inventory-rail {
+	display: flex;
+	gap: 16px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	scrollbar-color: var(--inv-muted) var(--inv-surface);
+	padding: 3px 3px 12px;
+	position: relative;
+}
+.inventory-rail > li {
+	flex: 0 0 calc((100% - 48px) / 2.15);
+	min-width: 0;
+	scroll-snap-align: start;
+}
+.inventory-pagination {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 16px;
+	color: var(--inv-muted);
+	font-size: 12px;
+}
+.inventory-pagination nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.inventory-pagination button {
+	min-height: 44px;
+	min-width: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--inv-line);
+	border-radius: 9px;
+	color: var(--inv-text);
+}
+.inventory-list {
+	display: grid;
+	gap: 16px;
+}
+.inventory-vehicle-list {
+	flex-direction: row;
+}
+.inventory-vehicle-list .inventory-photo {
+	width: 30%;
+	flex-shrink: 0;
+	aspect-ratio: auto;
+	min-height: 170px;
+}
+.inventory-vehicle-list .inventory-photo img {
+	object-fit: cover;
+	position: absolute;
+	inset: 0;
+}
+.inventory-vehicle-list .inventory-vehicle-copy {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 190px;
+	gap: 4px 16px;
+}
+.inventory-vehicle-list .inventory-vehicle-heading {
+	grid-column: 1;
+	grid-row: 1;
+}
+.inventory-vehicle-list .inventory-mileage {
+	grid-column: 1;
+	grid-row: 2;
+}
+.inventory-vehicle-list .inventory-price {
+	grid-column: 2;
+	grid-row: 1;
+	justify-content: flex-end;
+	align-self: center;
+	margin: 0;
+}
+.inventory-vehicle-list .inventory-price-caption {
+	grid-column: 2;
+	grid-row: 2;
+	text-align: right;
+}
+.inventory-vehicle-list .inventory-dealer {
+	grid-column: 1;
+	grid-row: 3;
+	border: 0;
+	padding-top: 8px;
+}
+.inventory-vehicle-list .inventory-view {
+	grid-column: 2;
+	grid-row: 3;
+	justify-content: flex-end;
+	align-self: end;
+	padding-top: 4px;
+}
+.inventory-vehicle-list .inventory-view button {
+	width: 150px;
+	font-size: 13px;
+}
+.inventory-notices {
+	margin-top: 18px;
+	border-top: 1px solid var(--inv-line);
+	padding-top: 12px;
+	color: var(--inv-muted);
+	font-size: 12px;
+}
+.inventory-notices summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 36px;
+	cursor: pointer;
+}
+.inventory-notices p {
+	font-size: 12px;
+	margin: 6px 0;
+}
+.inventory-browser[aria-busy="true"] .inventory-rail,
+.inventory-browser[aria-busy="true"] .inventory-list {
+	opacity: 0.6;
+}
+@container (max-width: 960px) {
+	.inventory-more {
+		display: flex;
+	}
+	.inventory-secondary {
+		display: none;
+	}
+	.inventory-secondary.is-open {
+		display: flex;
+		flex-wrap: wrap;
+		flex-basis: 100%;
+		gap: 12px;
+		padding: 14px;
+		background: var(--inv-surface);
+		border-radius: 12px;
+	}
+}
+@container (max-width: 560px) {
+	.inventory-toolbar {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.inventory-toolbar > label:only-of-type {
+		grid-column: 1 / -1;
+	}
+	.inventory-toolbar label,
+	.inventory-toolbar label:has(select[name="bodyStyles"]),
+	.inventory-toolbar label:has(select[name="sort"]) {
+		width: auto;
+	}
+	.inventory-control {
+		font-size: 16px;
+	}
+	.inventory-make-trigger > svg:first-child {
+		display: none;
+	}
+	.inventory-more {
+		grid-column: 1 / -1;
+	}
+	.inventory-secondary.is-open {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-column: 1 / -1;
+	}
+	.inventory-make-options {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.inventory-rail > li {
+		flex-basis: 88%;
+	}
+	.inventory-vehicle-list .inventory-photo {
+		width: 29%;
+	}
+	.inventory-vehicle-list .inventory-photo-badges {
+		top: 6px;
+		left: 4px;
+		right: 4px;
+	}
+	.inventory-vehicle-list .inventory-photo-badges svg {
+		display: none;
+	}
+	.inventory-vehicle-list .inventory-vehicle-copy {
+		display: flex;
+		padding: 12px;
+	}
+	.inventory-vehicle-list .inventory-price {
+		align-self: stretch;
+		justify-content: flex-start;
+	}
+	.inventory-vehicle-list .inventory-price-caption {
+		text-align: left;
+	}
+	.inventory-vehicle-list .inventory-view {
+		width: 100%;
+	}
+	.inventory-vehicle-list .inventory-view button {
+		width: 100%;
+		font-size: 12px;
+		padding-inline: 8px;
+	}
+	.inventory-vehicle-list .inventory-price strong {
+		font-size: 22px;
+	}
+}
+@media (max-width: 500px) {
+	.inventory-browser {
+		padding: 14px;
+		border-radius: 15px;
+	}
+}
+
+/* Keep CTA foreground paired with its brand fill, including without host tokens. */
+.inventory-view button,
+.inventory-picker-footer .btn-primary-solid {
+	background-color: var(--brand-cta-bg, var(--brand));
+	color: var(--brand-cta-fg, light-dark(#fff, #14243f));
+}
+.inventory-view button:hover,
+.inventory-picker-footer .btn-primary-solid:hover {
+	background-color: var(--brand-cta-bg-hover, var(--brand-cta-bg, var(--brand)));
+}
+
+/* Compact embedded discovery, sized by the widget rather than the host window. */
+.inventory-browser {
+	padding: 14px;
+}
+.inventory-identity {
+	margin-bottom: 6px;
+}
+.inventory-browser-header {
+	margin-bottom: 10px;
+	gap: 6px;
+}
+.inventory-browser-header h1 {
+	font-size: 20px;
+}
+.inventory-browser-header p {
+	margin-top: 2px;
+}
+.inventory-toolbar {
+	gap: 8px;
+}
+.inventory-toolbar label {
+	flex: 1 1 135px;
+}
+.inventory-more {
+	display: flex;
+}
+.inventory-filters {
+	margin-bottom: 8px;
+}
+.inventory-sort {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 6px;
+}
+.inventory-sort label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--inv-muted);
+}
+.inventory-sort .inventory-select {
+	width: 165px;
+}
+.inventory-location {
+	margin-top: 4px;
+}
+.inventory-active-filters {
+	margin-top: 6px;
+}
+.inventory-filter-chip,
+.inventory-clear {
+	min-height: 44px;
+}
+.inventory-filter-dialog,
+.inventory-compare-dialog {
+	margin: auto;
+	width: min(720px, calc(100vw - 24px));
+	max-height: calc(100dvh - 32px);
+	overflow: auto;
+	padding: 20px;
+	border: 1px solid var(--inv-line);
+	border-radius: 16px;
+	background: var(--inv-bg);
+	color: var(--inv-text);
+}
+.inventory-filter-dialog::backdrop,
+.inventory-compare-dialog::backdrop {
+	background: #0009;
+}
+.inventory-filter-dialog button,
+.inventory-compare-dialog button {
+	min-width: 44px;
+	min-height: 44px;
+	padding: 8px;
+}
+.inventory-advanced-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-block: 16px;
+}
+.inventory-advanced-grid label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	font-size: 13px;
+}
+.inventory-advanced-grid input {
+	width: 100%;
+}
+.inventory-dialog-actions {
+	justify-content: flex-end;
+}
+.inventory-photo {
+	aspect-ratio: 2.5 / 1;
+	max-height: 170px;
+}
+.inventory-vehicle-copy {
+	gap: 5px;
+	padding: 12px;
+}
+.inventory-price {
+	margin-top: 0;
+}
+.inventory-price strong {
+	font-size: 23px;
+	overflow-wrap: anywhere;
+}
+.inventory-view {
+	padding-top: 4px;
+}
+.inventory-compare-select {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	font-size: 13px;
+}
+.inventory-compare-select input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--inv-accent);
+}
+.inventory-chat-action {
+	min-height: 44px;
+	text-align: left;
+	font-size: 12px;
+	color: var(--inv-accent);
+}
+.inventory-show-more {
+	display: block;
+	margin: 12px auto;
+	height: auto;
+}
+.inventory-comparison {
+	border: 1px solid var(--inv-line);
+	border-radius: 12px;
+	padding: 12px;
+	margin-bottom: 12px;
+	font-size: 13px;
+}
+.inventory-comparison li {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.inventory-comparison li span {
+	flex: 1;
+	min-width: 140px;
+	overflow-wrap: anywhere;
+}
+.inventory-comparison li button {
+	min-height: 44px;
+	padding: 8px;
+	color: var(--inv-accent);
+}
+.inventory-comparison-table {
+	overflow-x: auto;
+	margin-block: 12px;
+}
+.inventory-comparison table {
+	border-collapse: collapse;
+	width: 100%;
+}
+.inventory-comparison th,
+.inventory-comparison td {
+	text-align: left;
+	vertical-align: top;
+	min-width: 130px;
+	padding: 12px;
+	border-bottom: 1px solid var(--inv-line);
+	overflow-wrap: anywhere;
+}
+.inventory-vehicle-list .inventory-compare-select,
+.inventory-vehicle-list .inventory-chat-action {
+	grid-column: 1 / -1;
+}
+@container (max-width: 560px) {
+	.inventory-toolbar {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px;
+	}
+	.inventory-more {
+		grid-column: auto;
+		font-size: 13px;
+	}
+	.inventory-toolbar label {
+		font-size: 11px;
+		gap: 3px;
+	}
+	.inventory-control {
+		font-size: 14px;
+		padding: 8px;
+	}
+	.inventory-control:is(input) {
+		font-size: 16px;
+	}
+	.inventory-photo {
+		aspect-ratio: auto;
+		height: 105px;
+	}
+	.inventory-photo-badges {
+		top: 6px;
+		left: 6px;
+		right: 6px;
+	}
+	.inventory-photo-badges > div > span {
+		font-size: 11px;
+		padding: 3px 6px;
+	}
+	.inventory-vehicle-heading h2 {
+		font-size: 17px;
+	}
+	.inventory-vehicle-list .inventory-photo {
+		min-height: 130px;
+		height: auto;
+		max-height: none;
+	}
+	.inventory-vehicle-list .inventory-photo img {
+		object-fit: contain;
+	}
+	.inventory-advanced-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@container (max-width: 560px) {
+	/* Put identity and price before the image in constrained chat cards. */
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-vehicle-copy {
+		display: contents;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-vehicle-heading {
+		order: -3;
+		padding: 10px 12px 0;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-price {
+		order: -2;
+		padding: 0 12px 6px;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-price-caption {
+		order: -2;
+		padding: 0 12px 6px;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-photo {
+		order: -1;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list)
+		:is(.inventory-mileage, .inventory-dealer, .inventory-view, .inventory-compare-select, .inventory-chat-action) {
+		margin-inline: 12px;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-dealer {
+		border-top: 0;
+		padding-top: 6px;
+	}
+	.inventory-vehicle:not(.inventory-vehicle-list) .inventory-view {
+		margin-top: 6px;
+	}
+}

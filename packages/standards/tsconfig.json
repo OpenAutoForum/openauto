@@ -1,0 +1,10 @@
+{
+	"extends": "@openauto/tsconfig/node.json",
+	"compilerOptions": {
+		"outDir": "./dist",
+		"rootDir": "./src",
+		"composite": true
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist", "src/json-schema"]
+}

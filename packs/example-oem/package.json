@@ -1,0 +1,55 @@
+{
+	"name": "@openauto/example-oem",
+	"version": "0.1.0",
+	"description": "Fictional OEM brand pack (Kestrel Motors) for Open Auto: invented demo data for the default demo",
+	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
+	"bugs": {
+		"url": "https://github.com/OpenAutoForum/openauto/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OpenAutoForum/openauto.git",
+		"directory": "packs/example-oem"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"files": [
+		"LICENSE",
+		"NOTICE",
+		"README.md",
+		"assets",
+		"dist"
+	],
+	"scripts": {
+		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"clean": "rm -rf dist",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"prepack": "pnpm run build"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"dependencies": {
+		"@openauto/brand-pack": "workspace:*"
+	},
+	"devDependencies": {
+		"@openauto/server": "workspace:*",
+		"@openauto/standards": "workspace:*",
+		"@openauto/tsconfig": "workspace:*",
+		"esbuild": "^0.25.0",
+		"typescript": "^5.9.3",
+		"vitest": "4.1.12"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"license": "Apache-2.0"
+}

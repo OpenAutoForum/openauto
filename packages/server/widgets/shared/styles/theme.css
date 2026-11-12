@@ -1,0 +1,953 @@
+/**
+ * MCP Apps Host-Mapped Theme
+ *
+ * Minimal theme that maps MCP Apps standard CSS variables to Tailwind v4 theme
+ * bindings and defines the semantic utility classes used by widget pages.
+ *
+ * Dark mode support:
+ *   `applyDocumentTheme()` sets both `data-theme="dark"` and `color-scheme: dark`
+ *   on `<html>`. Fallback values use the CSS `light-dark()` function so they
+ *   automatically switch when the color-scheme changes — no extra selectors needed.
+ *   When a host provides `styles.variables`, those override the fallbacks entirely.
+ *
+ * MCP Apps hosts inject ~70 flat CSS variables via `applyHostStyleVariables()`:
+ *   --color-background-{primary,secondary,tertiary,...}
+ *   --color-text-{primary,secondary,tertiary,...}
+ *   --color-border-{primary,secondary,tertiary,...}
+ *   --color-ring-{primary,secondary,...}
+ *   --font-{sans,mono}, --font-weight-{normal,medium,semibold,bold}
+ *   --font-text-{xs,sm,md,lg}-{size,line-height}
+ *   --font-heading-{xs,sm,md,lg,xl,2xl,3xl}-{size,line-height}
+ *   --border-radius-{xs,sm,md,lg,xl,full}
+ *
+ * This file provides:
+ *   1. Essential resets (box-sizing, font smoothing, color-scheme)
+ *   2. @theme static bindings mapping host vars -> Tailwind with light-dark() fallbacks
+ *   3. @custom-variant directives for dark: and hover: support
+ *   4. @utility definitions for semantic classes used by widget pages
+ *   5. Global body/input styles
+ *
+ * @see https://github.com/modelcontextprotocol/ext-apps/blob/main/src/spec.types.ts
+ * @see https://modelcontextprotocol.github.io/ext-apps/api/documents/Patterns.html#adapting-to-host-context-theme-styling-fonts-and-safe-areas
+ */
+
+/* ============================================
+   1. Essential Resets
+   ============================================ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	/* Neutral default palette; the pack's theme (applyBrandTokens) overrides --brand*. */
+	--brand: light-dark(#2563eb, #60a5fa);
+	color-scheme: light dark;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	line-height: 1.5;
+	tab-size: 4;
+}
+
+html,
+body,
+#root {
+	min-height: auto;
+	background: transparent;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+	font-size: var(--font-text-sm-size, 14px);
+	line-height: var(--font-text-sm-line-height, 20px);
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+	background-color: transparent;
+}
+
+/* Transparent body background -- host controls the container background */
+
+/* ============================================
+   2. Theme Bindings
+   Map MCP Apps host variables to Tailwind theme tokens.
+   `@theme static` prevents Tailwind from generating utility classes
+   for these — they are consumed via @utility definitions below.
+   ============================================ */
+
+@theme static {
+	/* --- Border radius aliases --- */
+	/* Components use --radius-* ; hosts provide --border-radius-* */
+	--radius-xs: var(--border-radius-xs, 4px);
+	--radius-sm: var(--border-radius-sm, 6px);
+	--radius-md: var(--border-radius-md, 8px);
+	--radius-lg: var(--border-radius-lg, 10px);
+	--radius-xl: var(--border-radius-xl, 12px);
+	--radius-full: var(--border-radius-full, 9999px);
+
+	/* --- Font families --- */
+	--font-family-sans: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+	--font-family-mono: var(--font-mono, ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace);
+
+	/* --- Transition tokens (not provided by host, app-defined) --- */
+	--transition-duration-basic: 150ms;
+	--transition-ease-basic: ease;
+
+	/* --- Vehicle badge tokens (app-defined, not provided by host) --- */
+	--color-background-vehicle: light-dark(#65708133, #f9f9f9);
+	--color-text-vehicle: #2c343f;
+	--color-border-vehicle: light-dark(#657081, #f9f9f9);
+}
+
+/* ============================================
+   3. Custom Variants
+   ============================================ */
+
+/* Dark mode: MCP Apps hosts set data-theme="dark" via applyDocumentTheme() */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Hover: only on devices with fine pointer (no hover on touch) */
+@custom-variant hover (&:where(:any-link, :enabled, summary):hover);
+
+/* ============================================
+   4. Semantic Utility Classes
+   These are the Tailwind utilities used by widget pages.
+   Each maps to MCP Apps host variables with light-theme fallbacks.
+   ============================================ */
+
+/* --- Text colors --- */
+
+@utility text-default {
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+}
+
+@utility text-primary {
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+}
+
+@utility text-secondary {
+	color: var(--color-text-secondary, light-dark(#52525b, #a8a8b3));
+}
+
+@utility text-tertiary {
+	color: var(--color-text-tertiary, light-dark(#a1a1aa, #71717a));
+}
+
+/* --- Background colors --- */
+
+@utility bg-surface {
+	background-color: var(--color-background-primary, light-dark(#ffffff, #1a1a1a));
+}
+
+@utility bg-surface-secondary {
+	background-color: var(--color-background-secondary, light-dark(#f4f4f5, #252525));
+}
+
+@utility bg-surface-tertiary {
+	background-color: var(--color-background-tertiary, light-dark(#e4e4e7, #333333));
+}
+
+@utility bg-surface-overlay {
+	background-color: color-mix(in srgb, var(--color-background-primary, light-dark(#ffffff, #1a1a1a)) 80%, transparent);
+}
+
+/* --- Border colors --- */
+
+@utility border-default {
+	border-color: var(--color-border-primary, light-dark(#d4d4d8, #3d3d3d));
+}
+
+@utility border-subtle {
+	border-color: var(--color-border-secondary, light-dark(#f4f4f5, #252525));
+}
+
+@utility border-strong {
+	border-color: var(--color-border-tertiary, light-dark(#a1a1aa, #555555));
+}
+
+/* --- Typography --- */
+
+@utility heading-sm {
+	font-size: var(--font-heading-sm-size, 16px);
+	line-height: var(--font-heading-sm-line-height, 24px);
+	font-weight: var(--font-weight-semibold, 600);
+}
+
+/* --- Semantic accent colors ---
+   These replace hardcoded blue/green Tailwind classes + dark: variants.
+   Widget pages use these for selection, success, info, and diff states.
+   Host variables provide automatic dark mode; fallbacks are light-theme values.
+*/
+
+/* Success state (checkmarks, confirmation) */
+@utility bg-success-soft {
+	background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 15%, transparent);
+}
+
+@utility text-success {
+	color: var(--color-text-success, light-dark(#16a34a, #4ade80));
+}
+
+/* Info/accent state (selection, active items, notices) */
+@utility bg-info-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 12%, transparent);
+}
+
+@utility text-info {
+	color: var(--color-text-info, light-dark(#2563eb, #60a5fa));
+}
+
+@utility border-info {
+	border-color: color-mix(in srgb, var(--color-border-info, #3b82f6) 50%, transparent);
+}
+
+@utility bg-info-selected {
+	background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 8%, transparent);
+}
+
+@utility border-info-strong {
+	border-color: var(--color-border-info, #3b82f6);
+}
+
+/* Opacity scale for color-mix derived states:
+   selected = 8%   (bg-info-selected — subtle highlight for chosen items)
+   soft     = 10-12% (bg-*-soft — tinted backgrounds for badges, alerts, banners)
+   emphasis = 15%  (bg-success-soft — slightly stronger for success state visibility)
+   border   = 50%  (border-info/warning — semi-transparent borders)
+   overlay  = 80%  (bg-surface-overlay — loading overlay backdrop) */
+
+/* Brand highlights (preferred options, distinct from semantic warnings). */
+@utility bg-accent-soft {
+	background-color: color-mix(
+		in srgb,
+		var(--brand-ui-accent, var(--color-background-warning, #f97316)) 10%,
+		transparent
+	);
+}
+
+@utility border-accent {
+	border-color: color-mix(in srgb, var(--brand-ui-accent, var(--color-border-warning, #f97316)) 50%, transparent);
+}
+
+@utility border-accent-strong {
+	border-color: var(--brand-ui-accent, var(--color-border-warning, #f97316));
+}
+
+@utility badge-accent-solid {
+	background-color: var(--brand-ui-accent, var(--color-background-warning, #f97316));
+	color: var(--brand-cta-fg, #fff);
+}
+
+@utility badge-accent-soft {
+	background-color: color-mix(
+		in srgb,
+		var(--brand-ui-accent, var(--color-background-warning, #f97316)) 12%,
+		transparent
+	);
+	color: var(--brand-ui-accent, var(--color-text-warning, #f97316));
+}
+
+@utility badge-accent-outline {
+	box-shadow: inset 0 0 0 1px var(--brand-ui-accent, var(--color-border-warning, #f97316));
+	color: var(--brand-ui-accent, var(--color-text-warning, #f97316));
+}
+
+/* Warning state (kept separate from brand highlights). */
+@utility bg-warning-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 10%, transparent);
+}
+
+@utility border-warning {
+	border-color: color-mix(in srgb, var(--color-border-warning, #f97316) 50%, transparent);
+}
+
+@utility border-warning-strong {
+	border-color: var(--color-border-warning, #f97316);
+}
+
+/* Text warning — not used by widget pages yet, defined for completeness */
+@utility text-warning {
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+}
+
+/* Danger/error text */
+@utility text-danger {
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+}
+
+/* --- Solid accent backgrounds (for step indicators, pills, checkmarks) --- */
+
+@utility bg-info {
+	background-color: var(--color-background-info, #3b82f6);
+}
+
+@utility bg-success {
+	background-color: var(--color-background-success, #22c55e);
+}
+
+@utility text-inverse {
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility bg-surface-inverse {
+	background-color: var(--color-background-inverse, light-dark(#18181b, #f0f0f0));
+}
+
+/* --- Focus ring --- */
+
+@utility ring-primary {
+	--tw-ring-color: var(--color-ring-primary, #3b82f6);
+}
+
+/* --- Alert color utilities ---
+   Each utility defines background-color, color, and box-shadow for a
+   color×variant combination. Alert.tsx maps color×variant to a class name.
+   Same approach as Button utilities — keeps light-dark() and color-mix()
+   in the stylesheet where they work correctly.
+*/
+
+/* -- Alert Primary -- */
+@utility alert-primary-solid {
+	background-color: var(--color-background-inverse, light-dark(#18181b, #f0f0f0));
+	color: var(--color-background-primary, light-dark(#fff, #1a1a1a));
+}
+
+@utility alert-primary-soft {
+	background-color: color-mix(in srgb, var(--color-background-inverse, light-dark(#18181b, #f0f0f0)) 10%, transparent);
+	box-shadow: inset 0 0 0 1px
+		color-mix(in srgb, var(--color-border-primary, light-dark(#d4d4d8, #3d3d3d)) 50%, transparent);
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+}
+
+@utility alert-primary-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-primary, light-dark(#d4d4d8, #3d3d3d));
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+}
+
+/* -- Alert Danger -- */
+@utility alert-danger-solid {
+	background-color: var(--color-background-danger, #ef4444);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-danger-soft {
+	background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-danger, #fca5a5) 50%, transparent);
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+}
+
+@utility alert-danger-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-danger, #fca5a5);
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+}
+
+/* -- Alert Success -- */
+@utility alert-success-solid {
+	background-color: var(--color-background-success, #22c55e);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-success-soft {
+	background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-success, #86efac) 50%, transparent);
+	color: var(--color-text-success, light-dark(#22c55e, #4ade80));
+}
+
+@utility alert-success-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-success, #86efac);
+	color: var(--color-text-success, light-dark(#22c55e, #4ade80));
+}
+
+/* -- Alert Info -- */
+@utility alert-info-solid {
+	background-color: var(--color-background-info, #3b82f6);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-info-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-info, #93c5fd) 50%, transparent);
+	color: var(--color-text-info, light-dark(#3b82f6, #60a5fa));
+}
+
+@utility alert-info-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-info, #93c5fd);
+	color: var(--color-text-info, light-dark(#3b82f6, #60a5fa));
+}
+
+/* -- Alert Discovery -- */
+@utility alert-discovery-solid {
+	background-color: var(--color-background-info, #8b5cf6);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-discovery-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-info, #c4b5fd) 50%, transparent);
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+}
+
+@utility alert-discovery-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-info, #c4b5fd);
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+}
+
+/* -- Alert Caution -- */
+@utility alert-caution-solid {
+	background-color: var(--color-background-warning, #ca8a04);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-caution-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-warning, #fde68a) 50%, transparent);
+	color: var(--color-text-warning, light-dark(#ca8a04, #facc15));
+}
+
+@utility alert-caution-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-warning, #fde68a);
+	color: var(--color-text-warning, light-dark(#ca8a04, #facc15));
+}
+
+/* -- Alert Warning -- */
+@utility alert-warning-solid {
+	background-color: var(--color-background-warning, #f97316);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility alert-warning-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 10%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-warning, #fdba74) 50%, transparent);
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+}
+
+@utility alert-warning-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-warning, #fdba74);
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+}
+
+/* --- Badge color utilities ---
+   Same pattern as Alert utilities. Badge.tsx maps color×variant to a class name.
+*/
+
+/* -- Badge Success -- */
+@utility badge-success-solid {
+	background-color: var(--color-background-success, #22c55e);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-success-soft {
+	background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 12%, transparent);
+	color: var(--color-text-success, light-dark(#22c55e, #4ade80));
+}
+
+@utility badge-success-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-success, #86efac);
+	color: var(--color-text-success, light-dark(#22c55e, #4ade80));
+}
+
+/* -- Badge Warning -- */
+@utility badge-warning-solid {
+	background-color: var(--color-background-warning, #f97316);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-warning-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 12%, transparent);
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+}
+
+@utility badge-warning-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-warning, #fdba74);
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+}
+
+/* -- Badge Info -- */
+@utility badge-info-solid {
+	background-color: var(--color-background-info, #3b82f6);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-info-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 12%, transparent);
+	color: var(--color-text-info, light-dark(#3b82f6, #60a5fa));
+}
+
+@utility badge-info-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-info, #93c5fd);
+	color: var(--color-text-info, light-dark(#3b82f6, #60a5fa));
+}
+
+/* -- Badge Secondary -- */
+@utility badge-secondary-solid {
+	background-color: var(--color-background-secondary, light-dark(#71717a, #a1a1aa));
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-secondary-soft {
+	background-color: color-mix(
+		in srgb,
+		var(--color-background-secondary, light-dark(#71717a, #a1a1aa)) 12%,
+		transparent
+	);
+	color: var(--color-text-secondary, light-dark(#52525b, #a8a8b3));
+}
+
+@utility badge-secondary-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-secondary, light-dark(#f4f4f5, #252525));
+	color: var(--color-text-secondary, light-dark(#52525b, #a8a8b3));
+}
+
+/* -- Badge Discovery -- */
+@utility badge-discovery-solid {
+	background-color: var(--color-background-info, #8b5cf6);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-discovery-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 12%, transparent);
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+}
+
+@utility badge-discovery-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-info, #c4b5fd);
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+}
+
+/* -- Badge Danger -- */
+@utility badge-danger-solid {
+	background-color: var(--color-background-danger, #ef4444);
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+}
+
+@utility badge-danger-soft {
+	background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 12%, transparent);
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+}
+
+@utility badge-danger-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-danger, #fca5a5);
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+}
+
+/* -- Badge Vehicle -- */
+@utility badge-vehicle-solid {
+	background-color: var(--color-background-vehicle);
+	color: var(--color-text-vehicle);
+}
+
+@utility badge-vehicle-soft {
+	background-color: var(--color-background-vehicle);
+	color: var(--color-text-vehicle);
+}
+
+@utility badge-vehicle-outline {
+	box-shadow: inset 0 0 0 1px var(--color-border-vehicle);
+	color: var(--color-text-vehicle);
+}
+
+/* --- Button color utilities ---
+   Each utility defines background-color, color, and hover/active states.
+   These live in the stylesheet (not inline styles) so light-dark() and
+   color-mix() work correctly. Button.tsx maps color×variant to a class name.
+
+   Hover uses the custom hover variant selector (:any-link, :enabled, summary)
+   to exclude disabled buttons. Active uses plain :active.
+*/
+
+/* -- Primary Solid -- */
+/* bg: --color-background-inverse (dark surface in light mode, light in dark).
+   text: hardcoded #fff — --color-text-inverse and --color-background-primary are
+   both unreliable for "light text on dark bg" because hosts define them
+   inconsistently. White is always correct against the inverse surface. */
+@utility btn-primary-solid {
+	background-color: var(--brand-cta-bg, var(--color-background-inverse, light-dark(#18181b, #f0f0f0)));
+	color: var(--brand-cta-fg, #fff);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: var(
+			--brand-cta-bg-hover,
+			var(--brand-cta-bg, var(--color-background-inverse, light-dark(#18181b, #f0f0f0)))
+		);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Primary Soft -- */
+@utility btn-primary-soft {
+	background-color: color-mix(
+		in srgb,
+		var(--brand-cta-bg, var(--color-background-inverse, light-dark(#18181b, #f0f0f0))) 12%,
+		transparent
+	);
+	color: var(--brand, var(--color-text-primary, light-dark(#18181b, #f0f0f0)));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(
+			in srgb,
+			var(--brand-cta-bg, var(--color-background-inverse, light-dark(#18181b, #f0f0f0))) 22%,
+			transparent
+		);
+	}
+	&:active {
+		background-color: color-mix(
+			in srgb,
+			var(--brand-cta-bg, var(--color-background-inverse, light-dark(#18181b, #f0f0f0))) 30%,
+			transparent
+		);
+	}
+}
+
+/* -- Primary Outline -- */
+@utility btn-primary-outline {
+	background-color: transparent;
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+	box-shadow: inset 0 0 0 1px var(--color-border-primary, light-dark(#d4d4d8, #3d3d3d));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)));
+	}
+	&:active {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)));
+	}
+}
+
+/* -- Primary Ghost -- */
+@utility btn-primary-ghost {
+	background-color: transparent;
+	color: var(--color-text-primary, light-dark(#18181b, #f0f0f0));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)));
+	}
+	&:active {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)));
+	}
+}
+
+/* -- Secondary Solid -- */
+@utility btn-secondary-solid {
+	background-color: var(--color-background-secondary, light-dark(#52525b, #a8a8b3));
+	color: var(--color-text-inverse, light-dark(#fff, #18181b));
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Secondary Soft -- */
+@utility btn-secondary-soft {
+	background-color: color-mix(
+		in srgb,
+		var(--color-background-secondary, light-dark(#52525b, #a8a8b3)) 12%,
+		transparent
+	);
+	color: var(--color-text-secondary, light-dark(#3f3f46, #d4d4d8));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(
+			in srgb,
+			var(--color-background-secondary, light-dark(#52525b, #a8a8b3)) 22%,
+			transparent
+		);
+	}
+	&:active {
+		background-color: color-mix(
+			in srgb,
+			var(--color-background-secondary, light-dark(#52525b, #a8a8b3)) 30%,
+			transparent
+		);
+	}
+}
+
+/* -- Secondary Outline -- */
+@utility btn-secondary-outline {
+	background-color: transparent;
+	color: var(--color-text-secondary, light-dark(#3f3f46, #d4d4d8));
+	box-shadow: inset 0 0 0 1px var(--color-border-secondary, light-dark(#f4f4f5, #252525));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)));
+	}
+	&:active {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)));
+	}
+}
+
+/* -- Secondary Ghost -- */
+@utility btn-secondary-ghost {
+	background-color: transparent;
+	color: var(--color-text-secondary, light-dark(#3f3f46, #d4d4d8));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06)));
+	}
+	&:active {
+		background-color: var(--color-background-ghost, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)));
+	}
+}
+
+/* -- Danger Solid -- */
+@utility btn-danger-solid {
+	background-color: var(--color-background-danger, #ef4444);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Danger Soft -- */
+@utility btn-danger-soft {
+	background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 12%, transparent);
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 30%, transparent);
+	}
+}
+
+@utility btn-danger-outline {
+	background-color: transparent;
+	color: var(--color-text-danger, light-dark(#ef4444, #f87171));
+	box-shadow: inset 0 0 0 1px var(--color-background-danger, #ef4444);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-danger, #ef4444) 15%, transparent);
+	}
+}
+
+/* -- Success Solid -- */
+@utility btn-success-solid {
+	background-color: var(--color-background-success, #22c55e);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Success Soft -- */
+@utility btn-success-soft {
+	background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 12%, transparent);
+	color: var(--color-text-success, light-dark(#16a34a, #4ade80));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 30%, transparent);
+	}
+}
+
+@utility btn-success-outline {
+	background-color: transparent;
+	color: var(--color-text-success, light-dark(#16a34a, #4ade80));
+	box-shadow: inset 0 0 0 1px var(--color-background-success, #22c55e);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-success, #22c55e) 15%, transparent);
+	}
+}
+
+/* -- Info Solid -- */
+@utility btn-info-solid {
+	background-color: var(--color-background-info, #3b82f6);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Info Soft -- */
+@utility btn-info-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 12%, transparent);
+	color: var(--color-text-info, light-dark(#2563eb, #60a5fa));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 30%, transparent);
+	}
+}
+
+@utility btn-info-outline {
+	background-color: transparent;
+	color: var(--color-text-info, light-dark(#2563eb, #60a5fa));
+	box-shadow: inset 0 0 0 1px var(--color-background-info, #3b82f6);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-info, #3b82f6) 15%, transparent);
+	}
+}
+
+/* -- Discovery Solid -- */
+@utility btn-discovery-solid {
+	background-color: var(--color-background-info, #8b5cf6);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Discovery Soft -- */
+@utility btn-discovery-soft {
+	background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 12%, transparent);
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 30%, transparent);
+	}
+}
+
+@utility btn-discovery-outline {
+	background-color: transparent;
+	color: var(--color-text-info, light-dark(#8b5cf6, #a78bfa));
+	box-shadow: inset 0 0 0 1px var(--color-background-info, #8b5cf6);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-info, #8b5cf6) 15%, transparent);
+	}
+}
+
+/* -- Caution Solid -- */
+@utility btn-caution-solid {
+	background-color: var(--color-background-warning, #ca8a04);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Caution Soft -- */
+@utility btn-caution-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 12%, transparent);
+	color: var(--color-text-warning, light-dark(#ca8a04, #facc15));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 30%, transparent);
+	}
+}
+
+@utility btn-caution-outline {
+	background-color: transparent;
+	color: var(--color-text-warning, light-dark(#ca8a04, #facc15));
+	box-shadow: inset 0 0 0 1px var(--color-background-warning, #ca8a04);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-warning, #ca8a04) 15%, transparent);
+	}
+}
+
+/* -- Warning Solid -- */
+@utility btn-warning-solid {
+	background-color: var(--color-background-warning, #f97316);
+	color: #fff;
+	&:where(:any-link, :enabled, summary):hover {
+		filter: brightness(1.1);
+	}
+	&:active {
+		filter: brightness(0.9);
+	}
+}
+
+/* -- Warning Soft -- */
+@utility btn-warning-soft {
+	background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 12%, transparent);
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 22%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 30%, transparent);
+	}
+}
+
+@utility btn-warning-outline {
+	background-color: transparent;
+	color: var(--color-text-warning, light-dark(#f97316, #fb923c));
+	box-shadow: inset 0 0 0 1px var(--color-background-warning, #f97316);
+	&:where(:any-link, :enabled, summary):hover {
+		background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 8%, transparent);
+	}
+	&:active {
+		background-color: color-mix(in srgb, var(--color-background-warning, #f97316) 15%, transparent);
+	}
+}
+
+/* --- Scrollbar --- */
+
+@utility scrollbar-thin {
+	scrollbar-width: thin;
+	&::-webkit-scrollbar {
+		height: 4px;
+		width: 4px;
+	}
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: var(--color-border-secondary, light-dark(#d4d4d8, #3f3f46));
+		border-radius: 9999px;
+	}
+}
+
+/* ============================================
+   5. Global Styles
+   ============================================ */
+
+/* Inherit font on form elements.
+   color: inherit is intentionally omitted — button/alert/badge utilities
+   set color explicitly, and `color: inherit` on a type selector wins over
+   @utility classes in Tailwind v4's cascade layer ordering. */
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/* Remove default focus outlines — components define their own */
+:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* Placeholder text */
+::placeholder {
+	color: var(--color-text-tertiary, light-dark(#a1a1aa, #71717a));
+	opacity: 1;
+}
+
+/* Smooth scrolling for users who don't prefer reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

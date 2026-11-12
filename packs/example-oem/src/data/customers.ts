@@ -1,0 +1,48 @@
+import type { Customer } from '@openauto/brand-pack';
+
+export const customers: Customer[] = [
+	{
+		id: 'cust-km-001',
+		firstName: 'Avery',
+		lastName: 'Holloway',
+		email: 'avery.holloway@example.com',
+		phone: '+1-555-0141',
+		address: { street: '41 Sample Lane', city: 'Brookhaven', state: 'CO', zipCode: '80202', country: 'US' },
+		preferredDealerId: 'KM001',
+		preferredContactChannel: 'EMAIL',
+		timezone: 'America/Denver',
+	},
+	{
+		id: 'cust-km-002',
+		firstName: 'Morgan',
+		lastName: 'Ellery',
+		email: 'morgan.ellery@example.com',
+		phone: '+1-555-0142',
+		address: { street: '58 Placeholder Court', city: 'Pinecrest', state: 'TX', zipCode: '78701', country: 'US' },
+		preferredDealerId: 'KM002',
+		preferredContactChannel: 'SMS',
+		timezone: 'America/Chicago',
+	},
+	{
+		id: 'cust-km-003',
+		firstName: 'Casey',
+		lastName: 'Marlowe',
+		email: 'casey.marlowe@example.com',
+		phone: '+1-555-0143',
+		address: { street: '7 Demo Terrace', city: 'Harborview', state: 'WA', zipCode: '98101', country: 'US' },
+		preferredDealerId: 'KM003',
+		preferredContactChannel: 'PHONE',
+		timezone: 'America/Los_Angeles',
+	},
+	{
+		id: 'cust-km-004',
+		firstName: 'Jamie',
+		lastName: 'Thornfield',
+		email: 'jamie.thornfield@example.com',
+		phone: '+1-555-0144',
+		address: { street: '902 Sample Boulevard', city: 'Brookhaven', state: 'CO', zipCode: '80202', country: 'US' },
+		preferredDealerId: 'KM001',
+		preferredContactChannel: 'EMAIL',
+		timezone: 'America/Denver',
+	},
+];

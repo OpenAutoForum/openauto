@@ -1,0 +1,65 @@
+# Release flow (changesets).
+#
+# The release job is self-sufficient: it installs, builds, tests and content-scans before publishing,
+# so it does not depend on CI finishing first.
+#
+# SAFETY: this workflow never publishes by accident. The job is gated by the repository variable
+# RELEASE_ENABLED, which maintainers set to 'true' deliberately at release time (T19). Until then,
+# pushes to main and manual dispatches skip the job entirely.
+#
+# When enabled, changesets/action opens a "Version Packages" PR; merging it publishes to npm with provenance
+# (publishConfig.provenance in each package, NPM_CONFIG_PROVENANCE below, and the id-token permission).
+# Third-party actions are pinned by commit SHA; the comment names the tag.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    if: vars.RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - name: Content scan (source and built dist)
+        env:
+          CONTENT_DENYLIST: ${{ secrets.CONTENT_DENYLIST }}
+        run: |
+          if [ -z "${CONTENT_DENYLIST}" ]; then
+            echo "::error::CONTENT_DENYLIST secret is missing; refusing to release without the content scan."
+            exit 1
+          fi
+          dists=$(find packages packs -type d -name dist -not -path '*/node_modules/*' | sort)
+          test -n "$dists"
+          # shellcheck disable=SC2086
+          node scripts/scan-content.mjs --dir packages packs scripts $dists
+      - uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        with:
+          publish: pnpm changeset publish
+          version: pnpm changeset version
+          commit: 'chore(repo): version packages'
+          title: 'chore(repo): version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true

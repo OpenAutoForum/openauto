@@ -1,0 +1,105 @@
+{
+	"name": "@openauto/standards",
+	"version": "0.1.0",
+	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
+	"bugs": {
+		"url": "https://github.com/OpenAutoForum/openauto/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OpenAutoForum/openauto.git",
+		"directory": "packages/standards"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"files": [
+		"LICENSE",
+		"NOTICE",
+		"README.md",
+		"dist",
+		"src/json-schema/*.schema.json"
+	],
+	"scripts": {
+		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"generate:json-schema": "npx tsx src/json-schema/generate.ts && npx biome format --fix src/json-schema/openauto-domain.schema.json src/json-schema/openauto-operations.schema.json",
+		"clean": "rm -rf dist",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./shared": {
+			"types": "./dist/shared/index.d.ts",
+			"default": "./dist/shared/index.js"
+		},
+		"./customer": {
+			"types": "./dist/customer/index.d.ts",
+			"default": "./dist/customer/index.js"
+		},
+		"./customer/operations": {
+			"types": "./dist/customer/operations.d.ts",
+			"default": "./dist/customer/operations.js"
+		},
+		"./vehicle": {
+			"types": "./dist/vehicle/index.d.ts",
+			"default": "./dist/vehicle/index.js"
+		},
+		"./vehicle/operations": {
+			"types": "./dist/vehicle/operations.d.ts",
+			"default": "./dist/vehicle/operations.js"
+		},
+		"./scheduling": {
+			"types": "./dist/scheduling/index.d.ts",
+			"default": "./dist/scheduling/index.js"
+		},
+		"./scheduling/operations": {
+			"types": "./dist/scheduling/operations.d.ts",
+			"default": "./dist/scheduling/operations.js"
+		},
+		"./dealer": {
+			"types": "./dist/dealer/index.d.ts",
+			"default": "./dist/dealer/index.js"
+		},
+		"./dealer/operations": {
+			"types": "./dist/dealer/operations.d.ts",
+			"default": "./dist/dealer/operations.js"
+		},
+		"./telematics": {
+			"types": "./dist/telematics/index.d.ts",
+			"default": "./dist/telematics/index.js"
+		},
+		"./comparison": {
+			"types": "./dist/comparison/index.d.ts",
+			"default": "./dist/comparison/index.js"
+		},
+		"./comparison/operations": {
+			"types": "./dist/comparison/operations.d.ts",
+			"default": "./dist/comparison/operations.js"
+		},
+		"./capabilities/operations": {
+			"types": "./dist/capabilities/operations.d.ts",
+			"default": "./dist/capabilities/operations.js"
+		}
+	},
+	"peerDependencies": {
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@openauto/tsconfig": "workspace:*",
+		"esbuild": "^0.25.0",
+		"typescript": "^5.9.3",
+		"vitest": "4.1.12",
+		"zod": "^4.3.6"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"license": "Apache-2.0"
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" role="img" aria-label="Corvane silhouette">
+	<title>Corvane silhouette (placeholder)</title>
+	<path d="M36 118 L50 88 Q70 74 120 70 L160 46 Q200 36 244 46 L282 70 Q352 76 366 100 L368 118 Z" fill="#14532d"/>
+	<circle cx="105" cy="118" r="20" fill="#f9fafb" stroke="#111827" stroke-width="8"/>
+	<circle cx="295" cy="118" r="20" fill="#f9fafb" stroke="#111827" stroke-width="8"/>
+</svg>

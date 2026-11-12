@@ -1,0 +1,3 @@
+# Exact lines (after trimming) the content scan accepts even when they contain a denylisted term.
+# Keep this to the legal copyright notice; never add product copy, data or code.
+Copyright 2026 CI&T

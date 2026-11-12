@@ -1,0 +1,23 @@
+{
+	"name": "@openauto/e2e-apps",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Widget end-to-end and visual tests: the sunpeak inspector replays the ChatGPT and Claude app runtimes against a locally started Open Auto server",
+	"scripts": {
+		"test:e2e": "playwright test --grep-invert @visual",
+		"test:e2e:visual": "SUNPEAK_VISUAL=true playwright test --grep @visual",
+		"test:e2e:visual:update": "SUNPEAK_VISUAL=true playwright test --grep @visual --update-snapshots",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@openauto/cli": "workspace:*",
+		"@openauto/tsconfig": "workspace:*",
+		"@playwright/test": "1.65.0",
+		"@types/node": "^26.1.2",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"sunpeak": "0.20.96",
+		"typescript": "^5.9.3"
+	}
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Kestrel Motors">
+	<title>Kestrel Motors</title>
+	<path d="M8 40 L28 14 L40 30 L52 18 L44 44 Z" fill="#14532d"/>
+	<circle cx="43" cy="26" r="3" fill="#f59e0b"/>
+	<text x="64" y="42" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#14532d">KESTREL</text>
+	<text x="66" y="58" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="6" fill="#6b7280">MOTORS</text>
+</svg>

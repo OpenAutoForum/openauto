@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Comparison Widget — Dev Preview</title>
+</head>
+<body>
+<div id="root"></div>
+<!-- DEV ONLY: simulates the config injected by buildWidgetHtml at runtime (fictional test pack, never production). -->
+<script>
+window.__OPEN_AUTO_CONFIG__ = {
+  brand: {
+    id: 'testmotors',
+    name: 'Example Motors',
+    kind: 'oem',
+    defaultLocale: 'en-US',
+    locales: ['en-US', 'pt-BR'],
+    market: { country: 'US', currency: 'USD', distanceUnit: 'mi', odometerUnit: 'mi', timezone: 'America/New_York' },
+    theme: { primaryColor: '#112233', accentColor: '#445566', css: { light: {}, dark: {} } },
+    notices: { widget: { 'en-US': 'Example Motors is fictional. Everything shown here is invented demo data.' } }
+  },
+  defaultLocale: 'en-US',
+  market: { country: 'US', currency: 'USD', distanceUnit: 'mi', odometerUnit: 'mi', timezone: 'America/New_York' }
+};
+</script>
+<script>
+window.__PRODUCT_COMPARISON_DEV_OUTPUT__ = {
+  vehicles: [
+    { vehicleId: '900000000000001', make: 'Example Motors', model: 'Kestrix', modelYear: 2025, trimName: 'Touring', versionName: 'Touring', msrp: 36500, badge: 'Best value' },
+    { vehicleId: '900000000000002', make: 'Example Motors', model: 'Lumora One', modelYear: 2025, trimName: 'Long Range', versionName: 'Long Range', msrp: 44900, badge: 'Most efficient' }
+  ],
+  categories: [
+    {
+      categoryId: 'engine',
+      category: 'engine',
+      features: [
+        { feature: 'Horsepower', values: [ { vehicleId: '900000000000001', content: '190 hp' }, { vehicleId: '900000000000002', content: '250 hp' } ] }
+      ]
+    },
+    {
+      categoryId: 'dimensions',
+      category: 'dimensions',
+      features: [
+        { feature: 'Seating capacity', values: [ { vehicleId: '900000000000001', content: '5' }, { vehicleId: '900000000000002', content: '5' } ] }
+      ]
+    }
+  ],
+  focusCategories: ['engine', 'dimensions']
+};
+</script>
+<script type="module" src="./index.tsx"></script>
+</body>
+</html>

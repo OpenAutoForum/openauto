@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory App Widget — Dev Preview</title>
+</head>
+<body>
+<div id="root"></div>
+<!-- DEV ONLY: simulates the config injected by buildWidgetHtml at runtime (fictional test pack, never production). -->
+<script>
+window.__OPEN_AUTO_CONFIG__ = {
+  brand: {
+    id: 'testmotors',
+    name: 'Example Motors',
+    kind: 'oem',
+    defaultLocale: 'en-US',
+    locales: ['en-US', 'pt-BR'],
+    market: { country: 'US', currency: 'USD', distanceUnit: 'mi', odometerUnit: 'mi', timezone: 'America/New_York' },
+    theme: { primaryColor: '#112233', accentColor: '#445566', css: { light: {}, dark: {} } },
+    notices: { widget: { 'en-US': 'Example Motors is fictional. Everything shown here is invented demo data.' } }
+  },
+  defaultLocale: 'en-US',
+  market: { country: 'US', currency: 'USD', distanceUnit: 'mi', odometerUnit: 'mi', timezone: 'America/New_York' }
+};
+</script>
+<script type="module" src="./index.tsx"></script>
+</body>
+</html>

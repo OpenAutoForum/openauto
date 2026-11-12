@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: Regenerate the visual baselines in the Playwright container and upload them as an artifact
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Generated JSON Schema is up to date
+        run: |
+          pnpm --filter @openauto/standards generate:json-schema
+          git diff --exit-code packages/standards/src/json-schema
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format
+      # Includes the conformance suite (server and example-oem vitest runs).
+      - run: pnpm test
+      - name: Content scan (source and built dist)
+        env:
+          CONTENT_DENYLIST: ${{ secrets.CONTENT_DENYLIST }}
+          IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ -z "${CONTENT_DENYLIST}" ]; then
+            if [ "${IS_FORK_PR}" = "true" ]; then
+              echo "Fork PR without secrets: skipping the content scan (it runs again after merge)."
+              exit 0
+            fi
+            echo "::error::CONTENT_DENYLIST secret is missing; the content scan is required."
+            exit 1
+          fi
+          dists=$(find packages packs -type d -name dist -not -path '*/node_modules/*' | sort)
+          test -n "$dists"
+          # shellcheck disable=SC2086
+          node scripts/scan-content.mjs --dir packages packs scripts e2e $dists
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @openauto/server exec playwright install --with-deps chromium webkit
+      - run: pnpm --filter @openauto/server test:browser
+
+  # Widget end-to-end and visual tests (sunpeak inspector + Playwright). Runs in the official Playwright image
+  # (keep the tag equal to the @playwright/test version in e2e/apps/package.json) so the visual baselines,
+  # generated in the same image, match byte-for-byte rendering.
+  apps-e2e:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # E2E is the blocking gate.
+      - run: pnpm test:apps
+      # Non-blocking until baselines generated on this x64 runner are committed (they were first generated on
+      # arm64). Remove continue-on-error once they are; see "Widget tests" in CONTRIBUTING.md.
+      - name: Visual regression
+        if: ${{ !inputs.update_snapshots }}
+        continue-on-error: true
+        run: pnpm test:apps:visual
+      - name: Regenerate visual baselines
+        if: ${{ inputs.update_snapshots }}
+        run: pnpm --filter @openauto/e2e-apps test:e2e:visual:update
+      - name: Upload regenerated baselines
+        if: ${{ inputs.update_snapshots }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apps-visual-baselines
+          path: e2e/apps/tests/__screenshots__
+          retention-days: 14
+      - name: Upload Playwright report and actual screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apps-e2e-report
+          path: |
+            e2e/apps/playwright-report
+            e2e/apps/test-results
+          if-no-files-found: ignore
+          retention-days: 7

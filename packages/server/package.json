@@ -1,0 +1,96 @@
+{
+	"name": "@openauto/server",
+	"version": "0.1.0",
+	"description": "Open Auto MCP server core: active brand pack runtime, tools and widgets for agentic retail automotive experiences",
+	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
+	"bugs": {
+		"url": "https://github.com/OpenAutoForum/openauto/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OpenAutoForum/openauto.git",
+		"directory": "packages/server"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"files": [
+		"LICENSE",
+		"NOTICE",
+		"README.md",
+		"dist"
+	],
+	"scripts": {
+		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json && vite build",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p widgets/tsconfig.json",
+		"clean": "rm -rf dist",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"build:widgets": "vite build",
+		"test:browser": "playwright test --config tests/browser/playwright.config.ts"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./conformance": {
+			"types": "./dist/conformance/index.d.ts",
+			"default": "./dist/conformance/index.js"
+		}
+	},
+	"dependencies": {
+		"@hono/mcp": "^0.2.4",
+		"@hono/node-server": "^1.19.0",
+		"@modelcontextprotocol/ext-apps": "^1.7.2",
+		"@modelcontextprotocol/sdk": "^1.29.0",
+		"@openauto/brand-pack": "workspace:*",
+		"@openauto/standards": "workspace:*",
+		"hono": "^4.7.10",
+		"pino": "^9.6.0",
+		"pino-pretty": "^13.0.0",
+		"zipcodes": "^8.0.0",
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@hookform/resolvers": "^5.4.0",
+		"@openauto/tsconfig": "workspace:*",
+		"@playwright/test": "^1.60.0",
+		"@tailwindcss/vite": "^4.1.8",
+		"@types/node": "^26.1.2",
+		"@types/react": "^19.1.5",
+		"@types/react-dom": "^19.1.5",
+		"@types/zipcodes": "^8.0.5",
+		"@vitejs/plugin-react": "^4.5.0",
+		"babel-plugin-react-compiler": "19.1.0-rc.3",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"esbuild": "^0.25.0",
+		"lucide-react": "^0.511.0",
+		"radix-ui": "^1.4.3",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"react-hook-form": "^7.76.1",
+		"react-intl": "^6.8.9",
+		"tailwind-merge": "^3.3.0",
+		"tailwindcss": "^4.1.8",
+		"tsx": "^4.19.4",
+		"typescript": "^5.9.3",
+		"vite": "^6.3.5",
+		"vitest": "4.1.12"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"peerDependencies": {
+		"vitest": "^4.1.12"
+	},
+	"peerDependenciesMeta": {
+		"vitest": {
+			"optional": true
+		}
+	},
+	"license": "Apache-2.0"
+}

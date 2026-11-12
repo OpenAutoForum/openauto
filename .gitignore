@@ -1,0 +1,11 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+test-results
+playwright-report
+.env*
+coverage
+.DS_Store
+__pycache__
+.idea/

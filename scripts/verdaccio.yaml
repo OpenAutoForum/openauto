@@ -1,0 +1,20 @@
+# Local-only registry for developing private demo packs against unpublished @openauto/* builds.
+# scripts/registry-local.sh renders this file (replacing __HOME__) into ~/.openauto/verdaccio/config.yaml.
+storage: __HOME__/storage
+listen: 127.0.0.1:4873
+auth:
+  htpasswd:
+    file: __HOME__/htpasswd
+    max_users: -1
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  '@openauto/*':
+    access: $all
+    publish: $all
+    unpublish: $all
+  '**':
+    access: $all
+    proxy: npmjs
+log: { type: stdout, format: pretty, level: warn }

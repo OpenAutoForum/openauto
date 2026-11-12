@@ -1,0 +1,44 @@
+/**
+ * LoadingIndicator CSS
+ *
+ * Pure CSS spinner matching @openai/apps-sdk-ui's LoadingIndicator.
+ * Uses a conic-gradient-masked arc + leading dot, rotating every 0.8s.
+ */
+
+.loading-indicator {
+	position: relative;
+	width: var(--indicator-size, 1em);
+	height: var(--indicator-size, 1em);
+	animation: loading-indicator-rotate 0.8s linear infinite;
+}
+
+.loading-indicator::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: var(--indicator-stroke, 2px) solid var(--indicator-color, currentcolor);
+	border-radius: 50%;
+	mask-image: conic-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0));
+	-webkit-mask-image: conic-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0));
+}
+
+.loading-indicator::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: var(--indicator-stroke, 2px);
+	height: var(--indicator-stroke, 2px);
+	border-radius: 100%;
+	margin-left: calc(var(--indicator-stroke, 2px) * -1 / 2);
+	background-color: var(--indicator-color, currentcolor);
+}
+
+@keyframes loading-indicator-rotate {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}

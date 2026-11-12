@@ -1,0 +1,1681 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Open Auto MCP Operations",
+	"description": "MCP tool input/output contracts for all Open Auto tools. Generated from @openauto/standards Zod schemas. Domain types referenced via $ref from openauto-domain.schema.json.",
+	"$defs": {
+		"GetSystemCapabilitiesInput": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"GetSystemCapabilitiesOutput": {
+			"type": "object",
+			"properties": {
+				"readable": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/CapabilityEntry"
+					},
+					"description": "Read-only capability groups backed by query tools."
+				},
+				"writable": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/CapabilityEntry"
+					},
+					"description": "Write capability groups backed by wizard tools."
+				},
+				"summary": {
+					"type": "object",
+					"properties": {
+						"canRead": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							},
+							"description": "Plain-language list of readable resources."
+						},
+						"canWrite": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							},
+							"description": "Plain-language list of writable resources."
+						},
+						"cannotModify": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							},
+							"description": "Plain-language list of resources the assistant cannot modify."
+						}
+					},
+					"required": ["canRead", "canWrite", "cannotModify"],
+					"additionalProperties": false,
+					"description": "Plain-language capability summary for assistant instructions."
+				}
+			},
+			"required": ["readable", "writable", "summary"],
+			"additionalProperties": false
+		},
+		"InventorySearchInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"offset": {
+					"description": "Zero-based offset in the matching ordered inventory. Omit or use 0 for a new search; use pagination.nextOffset to load more with the same filters and sort.",
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"limit": {
+					"description": "Maximum number of listings returned in this page, from 1 to 30. Defaults to 30.",
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 30
+				},
+				"models": {
+					"description": "Model names to filter by, e.g. [\"Model A\", \"Model B\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"makes": {
+					"description": "Makes to filter by. Use values returned in availableFilters.makes.",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"modelYears": {
+					"description": "Model years to filter by, e.g. [\"2024\", \"2025\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"trims": {
+					"description": "Trim levels to filter by, e.g. [\"Base\", \"Touring\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"bodyStyles": {
+					"description": "Body styles to filter by, e.g. [\"SUV\", \"SEDAN\"].",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/BodyStyleType"
+					}
+				},
+				"fuelTypes": {
+					"description": "Fuel types to filter by, e.g. [\"GASOLINE\", \"ELECTRIC\"].",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/FuelType"
+					}
+				},
+				"driveTrains": {
+					"description": "Drive trains to filter by, e.g. [\"AWD\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"transmissions": {
+					"description": "Transmissions to filter by, e.g. [\"8-speed automatic\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"exteriorColors": {
+					"description": "Exterior colors to filter by (substring match), e.g. [\"Black\", \"White\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"interiorColors": {
+					"description": "Interior colors to filter by (substring match), e.g. [\"Black\"].",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"productStates": {
+					"description": "Product states to filter by, e.g. [\"NEW\", \"CERTIFIED\", \"USED\"].",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ProductStateType"
+					}
+				},
+				"inventoryStatuses": {
+					"description": "Inventory statuses to filter by, e.g. [\"AVAILABLE\"].",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/InventoryStatusType"
+					}
+				},
+				"minPrice": {
+					"description": "Minimum price in dollars, e.g. 30000.",
+					"type": "number"
+				},
+				"maxPrice": {
+					"description": "Maximum price in dollars, e.g. 70000.",
+					"type": "number"
+				},
+				"latitude": {
+					"description": "User latitude for distance calculation.",
+					"type": "number"
+				},
+				"longitude": {
+					"description": "User longitude for distance calculation.",
+					"type": "number"
+				},
+				"postalCode": {
+					"description": "US ZIP code for location, e.g. \"30301\". Alternative to lat/lng. Only US ZIP codes are supported.",
+					"type": "string",
+					"pattern": "^\\d{5}(-\\d{4})?$"
+				},
+				"maxDistance": {
+					"description": "Maximum distance from location in distanceUnit.",
+					"type": "number"
+				},
+				"distanceUnit": {
+					"description": "Distance unit. Defaults to MILES.",
+					"$ref": "openauto-domain.schema.json#/$defs/DistanceUnit"
+				},
+				"sortBy": {
+					"description": "Sort field. Use \"sortBy\" not \"sort\". Valid values: DISTANCE, PRICE_ASC, PRICE_DESC, MODEL_YEAR, RELEVANCE. Use PRICE_ASC for cheapest first and PRICE_DESC for highest price first; do not use \"price\".",
+					"$ref": "openauto-domain.schema.json#/$defs/SortField"
+				},
+				"sortDirection": {
+					"description": "Sort direction: ASC or DESC.",
+					"type": "string",
+					"enum": ["ASC", "DESC"]
+				}
+			},
+			"additionalProperties": false
+		},
+		"InventorySearchOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"totalResults": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"pagination": {
+					"type": "object",
+					"properties": {
+						"offset": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"limit": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 30
+						},
+						"returned": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"hasMore": {
+							"type": "boolean"
+						},
+						"nextOffset": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": ["offset", "limit", "returned", "hasMore"],
+					"additionalProperties": false
+				},
+				"results": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/InventorySearchResult"
+					}
+				},
+				"presentation": {
+					"type": "object",
+					"properties": {
+						"policyVersion": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 80,
+							"description": "Version of the server-resolved inventory presentation policy."
+						},
+						"availabilityMode": {
+							"type": "string",
+							"enum": ["ALWAYS", "EXCEPTIONS_ONLY"],
+							"description": "Whether to show all availability labels or only exceptional statuses."
+						},
+						"maxPrimaryHighlights": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3,
+							"description": "Maximum commercial highlights shown per vehicle."
+						},
+						"maxSecondaryHighlights": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3,
+							"description": "Maximum certification or powertrain highlights shown per vehicle."
+						},
+						"highlightsAreSimulated": {
+							"type": "boolean"
+						}
+					},
+					"required": ["policyVersion", "availabilityMode", "maxPrimaryHighlights", "maxSecondaryHighlights"],
+					"additionalProperties": false
+				},
+				"appliedFilters": {
+					"$ref": "openauto-domain.schema.json#/$defs/AppliedFilters"
+				},
+				"availableFilters": {
+					"type": "object",
+					"properties": {
+						"scope": {
+							"type": "string",
+							"const": "brand"
+						},
+						"models": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"modelYears": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"trims": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"bodyStyles": {
+							"type": "array",
+							"items": {
+								"$ref": "openauto-domain.schema.json#/$defs/BodyStyleType"
+							}
+						},
+						"fuelTypes": {
+							"type": "array",
+							"items": {
+								"$ref": "openauto-domain.schema.json#/$defs/FuelType"
+							}
+						},
+						"driveTrains": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"transmissions": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"exteriorColors": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"interiorColors": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"productStates": {
+							"type": "array",
+							"items": {
+								"$ref": "openauto-domain.schema.json#/$defs/ProductStateType"
+							}
+						},
+						"inventoryStatuses": {
+							"type": "array",
+							"items": {
+								"$ref": "openauto-domain.schema.json#/$defs/InventoryStatusType"
+							}
+						},
+						"makes": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"makeCounts": {
+							"description": "[Open Auto extension] Counts across matching inventory with all requested constraints except makes applied, before pagination.",
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"make": {
+										"type": "string"
+									},
+									"count": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 9007199254740991
+									}
+								},
+								"required": ["make", "count"],
+								"additionalProperties": false
+							}
+						},
+						"priceRange": {
+							"$ref": "openauto-domain.schema.json#/$defs/PriceRange"
+						}
+					},
+					"required": [
+						"scope",
+						"models",
+						"modelYears",
+						"trims",
+						"bodyStyles",
+						"fuelTypes",
+						"driveTrains",
+						"transmissions",
+						"exteriorColors",
+						"interiorColors",
+						"productStates",
+						"inventoryStatuses",
+						"priceRange"
+					],
+					"additionalProperties": false
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["totalResults", "results"],
+			"additionalProperties": false
+		},
+		"InventoryGetListingInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicleKey": {
+					"type": "string",
+					"description": "Unique vehicle identifier, e.g. \"model-a-001\"."
+				}
+			},
+			"required": ["vehicleKey"],
+			"additionalProperties": false
+		},
+		"InventoryGetListingOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicleKey": {
+					"type": "string"
+				},
+				"highlights": {
+					"maxItems": 12,
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/InventoryHighlight"
+					}
+				},
+				"presentation": {
+					"type": "object",
+					"properties": {
+						"policyVersion": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 80,
+							"description": "Version of the server-resolved inventory presentation policy."
+						},
+						"availabilityMode": {
+							"type": "string",
+							"enum": ["ALWAYS", "EXCEPTIONS_ONLY"],
+							"description": "Whether to show all availability labels or only exceptional statuses."
+						},
+						"maxPrimaryHighlights": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3,
+							"description": "Maximum commercial highlights shown per vehicle."
+						},
+						"maxSecondaryHighlights": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3,
+							"description": "Maximum certification or powertrain highlights shown per vehicle."
+						},
+						"highlightsAreSimulated": {
+							"type": "boolean"
+						}
+					},
+					"required": ["policyVersion", "availabilityMode", "maxPrimaryHighlights", "maxSecondaryHighlights"],
+					"additionalProperties": false
+				},
+				"listingHref": {
+					"type": "string",
+					"format": "uri",
+					"description": "[Open Auto extension] Public detail URL for this vehicle listing."
+				},
+				"vehicleIdentifier": {
+					"$ref": "openauto-domain.schema.json#/$defs/VehicleIdentifier"
+				},
+				"productState": {
+					"$ref": "openauto-domain.schema.json#/$defs/ProductStateType"
+				},
+				"inventoryStatus": {
+					"$ref": "openauto-domain.schema.json#/$defs/InventoryStatusType"
+				},
+				"condition": {
+					"type": "string"
+				},
+				"odometer": {
+					"$ref": "openauto-domain.schema.json#/$defs/MetricValue"
+				},
+				"vehicleSpecification": {
+					"$ref": "openauto-domain.schema.json#/$defs/VehicleSpecification"
+				},
+				"vehicleOptions": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/VehicleOption"
+					}
+				},
+				"vehicleEconomies": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/VehicleEconomy"
+					}
+				},
+				"vehiclePriceSummaries": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/VehiclePriceSummary"
+					}
+				},
+				"vehicleMedias": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/VehicleMedia"
+					}
+				},
+				"dealer": {
+					"$ref": "openauto-domain.schema.json#/$defs/Dealer"
+				},
+				"distance": {
+					"$ref": "openauto-domain.schema.json#/$defs/MetricValue"
+				},
+				"warranties": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Warranty"
+					}
+				},
+				"vehicleEvents": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/VehicleEvent"
+					}
+				},
+				"availableDate": {
+					"type": "string"
+				},
+				"deliveryMethod": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"campaignCodes": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["vehicleKey", "vehicleIdentifier", "productState", "inventoryStatus"],
+			"additionalProperties": false
+		},
+		"DealerSearchInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"postalCode": {
+					"type": "string",
+					"description": "Postal/zip code to search near"
+				},
+				"latitude": {
+					"type": "number",
+					"description": "Latitude for geo search"
+				},
+				"longitude": {
+					"type": "number",
+					"description": "Longitude for geo search"
+				},
+				"query": {
+					"type": "string",
+					"description": "Free-text search — matches against dealer name"
+				},
+				"maxDistance": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"description": "Maximum distance from search point (default unit: miles)"
+				},
+				"distanceUnit": {
+					"type": "string",
+					"enum": ["mi", "km"],
+					"description": "Unit for maxDistance and returned distance values"
+				},
+				"brand": {
+					"type": "string",
+					"description": "Filter by brand (e.g. \"example-motors\")"
+				},
+				"city": {
+					"type": "string",
+					"description": "City name (e.g. 'New York', 'Atlanta', 'Boston')"
+				},
+				"state": {
+					"type": "string",
+					"description": "State abbreviation (e.g. 'NY' for New York, 'GA' for Georgia, 'MA' for Massachusetts). For other countries, use appropriate administrative region abbreviations or name of country (e.g. 'SP' or 'Brazil' for São Paulo, Brazil)"
+				}
+			},
+			"additionalProperties": false
+		},
+		"DealerSearchOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"dealers": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Dealer"
+					}
+				},
+				"count": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["dealers", "count"],
+			"additionalProperties": false
+		},
+		"GetCustomerProfileOutput": {
+			"type": "object",
+			"properties": {
+				"customerKey": {
+					"type": "string"
+				},
+				"name": {
+					"$ref": "openauto-domain.schema.json#/$defs/Name"
+				},
+				"contactMethods": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ContactMethod"
+					}
+				},
+				"address": {
+					"$ref": "openauto-domain.schema.json#/$defs/Address"
+				},
+				"preferredDealerId": {
+					"type": "string"
+				},
+				"communication": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Communication"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["customerKey", "name"],
+			"additionalProperties": false
+		},
+		"ListCustomerVehiclesInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				}
+			},
+			"additionalProperties": false
+		},
+		"ListCustomerVehiclesOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicles": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/CustomerVehicle"
+					}
+				},
+				"count": {
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["vehicles", "count"],
+			"additionalProperties": false
+		},
+		"GetVehicleInput": {
+			"type": "object",
+			"properties": {
+				"vehicleKey": {
+					"type": "string",
+					"description": "Unique vehicle identifier"
+				}
+			},
+			"required": ["vehicleKey"],
+			"additionalProperties": false
+		},
+		"GetVehicleOutput": {
+			"type": "object",
+			"properties": {
+				"vehicleKey": {
+					"type": "string"
+				},
+				"vin": {
+					"type": "string"
+				},
+				"make": {
+					"type": "string"
+				},
+				"model": {
+					"type": "string"
+				},
+				"modelYear": {
+					"type": "string"
+				},
+				"trim": {
+					"type": "string"
+				},
+				"odometer": {
+					"$ref": "openauto-domain.schema.json#/$defs/MetricValue"
+				},
+				"stockImage": {
+					"type": "string",
+					"format": "uri"
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["vehicleKey", "vin", "make", "model", "modelYear"],
+			"additionalProperties": false
+		},
+		"GetAvailableSlotsInput": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string",
+					"description": "The dealer ID"
+				},
+				"startDate": {
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+					"description": "Start date (YYYY-MM-DD)"
+				},
+				"endDate": {
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+					"description": "End date (YYYY-MM-DD)"
+				},
+				"opCodeIDs": {
+					"description": "Service operation codes",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"advisorId": {
+					"description": "Advisor ID",
+					"type": "string"
+				},
+				"vin": {
+					"description": "Vehicle VIN",
+					"type": "string"
+				},
+				"transportationId": {
+					"description": "Transportation option code",
+					"type": "string"
+				}
+			},
+			"required": ["dealerId", "startDate", "endDate"],
+			"additionalProperties": false
+		},
+		"GetAvailableSlotsOutput": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string"
+				},
+				"availableTimeslots": {
+					"type": "object",
+					"properties": {
+						"days": {
+							"type": "array",
+							"items": {
+								"$ref": "openauto-domain.schema.json#/$defs/DayOfWeek"
+							}
+						}
+					},
+					"required": ["days"],
+					"additionalProperties": false
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["dealerId", "availableTimeslots"],
+			"additionalProperties": false
+		},
+		"StartBookingInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicleContext": {
+					"description": "[Open Auto extension] Vehicle explicitly identified in the conversation, including an accepted offer to schedule it. Supply only known details; never infer a VIN or choose a default vehicle. The server selects only a unique matching vehicle owned by the authenticated customer.",
+					"type": "object",
+					"properties": {
+						"vin": {
+							"type": "string",
+							"minLength": 1
+						},
+						"make": {
+							"type": "string",
+							"minLength": 1
+						},
+						"modelName": {
+							"type": "string",
+							"minLength": 1
+						},
+						"year": {
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"StartBookingOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"additionalProperties": false
+		},
+		"GetAppointmentsInput": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string",
+					"description": "The dealer ID"
+				},
+				"appointmentId": {
+					"description": "Specific appointment ID",
+					"type": "string"
+				},
+				"vin": {
+					"description": "Vehicle VIN",
+					"type": "string"
+				},
+				"startDate": {
+					"description": "Start date (YYYY-MM-DD)",
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+				},
+				"endDate": {
+					"description": "End date (YYYY-MM-DD)",
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+				}
+			},
+			"required": ["dealerId"],
+			"additionalProperties": false
+		},
+		"GetAppointmentsOutput": {
+			"type": "object",
+			"properties": {
+				"appointments": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Appointment"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["appointments"],
+			"additionalProperties": false
+		},
+		"StartCancellationInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				}
+			},
+			"additionalProperties": false
+		},
+		"StartCancellationOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"additionalProperties": false
+		},
+		"CancelAppointmentInput": {
+			"type": "object",
+			"properties": {
+				"appointmentId": {
+					"type": "string",
+					"description": "The appointment ID to cancel"
+				},
+				"dealerId": {
+					"type": "string",
+					"description": "The dealer ID"
+				}
+			},
+			"required": ["appointmentId", "dealerId"],
+			"additionalProperties": false
+		},
+		"CancelAppointmentOutput": {
+			"type": "object",
+			"properties": {
+				"success": {
+					"type": "boolean"
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["success"],
+			"additionalProperties": false
+		},
+		"GetServiceOptionsInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"dealerId": {
+					"type": "string",
+					"minLength": 5,
+					"maxLength": 5,
+					"description": "5-digit STAR dealer identifier"
+				},
+				"vin": {
+					"type": "string",
+					"minLength": 17,
+					"maxLength": 17,
+					"description": "Vehicle VIN"
+				},
+				"mileage": {
+					"description": "Current odometer reading in mileageUnit — when provided, returns interval-based recommendations",
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 200000
+				},
+				"mileageUnit": {
+					"description": "Unit of the mileage input: mi or km. Omitted values retain the legacy miles interpretation.",
+					"default": "mi",
+					"$ref": "openauto-domain.schema.json#/$defs/OdometerUnit"
+				},
+				"includePackages": {
+					"description": "Include service packages (default false)",
+					"type": "boolean"
+				}
+			},
+			"required": ["dealerId", "vin"],
+			"additionalProperties": false
+		},
+		"GetServiceOptionsBaseOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"serviceOperations": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Operation"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["serviceOperations"],
+			"additionalProperties": false
+		},
+		"GetServiceOptionsByMileageOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicleMaintenanceInterval": {
+					"type": "object",
+					"properties": {
+						"intervalMileage": {
+							"description": "Maintenance interval in miles, never kilometers.",
+							"type": "number"
+						},
+						"intervalKilometers": {
+							"description": "Explicit maintenance interval in kilometers.",
+							"type": "number"
+						},
+						"intervalMonths": {
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						}
+					},
+					"additionalProperties": false
+				},
+				"servicesAtClosestIntervals": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"intervalMileage": {
+								"type": "number",
+								"description": "Interval odometer reading in miles; convert kilometer-based intervals to miles here."
+							},
+							"intervalKilometers": {
+								"description": "Optional explicit interval odometer reading in kilometers.",
+								"type": "number"
+							},
+							"serviceOperations": {
+								"type": "array",
+								"items": {
+									"$ref": "openauto-domain.schema.json#/$defs/Operation"
+								}
+							}
+						},
+						"required": ["intervalMileage", "serviceOperations"],
+						"additionalProperties": false
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["vehicleMaintenanceInterval", "servicesAtClosestIntervals"],
+			"additionalProperties": false
+		},
+		"GetServiceOptionsOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"serviceOperations": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Operation"
+					}
+				},
+				"vehicleMaintenanceInterval": {
+					"type": "object",
+					"properties": {
+						"intervalMileage": {
+							"description": "Maintenance interval in miles, never kilometers.",
+							"type": "number"
+						},
+						"intervalKilometers": {
+							"description": "Explicit maintenance interval in kilometers.",
+							"type": "number"
+						},
+						"intervalMonths": {
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						}
+					},
+					"additionalProperties": false
+				},
+				"servicesAtClosestIntervals": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"intervalMileage": {
+								"type": "number",
+								"description": "Interval odometer reading in miles; convert kilometer-based intervals to miles here."
+							},
+							"intervalKilometers": {
+								"description": "Optional explicit interval odometer reading in kilometers.",
+								"type": "number"
+							},
+							"serviceOperations": {
+								"type": "array",
+								"items": {
+									"$ref": "openauto-domain.schema.json#/$defs/Operation"
+								}
+							}
+						},
+						"required": ["intervalMileage", "serviceOperations"],
+						"additionalProperties": false
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"additionalProperties": false
+		},
+		"GetBookingOptionsInput": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string",
+					"minLength": 5,
+					"maxLength": 5,
+					"description": "5-digit STAR dealer identifier"
+				},
+				"opCodeIDs": {
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Selected service operation codes"
+				},
+				"vin": {
+					"description": "Vehicle VIN",
+					"type": "string",
+					"minLength": 17,
+					"maxLength": 17
+				}
+			},
+			"required": ["dealerId", "opCodeIDs"],
+			"additionalProperties": false
+		},
+		"GetBookingOptionsOutput": {
+			"type": "object",
+			"properties": {
+				"advisors": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Advisor"
+					}
+				},
+				"transportationOptions": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/TransportationOption"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["advisors", "transportationOptions"],
+			"additionalProperties": false
+		},
+		"BookAppointmentInput": {
+			"type": "object",
+			"properties": {
+				"dealerId": {
+					"type": "string",
+					"description": "The dealer ID (5 chars)"
+				},
+				"appointmentDate": {
+					"type": "string",
+					"description": "Appointment date (YYYY-MM-DD)"
+				},
+				"appointmentTime": {
+					"type": "string",
+					"description": "Appointment time (HH:mm)"
+				},
+				"additionalComments": {
+					"description": "Customer comments",
+					"type": "string"
+				},
+				"customer": {
+					"type": "object",
+					"properties": {
+						"identifier": {
+							"type": "string",
+							"description": "[Open Auto extension] Customer identifier. Required because createAppointment() maps this to Appointment.customer (typed as CustomerSchema), which requires identifier. STAR treats it as server-assigned on booking requests; widget sources it from _meta."
+						},
+						"name": {
+							"type": "object",
+							"properties": {
+								"firstName": {
+									"type": "string"
+								},
+								"lastName": {
+									"type": "string"
+								}
+							},
+							"required": ["firstName", "lastName"],
+							"additionalProperties": false
+						},
+						"contactMethods": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": ["phone", "email", "sms", "other"]
+									},
+									"value": {
+										"type": "string"
+									},
+									"use": {
+										"type": "string",
+										"enum": ["home", "work", "mobile", "other"]
+									}
+								},
+								"required": ["type", "value"],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": ["identifier", "name"],
+					"additionalProperties": false
+				},
+				"vehicle": {
+					"type": "object",
+					"properties": {
+						"vin": {
+							"type": "string"
+						},
+						"year": {
+							"type": "string"
+						},
+						"make": {
+							"type": "string"
+						},
+						"modelName": {
+							"type": "string"
+						},
+						"odometer": {
+							"type": "object",
+							"properties": {
+								"value": {
+									"type": "number"
+								},
+								"uom": {
+									"type": "string",
+									"enum": ["mi", "km"]
+								}
+							},
+							"required": ["value"],
+							"additionalProperties": false
+						}
+					},
+					"required": ["vin"],
+					"additionalProperties": false
+				},
+				"serviceOperations": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/Operation"
+					},
+					"description": "Service operations to book"
+				},
+				"transport": {
+					"type": "object",
+					"properties": {
+						"code": {
+							"type": "string"
+						},
+						"name": {
+							"type": "string"
+						},
+						"comments": {
+							"type": "string"
+						}
+					},
+					"required": ["code"],
+					"additionalProperties": false
+				},
+				"advisor": {
+					"$ref": "openauto-domain.schema.json#/$defs/Advisor"
+				}
+			},
+			"required": ["dealerId", "appointmentDate", "appointmentTime", "customer", "vehicle", "serviceOperations"],
+			"additionalProperties": false
+		},
+		"BookAppointmentOutput": {
+			"type": "object",
+			"properties": {
+				"appointment": {
+					"$ref": "openauto-domain.schema.json#/$defs/Appointment"
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["appointment"],
+			"additionalProperties": false
+		},
+		"StartUpdateWizardInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				}
+			},
+			"additionalProperties": false
+		},
+		"StartUpdateWizardOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"additionalProperties": false
+		},
+		"UpdateAppointmentInput": {
+			"type": "object",
+			"properties": {
+				"appointmentId": {
+					"type": "string",
+					"description": "The appointment ID to update"
+				},
+				"dealerId": {
+					"type": "string",
+					"description": "The dealer ID"
+				},
+				"updates": {
+					"description": "Fields to update (only provided fields are changed)",
+					"$ref": "openauto-domain.schema.json#/$defs/AppointmentUpdates"
+				}
+			},
+			"required": ["appointmentId", "dealerId", "updates"],
+			"additionalProperties": false
+		},
+		"UpdateAppointmentOutput": {
+			"type": "object",
+			"properties": {
+				"success": {
+					"type": "boolean"
+				},
+				"appointment": {
+					"$ref": "openauto-domain.schema.json#/$defs/Appointment"
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["success"],
+			"additionalProperties": false
+		},
+		"SearchProductsInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"make": {
+					"description": "Vehicle make to browse. Any non-empty make name.",
+					"$ref": "openauto-domain.schema.json#/$defs/MakeType"
+				},
+				"bodyStyles": {
+					"description": "Filter models by body style, e.g. [\"SUV\", \"SEDAN\"].",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/BodyStyleType"
+					}
+				},
+				"minPrice": {
+					"description": "Minimum reference price in the configured catalog currency (e.g. BRL or USD), e.g. 30000.",
+					"type": "number"
+				},
+				"maxPrice": {
+					"description": "Maximum reference price in the configured catalog currency (e.g. BRL or USD), e.g. 70000.",
+					"type": "number"
+				},
+				"modelYear": {
+					"description": "Filter to a specific model year, e.g. 2025.",
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				}
+			},
+			"required": ["make"],
+			"additionalProperties": false
+		},
+		"SearchProductsOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"make": {
+					"$ref": "openauto-domain.schema.json#/$defs/MakeType"
+				},
+				"models": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ProductModel"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["make", "models"],
+			"additionalProperties": false
+		},
+		"GetProductTrimsInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"make": {
+					"description": "Vehicle make. Any non-empty make name.",
+					"$ref": "openauto-domain.schema.json#/$defs/MakeType"
+				},
+				"model": {
+					"type": "string",
+					"description": "Model name from search_products response, e.g. \"Model A\", \"Model B\"."
+				},
+				"modelYear": {
+					"description": "Defaults to current model year if omitted.",
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				}
+			},
+			"required": ["make", "model"],
+			"additionalProperties": false
+		},
+		"GetProductTrimsOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"make": {
+					"$ref": "openauto-domain.schema.json#/$defs/MakeType"
+				},
+				"model": {
+					"type": "string"
+				},
+				"modelYear": {
+					"description": "Resolved model year. Absent when no matching versions were found (no year could be resolved).",
+					"type": "integer",
+					"minimum": -9007199254740991,
+					"maximum": 9007199254740991
+				},
+				"trims": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ProductTrim"
+					}
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["make", "model", "trims"],
+			"additionalProperties": false
+		},
+		"CompareProductsInput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicleIds": {
+					"minItems": 2,
+					"maxItems": 5,
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Vehicle IDs from get_product_trims responses. Minimum 2, maximum 5 vehicles."
+				},
+				"focusCategories": {
+					"description": "Categories to highlight in widget card summary, selected based on user intent. Widget falls back to defaults (engine, transmission, fuelEconomy, safety) if omitted.",
+					"maxItems": 4,
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ComparisonCategoryType"
+					}
+				},
+				"badges": {
+					"description": "3–5 word positioning label per vehicle, preferably starting with \"Best for\" (e.g. \"Best for towing\"). Highlights each vehicle's strength relative to user's stated needs. Omit if no specific user angle.",
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ComparisonBadge"
+					}
+				}
+			},
+			"required": ["vehicleIds"],
+			"additionalProperties": false
+		},
+		"CompareProductsOutput": {
+			"type": "object",
+			"properties": {
+				"conversationLocale": {
+					"description": "[Open Auto extension] Language used or explicitly requested in the latest user message. Always supply when known: Portuguese pt-BR, English en-US, Spanish es-MX. Takes priority over host UI language.",
+					"type": "string",
+					"enum": ["pt-BR", "en-US", "es-MX"]
+				},
+				"vehicles": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ComparisonVehicle"
+					}
+				},
+				"categories": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ComparisonCategory"
+					}
+				},
+				"focusCategories": {
+					"type": "array",
+					"items": {
+						"$ref": "openauto-domain.schema.json#/$defs/ComparisonCategoryType"
+					},
+					"description": "Active focus categories — LLM-provided input or server default [engine, transmission, fuelEconomy, safety]."
+				},
+				"SYSTEM_CONSTRAINT": {
+					"type": "object",
+					"propertyNames": {
+						"type": "string"
+					},
+					"additionalProperties": {}
+				}
+			},
+			"required": ["vehicles", "categories", "focusCategories"],
+			"additionalProperties": false
+		}
+	}
+}

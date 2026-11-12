@@ -1,0 +1,45 @@
+{
+	"$schema": "https://turborepo.dev/schema.v2.json",
+	"globalPassThroughEnv": [
+		"BASE_URL",
+		"PORT",
+		"LOG_LEVEL",
+		"OPEN_AUTO_MODULES",
+		"OPEN_AUTO_LOCALE",
+		"DEALER_SEARCH_SCOPE",
+		"TZ",
+		"CI",
+		"PLAYWRIGHT_BROWSERS_PATH"
+	],
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"outputs": ["dist/**"]
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"],
+			"outputs": []
+		},
+		"test:e2e": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"outputs": []
+		},
+		"test:e2e:visual": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"outputs": []
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"test": {
+			"dependsOn": ["^build"],
+			"outputs": []
+		},
+		"clean": {
+			"cache": false
+		}
+	}
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" role="img" aria-label="Nimbus EV silhouette">
+	<title>Nimbus EV silhouette (placeholder)</title>
+	<path d="M40 118 L52 84 Q62 58 110 52 L160 34 Q210 26 252 36 L296 52 Q350 60 360 92 L364 118 Z" fill="#14532d"/>
+	<circle cx="105" cy="118" r="20" fill="#f9fafb" stroke="#111827" stroke-width="8"/>
+	<circle cx="295" cy="118" r="20" fill="#f9fafb" stroke="#111827" stroke-width="8"/>
+</svg>
