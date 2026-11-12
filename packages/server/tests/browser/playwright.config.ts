@@ -3,6 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
 	testDir: '.',
+	// Tests are independent; CI also shards them across jobs (see .github/workflows/ci.yml).
+	fullyParallel: true,
+	workers: process.env.CI ? 2 : undefined,
 	use: { baseURL: 'http://127.0.0.1:5186', screenshot: 'only-on-failure' },
 	webServer: {
 		cwd: resolve(import.meta.dirname, '../..'),
