@@ -50,7 +50,7 @@ pnpm test:apps:visual:docker --update    # regenerate them after an intentional 
 
 In CI the visual step is currently non-blocking (`continue-on-error: true` on the visual step of the `apps-visual` job), because the committed baselines were first generated on arm64 and CI runs x64; E2E stays blocking. To refresh the baselines from CI, run the CI workflow manually (Actions, CI, Run workflow) with `update_snapshots` ticked. It regenerates the baselines in the same container and uploads them as the `apps-visual-baselines` artifact; unzip it over `e2e/apps/tests/__screenshots__`, review the PNGs and commit them. A failing normal run also uploads `e2e/apps/test-results` (actual, expected and diff PNGs) as `apps-visual-report`. Once the x64 baselines are committed and the visual step is green, remove `continue-on-error`.
 
-When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines. Evals and tests against live ChatGPT or Claude are future work and are not part of the release gate.
+When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines. Evals and tests against live ChatGPT or Claude are future work and are not part of the release gate.
 
 ## Commits
 
