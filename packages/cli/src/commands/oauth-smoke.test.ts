@@ -1,5 +1,5 @@
 import { createServer } from 'node:net';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { demoEmailsFromLoginPage, oauthSmoke, pickProtectedTool } from './oauth-smoke.js';
 import { start } from './start.js';
 
@@ -13,8 +13,35 @@ beforeAll(async () => {
 	running = await start({ pack: '@openauto/example-oem', port, tunnel: false }, { log: () => {} });
 });
 afterAll(() => running?.close());
+afterEach(() => vi.restoreAllMocks());
+
+/** Wraps fetch so `server/discover` answers as a 2025-era-only server would. */
+function stubDiscoverWithoutModern() {
+	const realFetch = globalThis.fetch;
+	return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+		if (typeof init?.body === 'string' && init.body.includes('"server/discover"')) {
+			const body = { jsonrpc: '2.0', id: 1, result: { supportedVersions: ['2025-11-25'] } };
+			return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
+		}
+		return realFetch(input, init);
+	});
+}
 
 describe('oauthSmoke', () => {
+	it('oauth-smoke passes when the server offers 2026-07-28', async () => {
+		const report = await oauthSmoke(running.url);
+		expect(report.checks.find((check) => check.name === 'mcp 2026-07-28 discover')).toMatchObject({ ok: true });
+	});
+
+	it('oauth-smoke fails naming 2026-07-28 when discover does not offer it', async () => {
+		stubDiscoverWithoutModern();
+		const report = await oauthSmoke(running.url);
+		expect(report.ok).toBe(false);
+		const discover = report.checks.find((check) => check.name === 'mcp 2026-07-28 discover');
+		expect(discover).toMatchObject({ ok: false });
+		expect(discover?.detail).toContain('MCP server does not offer protocol 2026-07-28');
+	});
+
 	it('oauth-smoke passes against start() on localhost', async () => {
 		const report = await oauthSmoke(running.url);
 		expect(report.checks.filter((check) => !check.ok)).toEqual([]);
