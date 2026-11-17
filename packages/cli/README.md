@@ -2,7 +2,7 @@
 
 The `openauto` command for [Open Auto](https://github.com/OpenAutoForum/openauto): start a demo MCP server for agentic retail automotive experiences, optionally behind a public HTTPS tunnel, validate brand packs and smoke-test deployments.
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 24 or newer.
 
 ## Quick start
 

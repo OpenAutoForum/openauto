@@ -2,7 +2,7 @@
 
 Brand pack contract for [Open Auto](https://github.com/OpenAutoForum/openauto): the config schema, provider interfaces and helpers that turn a brand's configuration and data into something the Open Auto server can serve.
 
-Requires Node.js 22.13 or newer. Zod 4 is a peer dependency.
+Requires Node.js 24 or newer. Zod 4 is a peer dependency.
 
 ## Install
 

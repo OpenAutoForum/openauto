@@ -4,7 +4,7 @@ The [Open Auto](https://github.com/OpenAutoForum/openauto) MCP server core: serv
 
 Most users run it through the CLI: `npx @openauto/cli start` (see [`@openauto/cli`](https://www.npmjs.com/package/@openauto/cli)). Use this package directly to embed the server in your own Node.js process.
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 24 or newer.
 
 ## Install
 
