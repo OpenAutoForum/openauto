@@ -70,9 +70,8 @@ The fastest way: paste the prompt in [docs/create-a-demo-prompt.md](docs/create-
 
 ## Get involved
 
-Open Auto is not accepting outside contributions or pull requests yet. To take part, get in touch:
-
-- **Technical contributors:** [request a briefing](https://openautoforum.org/request-a-briefing) and choose "Technical Contributor".
+- **OEMs, dealers and partners:** [request a briefing](https://openautoforum.org/request-a-briefing) and choose your stakeholder type.
+- **Technical contributors:** the project is not accepting outside contributions or pull requests yet; [request a briefing](https://openautoforum.org/request-a-briefing) and choose "Technical Contributor".
 - **General, media and event questions:** use the [contact page](https://openautoforum.org/contact) or write to [contact@openautoforum.org](mailto:contact@openautoforum.org).
 - **News:** follow [Open Auto on LinkedIn](https://www.linkedin.com/company/openautoforum/).
 
