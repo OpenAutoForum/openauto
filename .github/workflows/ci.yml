@@ -22,7 +22,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Pull requests run the full gate on the merge result, so pushes to main only run what pull requests skip
+  # (WebKit, in the browser job). The release job installs, builds, tests and content-scans on its own.
   verify:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -49,7 +52,7 @@ jobs:
         run: |
           if [ -z "${CONTENT_DENYLIST}" ]; then
             if [ "${IS_FORK_PR}" = "true" ]; then
-              echo "Fork PR without secrets: skipping the content scan (it runs again after merge)."
+              echo "Fork PR without secrets: skipping the content scan (the release job runs it before publishing)."
               exit 0
             fi
             echo "::error::CONTENT_DENYLIST secret is missing; the content scan is required."
@@ -61,7 +64,7 @@ jobs:
           node scripts/scan-content.mjs --dir packages packs scripts e2e $dists
 
   # Browser tests for the widgets, in one job to pay the container and build setup once. Pull requests run
-  # Chromium only; pushes to main and manual runs add WebKit (about 2.5x slower on these runners). Runs in the
+  # Chromium, pushes to main run WebKit (about 2.5x slower on these runners), manual runs run both. Runs in the
   # Playwright image (browsers preinstalled; keep the tag equal to the resolved @playwright/test version, as for
   # apps-e2e) so the job does not download a browser and its system dependencies.
   browser:
@@ -70,7 +73,7 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.65.0-noble
       options: --ipc=host
     env:
-      PROJECTS: ${{ github.event_name == 'pull_request' && '--project=chromium' || '--project=chromium --project=webkit' }}
+      PROJECTS: ${{ github.event_name == 'pull_request' && '--project=chromium' || github.event_name == 'push' && '--project=webkit' || '--project=chromium --project=webkit' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -88,6 +91,7 @@ jobs:
   # @playwright/test version in e2e/apps/package.json) so the visual baselines, generated in the same image,
   # match byte-for-byte rendering.
   apps-e2e:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble
