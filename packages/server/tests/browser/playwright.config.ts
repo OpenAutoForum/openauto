@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
 	testDir: '.',
-	// Tests are independent. CI runs Chromium on pull requests and adds WebKit on main (see .github/workflows/ci.yml).
+	// Tests are independent. CI runs Chromium on pull requests and WebKit on main (see .github/workflows/ci.yml).
 	fullyParallel: true,
 	workers: process.env.CI ? 2 : undefined,
 	use: { baseURL: 'http://127.0.0.1:5186', screenshot: 'only-on-failure' },

@@ -25,7 +25,7 @@ pnpm test:apps         # widget E2E through the ChatGPT and Claude host runtimes
 
 Run the same gate CI runs before you open a pull request: `pnpm install && pnpm build && pnpm typecheck && pnpm lint && pnpm format && pnpm test && pnpm test:apps`.
 
-The content scan checks for terms on a private denylist that only maintainers hold. Without it, `pnpm scan` and the hooks print a notice and pass; CI runs the full scan on every change after merge, and on pull requests from this repository.
+The content scan checks for terms on a private denylist that only maintainers hold. Without it, `pnpm scan` and the hooks print a notice and pass; CI runs the full scan on pull requests from this repository, and the release job runs it again before publishing.
 
 The browser suite needs Playwright browsers: `pnpm --filter @openauto/server exec playwright install`.
 
@@ -48,7 +48,7 @@ pnpm test:apps:visual:docker             # check against the baselines in the co
 pnpm test:apps:visual:docker --update    # regenerate them after an intentional UI change, then commit the PNGs
 ```
 
-In CI the visual step is currently non-blocking (`continue-on-error: true` on the visual step of the `apps-visual` job), because the committed baselines were first generated on arm64 and CI runs x64, so the `apps-visual` job runs only on manual runs of the CI workflow; E2E stays blocking. The widget browser tests run Chromium on pull requests and add WebKit on pushes to `main`. To refresh the baselines from CI, run the CI workflow manually (Actions, CI, Run workflow) with `update_snapshots` ticked. It regenerates the baselines in the same container and uploads them as the `apps-visual-baselines` artifact; unzip it over `e2e/apps/tests/__screenshots__`, review the PNGs and commit them. A failing normal run also uploads `e2e/apps/test-results` (actual, expected and diff PNGs) as `apps-visual-report`. Once the x64 baselines are committed and the visual step is green, remove `continue-on-error`.
+In CI the visual step is currently non-blocking (`continue-on-error: true` on the visual step of the `apps-visual` job), because the committed baselines were first generated on arm64 and CI runs x64, so the `apps-visual` job runs only on manual runs of the CI workflow; E2E stays blocking. The widget browser tests run Chromium on pull requests and WebKit on pushes to `main`; pushes to `main` run no other CI job, because pull requests already ran them on the merge result. To refresh the baselines from CI, run the CI workflow manually (Actions, CI, Run workflow) with `update_snapshots` ticked. It regenerates the baselines in the same container and uploads them as the `apps-visual-baselines` artifact; unzip it over `e2e/apps/tests/__screenshots__`, review the PNGs and commit them. A failing normal run also uploads `e2e/apps/test-results` (actual, expected and diff PNGs) as `apps-visual-report`. Once the x64 baselines are committed and the visual step is green, remove `continue-on-error`.
 
 When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines. Evals and tests against live ChatGPT or Claude are future work and are not part of the release gate.
 
