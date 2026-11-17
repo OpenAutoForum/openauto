@@ -1,11 +1,32 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BRAND_DIR = join(ROOT, '.github/assets/brand');
+
+const TRADEMARK =
+	'Open Auto and the Open Auto logo are trademarks of their respective owner and are not licensed under Apache 2.0.';
+
+const read = (file) => readFileSync(join(ROOT, file), 'utf8');
+
+// Every image path in a markdown file that points into the brand folder, resolved from that file.
+function brandRefs(file) {
+	const refs = [...read(file).matchAll(/(?:src|srcset)="([^"]+)"|!\[[^\]]*\]\(([^)\s]+)\)/g)]
+		.map((m) => m[1] ?? m[2])
+		.filter((p) => p.includes('assets/brand/'));
+	return refs.map((p) => resolve(ROOT, dirname(file), p));
+}
+
+const markdownFiles = () => [
+	'README.md',
+	'CONTRIBUTING.md',
+	...readdirSync(join(ROOT, 'docs'))
+		.filter((f) => f.endsWith('.md'))
+		.map((f) => `docs/${f}`),
+];
 
 function pngSize(path) {
 	const buf = readFileSync(path);
@@ -37,4 +58,22 @@ test('banner is 2560x640 (1280x320 at 2x)', () => {
 
 test('social preview is 1280x640', () => {
 	assert.deepEqual(pngSize(join(BRAND_DIR, 'social-preview.png')), { width: 1280, height: 640 });
+});
+
+test('README opens with the banner linked to the site', () => {
+	const top = read('README.md').split('\n## ')[0];
+	assert.match(
+		top,
+		/href="https:\/\/www\.openautoforum\.org\/"[^>]*>\s*<img [^>]*src="\.github\/assets\/brand\/banner\.png"/,
+	);
+});
+
+test('trademark sentence is in README and NOTICE', () => {
+	for (const file of ['README.md', 'NOTICE']) assert.ok(read(file).includes(TRADEMARK), file);
+});
+
+test('every referenced brand asset exists', () => {
+	for (const file of markdownFiles()) {
+		for (const path of brandRefs(file)) assert.ok(existsSync(path), `${file} -> ${path}`);
+	}
 });
