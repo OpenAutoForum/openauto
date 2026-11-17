@@ -54,7 +54,7 @@ It needs network access to Google Fonts and fails if the fonts do not load. The 
 
 ## Brand packs and widgets
 
-The Open Auto brand identifies the project, not the experiences built with it. Widgets and everything a pack renders use the pack's own brand (`theme`, `logoUrl`), never Open Auto's. See [create-a-pack.md](create-a-pack.md).
+The Open Auto brand identifies the project, not the experiences built with it. Widgets and everything a pack renders use the pack's own brand (`theme.primaryColor`, `theme.accentColor`, `theme.logoUrl`), never Open Auto's. See [create-a-pack.md](create-a-pack.md).
 
 ## Trademark
 

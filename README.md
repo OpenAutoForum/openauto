@@ -6,7 +6,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-FFCC00?labelColor=000000" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D22.13-FFCC00?labelColor=000000" alt="Node.js 22.13 or newer">
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-FFCC00?labelColor=000000" alt="MCP server"></a>
-  <a href="https://www.openautoforum.org/"><img src="https://img.shields.io/badge/openautoforum.org-000000?labelColor=000000" alt="openautoforum.org"></a>
+  <a href="https://www.openautoforum.org/"><img src="https://img.shields.io/badge/web-openautoforum.org-FFCC00?labelColor=000000" alt="openautoforum.org"></a>
 </p>
 
 # Open Auto

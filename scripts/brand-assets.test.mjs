@@ -86,3 +86,15 @@ test('docs start with a theme-aware logo header linked to the README', () => {
 		assert.match(head, /<img [^>]*src="[^"]*logo-black\.svg"/, file);
 	}
 });
+
+test('README badges use the brand colors', () => {
+	const badges = [...read('README.md').matchAll(/https:\/\/img\.shields\.io\/badge\/[^"]+/g)].map((m) => m[0]);
+	assert.ok(badges.length > 0);
+	for (const url of badges) assert.match(url, /-FFCC00\?labelColor=000000$/, url);
+});
+
+test('brand page names the pack theme fields by their schema path', () => {
+	const md = read('docs/brand.md');
+	for (const field of ['theme.primaryColor', 'theme.accentColor', 'theme.logoUrl'])
+		assert.ok(md.includes(field), field);
+});
