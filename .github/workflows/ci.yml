@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       update_snapshots:
@@ -57,25 +60,17 @@ jobs:
           # shellcheck disable=SC2086
           node scripts/scan-content.mjs --dir packages packs scripts e2e $dists
 
-  # Browser tests for the widgets. WebKit is about 2.5x slower than Chromium on these runners, so it gets more
-  # shards. Runs in the Playwright image (browsers preinstalled; keep the tag equal to the resolved
-  # @playwright/test version, as for apps-e2e) so no job downloads a browser and its system dependencies.
+  # Browser tests for the widgets, in one job to pay the container and build setup once. Pull requests run
+  # Chromium only; pushes to main and manual runs add WebKit (about 2.5x slower on these runners). Runs in the
+  # Playwright image (browsers preinstalled; keep the tag equal to the resolved @playwright/test version, as for
+  # apps-e2e) so the job does not download a browser and its system dependencies.
   browser:
-    name: browser (${{ matrix.project }} ${{ matrix.shard }}/${{ matrix.total }})
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble
       options: --ipc=host
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { project: chromium, shard: 1, total: 2 }
-          - { project: chromium, shard: 2, total: 2 }
-          - { project: webkit, shard: 1, total: 4 }
-          - { project: webkit, shard: 2, total: 4 }
-          - { project: webkit, shard: 3, total: 4 }
-          - { project: webkit, shard: 4, total: 4 }
+    env:
+      PROJECTS: ${{ github.event_name == 'pull_request' && '--project=chromium' || '--project=chromium --project=webkit' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -85,26 +80,18 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # A no-op while the image tag matches; downloads the browser if @playwright/test moved ahead of it.
-      - run: pnpm --filter @openauto/server exec playwright install ${{ matrix.project }}
-      - run: >-
-          pnpm --filter @openauto/server exec playwright test --config tests/browser/playwright.config.ts
-          --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.total }}
+      # A no-op while the image tag matches; downloads the browsers if @playwright/test moved ahead of it.
+      - run: pnpm --filter @openauto/server exec playwright install chromium webkit
+      - run: pnpm --filter @openauto/server exec playwright test --config tests/browser/playwright.config.ts $PROJECTS
 
-  # Widget end-to-end tests (sunpeak inspector + Playwright). sunpeak runs one worker in CI, so the suite is
-  # sharded across jobs instead. Runs in the official Playwright image (keep the tag equal to the
+  # Widget end-to-end tests (sunpeak inspector + Playwright). Runs in the official Playwright image (keep the tag equal to the
   # @playwright/test version in e2e/apps/package.json) so the visual baselines, generated in the same image,
   # match byte-for-byte rendering.
   apps-e2e:
-    name: apps-e2e (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble
       options: --ipc=host
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -115,22 +102,23 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       # E2E is the blocking gate.
-      - run: pnpm --filter @openauto/e2e-apps exec playwright test --grep-invert @visual --shard=${{ matrix.shard }}/3
+      - run: pnpm --filter @openauto/e2e-apps exec playwright test --grep-invert @visual
       - name: Upload Playwright report and actual screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: apps-e2e-report-${{ matrix.shard }}
+          name: apps-e2e-report
           path: |
             e2e/apps/playwright-report
             e2e/apps/test-results
           if-no-files-found: ignore
           retention-days: 7
 
-  # Visual regression runs in its own job so it does not add to the e2e time. The step is non-blocking until baselines
-  # generated on this x64 runner are committed (they were first generated on arm64). Remove continue-on-error
-  # once they are; see "Widget tests" in CONTRIBUTING.md.
+  # Visual regression runs only on manual runs (Actions, CI, Run workflow): it is non-blocking until baselines
+  # generated on this x64 runner are committed (they were first generated on arm64), so it would only spend runner
+  # minutes on every push. Once they are, remove continue-on-error and the `if`; see "Widget tests" in CONTRIBUTING.md.
   apps-visual:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.0-noble

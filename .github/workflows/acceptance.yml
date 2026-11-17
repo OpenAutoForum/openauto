@@ -3,6 +3,9 @@ name: Acceptance
 on:
   workflow_dispatch:
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 
 permissions:
   contents: read
@@ -21,7 +24,8 @@ jobs:
       - run: scripts/acceptance.sh
 
   tunnel:
-    # Depends on the public network (Cloudflare Quick Tunnels): reported, never gating.
+    # Depends on the public network (Cloudflare Quick Tunnels) and never gates, so it runs only on manual runs.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
