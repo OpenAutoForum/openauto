@@ -2,8 +2,9 @@ import { readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin, transformWithEsbuild } from 'vite';
+import babel from '@rolldown/plugin-babel';
+import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 const __dirname = import.meta.dirname;
 const require = createRequire(import.meta.url);
@@ -29,35 +30,12 @@ function getWidgetEntries(): Record<string, string> {
 	return entries;
 }
 
-const KEEP_IDENTIFIERS = { minifyIdentifiers: false, minifySyntax: true, minifyWhitespace: true } as const;
-
-/** Vite forces minifyWhitespace off for ES library builds; re-minify each chunk, still keeping identifiers. */
-function minifyKeepingIdentifiers(): Plugin {
-	return {
-		name: 'minify-keeping-identifiers',
-		apply: 'build',
-		// generateBundle runs after Vite's own esbuild renderChunk, which would re-add whitespace.
-		async generateBundle(_options, bundle) {
-			for (const chunk of Object.values(bundle)) {
-				if (chunk.type !== 'chunk') continue;
-				chunk.code = (
-					await transformWithEsbuild(chunk.code, chunk.fileName, { ...KEEP_IDENTIFIERS, format: 'esm' })
-				).code;
-			}
-		},
-	};
-}
-
-export default defineConfig(({ command, mode }) => ({
-	plugins: [tailwindcss(), react({ babel: { plugins: ['babel-plugin-react-compiler'] } }), minifyKeepingIdentifiers()],
+export default defineConfig(({ mode }) => ({
+	plugins: [tailwindcss(), react(), babel({ presets: [reactCompilerPreset()] })],
 	root: 'widgets',
 	define: {
 		'process.env.NODE_ENV': JSON.stringify(mode === 'development' ? 'development' : 'production'),
 	},
-	// Minify syntax and whitespace but keep identifiers: mangled short names are arbitrary and can trip content scanning.
-	...(command === 'build' && {
-		esbuild: KEEP_IDENTIFIERS,
-	}),
 	resolve: {
 		dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
 		alias: zodV4CorePath
@@ -78,10 +56,14 @@ export default defineConfig(({ command, mode }) => ({
 			formats: ['es'],
 			fileName: (_format, entryName) => `${entryName}.js`,
 		},
-		rollupOptions: {
-			output: { assetFileNames: '[name].[ext]' },
+		rolldownOptions: {
+			output: {
+				assetFileNames: '[name].[ext]',
+				// Minify syntax and whitespace but keep identifiers: mangled short names are arbitrary and can trip content scanning.
+				// Vite skips whitespace minification for ES library builds by default (codegen: false); re-enable it here.
+				minify: { compress: true, mangle: false, codegen: true },
+			},
 		},
-		minify: 'esbuild',
 		assetsInlineLimit: 100000,
 		cssCodeSplit: false,
 	},

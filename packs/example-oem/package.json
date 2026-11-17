@@ -43,9 +43,9 @@
 		"@openauto/server": "workspace:*",
 		"@openauto/standards": "workspace:*",
 		"@openauto/tsconfig": "workspace:*",
-		"esbuild": "^0.25.0",
+		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2",
-		"vitest": "4.1.12"
+		"vitest": "5.1.0"
 	},
 	"publishConfig": {
 		"access": "public",
