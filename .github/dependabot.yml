@@ -33,13 +33,13 @@ updates:
       - dependency-name: vitest
         update-types: ["version-update:semver-major"]
       - dependency-name: esbuild
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "@biomejs/biome"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@modelcontextprotocol/*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@hono/mcp"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: react-intl
         update-types: ["version-update:semver-major"]
       - dependency-name: lucide-react
