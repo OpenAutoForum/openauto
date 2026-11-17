@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BRAND_DIR = join(ROOT, '.github/assets/brand');
 
 const TRADEMARK =
-	'Open Auto and the Open Auto logo are trademarks of their respective owner and are not licensed under Apache 2.0.';
+	'Open Auto and the Open Auto logo are trademarks of Open Auto, Inc. and are not licensed under Apache 2.0.';
 
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 

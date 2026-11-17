@@ -145,4 +145,4 @@ Copyright 2026 CI&T
 
 Licensed under the [Apache License, Version 2.0](LICENSE); see [NOTICE](NOTICE). Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Open Auto and the Open Auto logo are trademarks of their respective owner and are not licensed under Apache 2.0.
+Open Auto and the Open Auto logo are trademarks of Open Auto, Inc. and are not licensed under Apache 2.0.

@@ -58,4 +58,4 @@ The Open Auto brand identifies the project, not the experiences built with it. W
 
 ## Trademark
 
-Open Auto and the Open Auto logo are trademarks of their respective owner and are not licensed under Apache 2.0.
+Open Auto and the Open Auto logo are trademarks of Open Auto, Inc. and are not licensed under Apache 2.0.
