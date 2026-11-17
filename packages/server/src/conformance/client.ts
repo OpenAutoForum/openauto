@@ -1,5 +1,4 @@
-import { Client } from '@modelcontextprotocol/client';
-import { InMemoryTransport } from '@modelcontextprotocol/client';
+import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { BrandPack } from '@openauto/brand-pack';
 import { activatePack } from '../pack/active-pack.js';

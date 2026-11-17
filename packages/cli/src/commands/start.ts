@@ -190,6 +190,7 @@ export async function start(opts: StartOptions, deps: StartDeps = {}): Promise<R
 			demoUsers,
 		} = await createApp(pack as Parameters<typeof createApp>[0], {
 			baseUrl: url,
+			host,
 			...(opts.locale && { locale: opts.locale }),
 			...(opts.modules !== undefined && { modules: opts.modules }),
 			...(opts.dealerSearchScope !== undefined && { dealerSearchScope: opts.dealerSearchScope }),

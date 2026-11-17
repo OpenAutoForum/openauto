@@ -13,7 +13,11 @@ const init = {
 	method: 'initialize',
 	params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } },
 };
-const mcpHeaders = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+const mcpHeaders = {
+	'content-type': 'application/json',
+	accept: 'application/json, text/event-stream',
+	host: 'example.test',
+};
 
 afterEach(() => {
 	vi.restoreAllMocks();

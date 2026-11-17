@@ -56,7 +56,7 @@ describe('start', () => {
 		);
 		cleanups.push(running.close);
 		expect(running.url).toBe('http://localhost:3200');
-		expect(createAppSpy.mock.calls[0]?.[1]).toMatchObject({ baseUrl: 'http://localhost:3200' });
+		expect(createAppSpy.mock.calls[0]?.[1]).toMatchObject({ baseUrl: 'http://localhost:3200', host: '0.0.0.0' });
 		expect(await isListening(port)).toBe(true);
 		// 0.0.0.0 also answers on a non-loopback interface (skipped where the machine has none).
 		const lan = Object.values(networkInterfaces())

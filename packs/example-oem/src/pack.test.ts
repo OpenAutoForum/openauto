@@ -115,7 +115,11 @@ describe('example-oem pack', () => {
 		expect((await app.request('/pack-assets/strata.svg')).status).toBe(200);
 		const response = await app.request('/mcp', {
 			method: 'POST',
-			headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+			headers: {
+				'content-type': 'application/json',
+				accept: 'application/json, text/event-stream',
+				host: 'kestrel-demo.example.com',
+			},
 			body: JSON.stringify({
 				jsonrpc: '2.0',
 				id: 1,
@@ -135,7 +139,11 @@ describe('example-oem pack', () => {
 		const { app } = await createApp(pack, { baseUrl: 'http://localhost:3200', jsonResponse: true });
 		const response = await app.request('/mcp', {
 			method: 'POST',
-			headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+			headers: {
+				'content-type': 'application/json',
+				accept: 'application/json, text/event-stream',
+				host: 'kestrel-demo.example.com',
+			},
 			body: JSON.stringify({
 				jsonrpc: '2.0',
 				id: 1,
