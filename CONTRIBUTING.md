@@ -23,7 +23,7 @@ pnpm --filter @openauto/server test:browser   # widget browser tests (Playwright
 pnpm test:apps         # widget E2E through the ChatGPT and Claude host runtimes (sunpeak + Playwright)
 ```
 
-Run the same gate CI runs before you open a pull request: `pnpm install && pnpm build && pnpm typecheck && pnpm lint && pnpm format && pnpm test`.
+Run the same gate CI runs before you open a pull request: `pnpm install && pnpm build && pnpm typecheck && pnpm lint && pnpm format && pnpm test && pnpm test:apps`.
 
 The content scan checks for terms on a private denylist that only maintainers hold. Without it, `pnpm scan` and the hooks print a notice and pass; CI runs the full scan on every change after merge, and on pull requests from this repository.
 
