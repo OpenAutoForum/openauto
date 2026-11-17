@@ -30,3 +30,11 @@ test('logo SVGs use a single fill color', () => {
 test('icon is 180x180', () => {
 	assert.deepEqual(pngSize(join(BRAND_DIR, 'icon.png')), { width: 180, height: 180 });
 });
+
+test('banner is 2560x640 (1280x320 at 2x)', () => {
+	assert.deepEqual(pngSize(join(BRAND_DIR, 'banner.png')), { width: 2560, height: 640 });
+});
+
+test('social preview is 1280x640', () => {
+	assert.deepEqual(pngSize(join(BRAND_DIR, 'social-preview.png')), { width: 1280, height: 640 });
+});
