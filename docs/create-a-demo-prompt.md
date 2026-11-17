@@ -4,7 +4,7 @@
 
 Copy the prompt below into a coding agent that can edit files and run commands (Claude Code, Codex, Cursor and similar), in an **empty directory**. Fill in the "My demo" section first. The agent builds a brand pack, checks it with `openauto pack validate` and the conformance suite, runs it, and smoke-tests it. You end up with a server you can connect to ChatGPT.
 
-You need Node.js 22.13 or newer. Docker is optional (step 8).
+You need Node.js 24 or newer. Docker is optional (step 8).
 
 For a hand-written walkthrough of the same pieces, see [create-a-pack.md](create-a-pack.md).
 
@@ -47,12 +47,12 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
 ## Steps
 
 1. Scaffold the package.
-   - `package.json`: `"type": "module"`, `"engines": { "node": ">=22.13.0" }`, an `exports` map whose `.` entry
+   - `package.json`: `"type": "module"`, `"engines": { "node": ">=24.0.0" }`, an `exports` map whose `.` entry
      points at `./dist/index.js` (types `./dist/index.d.ts`), `"files": ["dist", "assets"]`, scripts `build`
      (`tsc -p tsconfig.build.json`), `typecheck` (`tsc --noEmit`) and `test` (`vitest run`).
    - Dependencies: `@openauto/brand-pack`, `@openauto/cli` (it runs the server, so it must be a runtime
      dependency) and `zod` (a peer dependency of brand-pack). Dev dependencies: `@openauto/server`,
-     `@openauto/standards`, `@openauto/example-oem`, `typescript`, `@types/node` (major 22) and `vitest` at the
+     `@openauto/standards`, `@openauto/example-oem`, `typescript`, `@types/node` (major 24) and `vitest` at the
      version range `@openauto/server` declares in its `peerDependencies` (check with `npm view` or its
      `package.json`).
    - If Registry is a URL: create `.npmrc` with the single line `@openauto:registry=<that URL>` and depend on
@@ -107,7 +107,7 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
      Both must pass.
    - Stop the server afterwards.
 8. Optional, only if Docker is available and Registry is `npm` (skip this step with a local registry: the
-   build container cannot reach it portably). Write a `Dockerfile` with a build stage (`node:22-alpine`,
+   build container cannot reach it portably). Write a `Dockerfile` with a build stage (`node:24-alpine`,
    install, build, then `npm prune --omit=dev`) and a runtime stage that copies `package.json`, `node_modules`,
    `dist` and `assets`, runs as `USER node`, sets `EXPOSE 3200`, and starts with
    `CMD ["node", "node_modules/@openauto/cli/dist/bin.js", "start", "--pack", "./dist/index.js", "--host", "0.0.0.0"]`.

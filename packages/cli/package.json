@@ -13,7 +13,7 @@
 	},
 	"type": "module",
 	"engines": {
-		"node": ">=22.13.0"
+		"node": ">=24.0.0"
 	},
 	"bin": {
 		"openauto": "dist/bin.js"
@@ -45,7 +45,7 @@
 	},
 	"devDependencies": {
 		"@openauto/tsconfig": "workspace:*",
-		"@types/node": "^25.1.0",
+		"@types/node": "^24.19.2",
 		"esbuild": "^0.25.0",
 		"typescript": "^5.9.3",
 		"vitest": "4.1.12"

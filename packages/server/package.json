@@ -13,7 +13,7 @@
 	},
 	"type": "module",
 	"engines": {
-		"node": ">=22.13.0"
+		"node": ">=24.0.0"
 	},
 	"files": [
 		"LICENSE",
@@ -58,7 +58,7 @@
 		"@openauto/tsconfig": "workspace:*",
 		"@playwright/test": "^1.60.0",
 		"@tailwindcss/vite": "^4.1.8",
-		"@types/node": "^26.1.2",
+		"@types/node": "^24.19.2",
 		"@types/react": "^19.1.5",
 		"@types/react-dom": "^19.1.5",
 		"@types/zipcodes": "^8.0.5",

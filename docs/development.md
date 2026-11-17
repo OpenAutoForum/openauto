@@ -6,7 +6,7 @@ How to build, run, test and self-host Open Auto from a checkout of this reposito
 
 ## Run from a checkout
 
-Requires Node.js 22.13 or newer and git. The packages are not on npm yet, so run it from a checkout:
+Requires Node.js 24 or newer and git. The packages are not on npm yet, so run it from a checkout:
 
 ```bash
 git clone https://github.com/OpenAutoForum/openauto.git
@@ -57,7 +57,7 @@ Both accept every `openauto start` option, for example `pnpm dev --pack ./path/t
 
 ## Toolchain
 
-- Node.js `>=22.13.0`
+- Node.js `>=24.0.0`
 - pnpm `10.15.1`, via corepack: `corepack enable`
 - TypeScript, ESM only, `.js` extensions on local imports
 - Biome (tabs, single quotes, 120 columns), Vitest, Turborepo, Zod 4 (define the schema first, infer the type)

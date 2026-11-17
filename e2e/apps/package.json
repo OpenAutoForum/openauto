@@ -14,7 +14,7 @@
 		"@openauto/cli": "workspace:*",
 		"@openauto/tsconfig": "workspace:*",
 		"@playwright/test": "1.65.0",
-		"@types/node": "^26.1.2",
+		"@types/node": "^24.19.2",
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
 		"sunpeak": "0.20.96",
