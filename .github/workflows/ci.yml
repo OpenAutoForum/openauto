@@ -120,7 +120,7 @@ jobs:
 
   # Visual regression runs only on manual runs (Actions, CI, Run workflow): it is non-blocking until baselines
   # generated on this x64 runner are committed (they were first generated on arm64), so it would only spend runner
-  # minutes on every push. Once they are, remove continue-on-error and the `if`; see "Widget tests" in CONTRIBUTING.md.
+  # minutes on every push. Once they are, remove continue-on-error and the `if`; see "Widget tests" in docs/development.md.
   apps-visual:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
