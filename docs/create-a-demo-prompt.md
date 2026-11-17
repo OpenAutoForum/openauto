@@ -1,3 +1,5 @@
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../.github/assets/brand/logo-white.svg"><img src="../.github/assets/brand/logo-black.svg" alt="Open Auto" width="160"></picture></a>
+
 # Create a demo with your coding agent
 
 Copy the prompt below into a coding agent that can edit files and run commands (Claude Code, Codex, Cursor and similar), in an **empty directory**. Fill in the "My demo" section first. The agent builds a brand pack, checks it with `openauto pack validate` and the conformance suite, runs it, and smoke-tests it. You end up with a server you can connect to ChatGPT.

@@ -1,3 +1,5 @@
+<a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/logo-white.svg"><img src=".github/assets/brand/logo-black.svg" alt="Open Auto" width="160"></picture></a>
+
 # Contributing to Open Auto
 
 Thanks for helping. Open Auto is maintained by Open Auto Forum and Open Auto contributors.

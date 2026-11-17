@@ -1,3 +1,5 @@
+<a href="../README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../.github/assets/brand/logo-white.svg"><img src="../.github/assets/brand/logo-black.svg" alt="Open Auto" width="160"></picture></a>
+
 # Create a brand pack
 
 A brand pack is an ES module whose default export describes one brand: configuration (name, locales, market, theme, notices, policy) plus **providers** that supply data. `@openauto/example-oem` (`packs/example-oem`) is the template; this guide walks through it. To have a coding agent do all of this for you, use [create-a-demo-prompt.md](create-a-demo-prompt.md).

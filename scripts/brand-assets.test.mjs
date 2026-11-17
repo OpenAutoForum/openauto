@@ -77,3 +77,12 @@ test('every referenced brand asset exists', () => {
 		for (const path of brandRefs(file)) assert.ok(existsSync(path), `${file} -> ${path}`);
 	}
 });
+
+test('docs start with a theme-aware logo header linked to the README', () => {
+	for (const file of ['CONTRIBUTING.md', 'docs/create-a-pack.md', 'docs/create-a-demo-prompt.md', 'docs/brand.md']) {
+		const head = read(file).slice(0, 600);
+		assert.match(head, /^<a href="(\.\.\/)?README\.md"><picture>/, file);
+		assert.match(head, /prefers-color-scheme: dark\)" srcset="[^"]*logo-white\.svg"/, file);
+		assert.match(head, /<img [^>]*src="[^"]*logo-black\.svg"/, file);
+	}
+});
