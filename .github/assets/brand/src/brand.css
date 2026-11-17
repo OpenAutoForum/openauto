@@ -1,0 +1,33 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html,
+body {
+	background: #000000;
+	color: #ffffff;
+	font-family: Lato, Arial, sans-serif;
+}
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	overflow: hidden;
+}
+.logo {
+	display: block;
+}
+.headline {
+	font-family: "Bungee Hairline", Impact, sans-serif;
+	color: #ffcc00;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	line-height: 1.25;
+}
+.subline {
+	color: #c6c6c6;
+}
+.nowrap {
+	white-space: nowrap;
+}

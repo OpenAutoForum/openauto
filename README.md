@@ -1,3 +1,14 @@
+<p align="center">
+  <a href="https://www.openautoforum.org/"><img src=".github/assets/brand/banner.png" alt="Open Auto: Building the shared foundation for AI-native automotive retail" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-FFCC00?labelColor=000000" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13-FFCC00?labelColor=000000" alt="Node.js 22.13 or newer">
+  <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-FFCC00?labelColor=000000" alt="MCP server"></a>
+  <a href="https://www.openautoforum.org/"><img src="https://img.shields.io/badge/web-openautoforum.org-FFCC00?labelColor=000000" alt="openautoforum.org"></a>
+</p>
+
 # Open Auto
 
 Open Auto is an open-source MCP server for agentic retail automotive experiences. It exposes service scheduling, inventory search and product comparison as tools and interactive widgets that ChatGPT and other MCP clients can call. Everything is driven by a **brand pack**: a small TypeScript module with configuration and data providers, so you can swap the fictional demo brand for your own.
@@ -133,3 +144,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 Copyright 2026 CI&T
 
 Licensed under the [Apache License, Version 2.0](LICENSE); see [NOTICE](NOTICE). Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Open Auto and the Open Auto logo are trademarks of Open Auto, Inc. and are not licensed under Apache 2.0.

@@ -26,7 +26,8 @@
 		"notices": "node scripts/generate-notices.mjs",
 		"registry:local": "bash scripts/registry-local.sh",
 		"publish:local": "bash scripts/publish-local.sh",
-		"prepare": "node scripts/install-hooks.mjs"
+		"prepare": "node scripts/install-hooks.mjs",
+		"brand:render": "node scripts/render-brand.mjs"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.13",
