@@ -1,4 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { OpenAutoModule } from '@openauto/brand-pack';
 import { backendMessage } from '../lib/backend-i18n.js';
 import { resolveLocale } from '../lib/locale-config.js';

@@ -26,7 +26,7 @@ export async function loadCustomerAppointments(
 					name: 'get_appointments',
 					arguments: { dealerId: dealer.id, vin },
 				});
-				const rows = result.structuredContent?.appointments;
+				const rows = (result.structuredContent as { appointments?: unknown } | undefined)?.appointments;
 				if (result.isError || !Array.isArray(rows)) throw new Error('Invalid appointment response');
 				for (const appointment of rows as Appointment[]) {
 					const timezone = appointment.appointmentTimezone ?? dealer.timezone ?? getMarket().timezone;

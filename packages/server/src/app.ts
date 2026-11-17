@@ -5,7 +5,7 @@
  * - Mock OAuth endpoints (demo only)
  * - CORS for MCP hosts
  * - Per-tool auth middleware (progressive auth)
- * - Stateless MCP endpoint using @hono/mcp StreamableHTTPTransport
+ * - Stateless MCP endpoint (MCP SDK v2 web-standard Streamable HTTP transport)
  * - Static asset serving for widget bundles (GET /assets/*) and pack assets (GET /pack-assets/*)
  * - Dev proxy to the widget UI dev server when runtime.devUiOrigin is set (HTTP only)
  */
@@ -13,12 +13,11 @@
 import { existsSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { StreamableHTTPTransport } from '@hono/mcp';
+import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import type { BrandPack, LoadedBrandPack } from '@openauto/brand-pack';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { HTTPException } from 'hono/http-exception';
-import { perToolAuth } from './auth/mcp-auth-handler.js';
+import { type AuthEnv, perToolAuth } from './auth/mcp-auth-handler.js';
 import { createLogger } from './lib/logger.js';
 import { getEnabledModules, servedOAuthScopes } from './lib/modules.js';
 import { extractTokenClaims, type MockUser, registerOAuthRoutes } from './mock-oauth.js';
@@ -146,33 +145,36 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 		return serveStatic(resolve(assetsDir), c.req.path.replace(/^\/pack-assets\//, ''));
 	});
 
-	app.use('/mcp', perToolAuth({ tokenVerifier: extractTokenClaims }));
-
-	app.all('/mcp', async (c) => {
+	const mcp = new Hono<AuthEnv>();
+	mcp.use(perToolAuth({ tokenVerifier: extractTokenClaims }));
+	mcp.all('/', async (c) => {
 		try {
 			// Quick Tunnels do not support SSE, so the CLI sets jsonResponse for --tunnel.
-			const transport = new StreamableHTTPTransport({ enableJsonResponse: getRuntime().jsonResponse });
-			const server = createMcpServer();
-			await server.connect(transport);
-			return await transport.handleRequest(c);
-		} catch (err) {
-			// The transport rejects bad requests (406/404/400...) with an HTTPException carrying a JSON-RPC error
-			// body that MCP clients use to renegotiate; pass it through instead of masking it as a 500.
-			if (err instanceof HTTPException) {
+			const transport = new WebStandardStreamableHTTPServerTransport({
+				sessionIdGenerator: undefined,
+				enableJsonResponse: getRuntime().jsonResponse,
+			});
+			await createMcpServer().connect(transport);
+			const res = await transport.handleRequest(c.req.raw, { authInfo: c.get('auth') });
+			// Rejections (406/404/400...) come back as responses carrying a JSON-RPC error body that MCP clients use to
+			// renegotiate; pass them through as-is and log them.
+			if (res.status >= 400) {
 				logger.warn(
 					{
-						status: err.status,
+						status: res.status,
 						accept: c.req.header('accept'),
 						mcpProtocolVersion: c.req.header('mcp-protocol-version'),
 					},
 					'MCP transport rejected request',
 				);
-				return err.getResponse();
 			}
+			return res;
+		} catch (err) {
 			logger.error({ err, method: c.req.method }, 'MCP handler error');
 			return c.json({ error: 'Internal server error' }, 500);
 		}
 	});
+	app.route('/mcp', mcp);
 
 	return { app, pack: loaded, demoUsers };
 }

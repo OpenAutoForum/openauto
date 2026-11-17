@@ -4,13 +4,15 @@ import zipcodes from 'zipcodes';
 import { activatePack, requireProvider, resetActivePack } from '../pack/active-pack.js';
 import { testPack } from '../test-support/test-pack.js';
 import { resolveInventoryLocation } from './inventory-location.js';
+import type { ToolRequestContext } from './request-context.js';
 
 const hostLocation = { latitude: 4.711, longitude: -74.0721 };
-const anonymous = { _meta: { 'openai/userLocation': hostLocation } };
-const authenticated = {
+const anonymous: ToolRequestContext = { mcpReq: { _meta: { 'openai/userLocation': hostLocation } } };
+const signedInAs = (clientId: string, scopes?: string[]): ToolRequestContext => ({
 	...anonymous,
-	authInfo: { clientId: 'cust-test-001', scopes: ['profile'] },
-};
+	http: { authInfo: { token: 'demo-test', clientId, scopes: scopes ?? [] } },
+});
+const authenticated = signedInAs('cust-test-001', ['profile']);
 
 describe('inventory location priority', () => {
 	beforeEach(() => {
@@ -33,12 +35,10 @@ describe('inventory location priority', () => {
 	});
 
 	it('resolves another customer account ZIP while preserving anonymous host estimates', async () => {
-		expect(
-			await resolveInventoryLocation(
-				{},
-				{ ...anonymous, authInfo: { clientId: 'cust-test-002', scopes: ['profile'] } },
-			),
-		).toMatchObject({ source: 'customerProfile', postalCode: '94105' });
+		expect(await resolveInventoryLocation({}, signedInAs('cust-test-002', ['profile']))).toMatchObject({
+			source: 'customerProfile',
+			postalCode: '94105',
+		});
 		expect(await resolveInventoryLocation({}, anonymous)).toEqual({ ...hostLocation, source: 'userLocation' });
 	});
 
@@ -68,15 +68,10 @@ describe('inventory location priority', () => {
 	});
 
 	it('falls back to the host estimate if the signed-in customer is not found', async () => {
-		expect(
-			await resolveInventoryLocation(
-				{},
-				{
-					...anonymous,
-					authInfo: { clientId: 'unknown-customer' },
-				},
-			),
-		).toEqual({ ...hostLocation, source: 'userLocation' });
+		expect(await resolveInventoryLocation({}, signedInAs('unknown-customer'))).toEqual({
+			...hostLocation,
+			source: 'userLocation',
+		});
 	});
 
 	it.each([
@@ -112,6 +107,6 @@ describe('inventory location priority', () => {
 	});
 
 	it('allows broad search when neither a registered ZIP nor host coordinates exist', async () => {
-		expect(await resolveInventoryLocation({}, {})).toBeUndefined();
+		expect(await resolveInventoryLocation({}, { mcpReq: {} })).toBeUndefined();
 	});
 });

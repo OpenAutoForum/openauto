@@ -34,15 +34,17 @@ describe('/mcp transport rejections keep their status', () => {
 		expect(body.error.message).toContain('text/event-stream');
 	});
 
-	it('returns 404 with a JSON-RPC error for an unsupported mcp-protocol-version', async () => {
+	// The v1 Hono transport answered 404 here; the SDK v2 transport answers the spec's 400.
+	it('returns 400 with a JSON-RPC error for an unsupported legacy mcp-protocol-version header', async () => {
 		const res = await post(
 			{},
 			{ accept: bothAccept, 'mcp-protocol-version': '1999-01-01' },
 			{ jsonrpc: '2.0', id: 2, method: 'tools/list' },
 		);
-		expect(res.status).toBe(404);
-		const body = (await res.json()) as { error: { code: number } };
+		expect(res.status).toBe(400);
+		const body = (await res.json()) as { error: { code: number; message: string } };
 		expect(typeof body.error.code).toBe('number');
+		expect(body.error.message).toContain('1999-01-01');
 	});
 
 	it.each([

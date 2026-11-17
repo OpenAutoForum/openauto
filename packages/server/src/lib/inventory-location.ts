@@ -2,7 +2,7 @@ import type { InventorySearchInput } from '@openauto/standards/vehicle/operation
 import zipcodes from 'zipcodes';
 import { requireProvider } from '../pack/active-pack.js';
 import { createLogger } from './logger.js';
-import { getUserId } from './request-context.js';
+import { getUserId, type ToolRequestContext } from './request-context.js';
 
 const logger = createLogger('inventory-location');
 
@@ -16,7 +16,7 @@ interface InventoryLocation {
 /** Explicit location wins; a signed-in customer's address takes precedence over host estimates. */
 export async function resolveInventoryLocation(
 	input: InventorySearchInput,
-	extra: Record<string, unknown>,
+	extra: ToolRequestContext,
 ): Promise<InventoryLocation | undefined> {
 	if (input.latitude != null && input.longitude != null) {
 		return {
@@ -59,7 +59,7 @@ export async function resolveInventoryLocation(
 		}
 	}
 
-	const meta = extra._meta as Record<string, unknown> | undefined;
+	const meta = extra.mcpReq._meta;
 	const location = meta?.['openai/userLocation'] as { latitude?: number; longitude?: number } | undefined;
 	if (location?.latitude != null && location.longitude != null) {
 		return {

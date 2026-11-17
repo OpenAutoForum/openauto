@@ -4,7 +4,7 @@
  * app.ts handles the HTTP transport; this module handles McpServer creation and tool registration.
  */
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { buildInstructions } from './instructions.js';
 import { createLogger } from './lib/logger.js';
 import { getEnabledModules } from './lib/modules.js';

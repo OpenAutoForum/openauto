@@ -1,5 +1,5 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { Customer, VehicleWithEngine } from '@openauto/brand-pack';
 import type { CustomerVehicle } from '@openauto/standards/customer';
 import {
@@ -104,7 +104,7 @@ export function registerCustomerVehicleTools(
 				? schedulingToolText('get_customer_profile', 'description')
 				: backendMessage('customer.profileDescription', resolveLocale()),
 			inputSchema: z.object({}),
-			outputSchema: GetCustomerProfileOutputSchema.shape,
+			outputSchema: GetCustomerProfileOutputSchema,
 			annotations: {
 				readOnlyHint: true,
 				destructiveHint: false,
@@ -183,8 +183,8 @@ export function registerCustomerVehicleTools(
 				'openai/toolInvocation/invoked': schedulingToolText('get_customer_vehicles', 'invoked'),
 			},
 		},
-		async ({ conversationLocale }, extra) => {
-			extra = withConversationLocale(extra, conversationLocale) as typeof extra;
+		async ({ conversationLocale }, requestCtx) => {
+			const extra = withConversationLocale(requestCtx, conversationLocale);
 			const userId = getUserId(extra);
 			if (!userId || !hasScope(extra, 'vehicles')) {
 				return schedulingAuthChallenge(resolveRequestLocale(extra));

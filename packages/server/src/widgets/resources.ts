@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RESOURCE_MIME_TYPE, registerAppResource } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import { normalizeLocale } from '../lib/locale-config.js';
 import { createLogger } from '../lib/logger.js';
 import { getPackConfig, getRuntime } from '../pack/active-pack.js';

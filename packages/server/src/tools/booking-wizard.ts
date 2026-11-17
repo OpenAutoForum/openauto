@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import {
 	BookAppointmentInputSchema,
 	BookAppointmentOutputSchema,
@@ -56,7 +56,7 @@ export function registerBookingWizardTools(server: McpServer): void {
 			},
 		},
 		async (args, extra) => {
-			const ctx = withConversationLocale(extra as Record<string, unknown>, args.conversationLocale);
+			const ctx = withConversationLocale(extra, args.conversationLocale);
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, 'scheduling')) return schedulingAuthChallenge(resolveRequestLocale(ctx));
 
@@ -184,8 +184,7 @@ export function registerBookingWizardTools(server: McpServer): void {
 				'openai/toolInvocation/invoked': schedulingToolText('book_appointment', 'invoked'),
 			},
 		},
-		async (args, extra) => {
-			const ctx = extra as Record<string, unknown>;
+		async (args, ctx) => {
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, 'scheduling')) return schedulingAuthChallenge(resolveRequestLocale(ctx));
 

@@ -1,9 +1,10 @@
 /**
  * Request Context Utilities
  *
- * Helpers for extracting auth and locale context from MCP tool handler extras.
+ * Helpers for extracting auth and locale context from the MCP tool handler context (SDK v2 `ctx`).
  */
 
+import type { ServerContext } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { normalizeLocale, resolveLocale } from './locale-config.js';
 
@@ -22,8 +23,11 @@ const AuthInfoSchema = z.object({
 });
 type AuthInfo = z.infer<typeof AuthInfoSchema>;
 
-function getAuthInfo(extra: Record<string, unknown>): AuthInfo | undefined {
-	return AuthInfoSchema.safeParse(extra.authInfo).data;
+/** The slice of the v2 handler context these helpers read: auth under `http.authInfo`, host metadata under `mcpReq._meta`. */
+export type ToolRequestContext = Pick<ServerContext, 'http'> & { mcpReq: Pick<ServerContext['mcpReq'], '_meta'> };
+
+function getAuthInfo(ctx: ToolRequestContext): AuthInfo | undefined {
+	return AuthInfoSchema.safeParse(ctx.http?.authInfo).data;
 }
 
 const RequestMetaSchema = z.object({
@@ -33,46 +37,46 @@ const RequestMetaSchema = z.object({
 });
 
 /**
- * Extract the authenticated user ID from tool handler extra.
+ * Extract the authenticated user ID from the tool handler context.
  *
  * Returns null if no auth context is present — callers must check
  * and return an auth challenge response (see `createAuthChallengeResponse`).
  */
-export function getUserId(extra: Record<string, unknown>): string | null {
-	return getAuthInfo(extra)?.clientId ?? null;
+export function getUserId(ctx: ToolRequestContext): string | null {
+	return getAuthInfo(ctx)?.clientId ?? null;
 }
 
-export function hasScope(extra: Record<string, unknown>, scope: string): boolean {
-	return getAuthInfo(extra)?.scopes?.includes(scope) ?? false;
+export function hasScope(ctx: ToolRequestContext, scope: string): boolean {
+	return getAuthInfo(ctx)?.scopes?.includes(scope) ?? false;
 }
 
 /**
- * Extract the Bearer token from tool handler extra.
+ * Extract the Bearer token from the tool handler context.
  *
  * Returns undefined if no auth context is present.
  */
-export function getToken(extra: Record<string, unknown>): string | undefined {
-	return getAuthInfo(extra)?.token;
+export function getToken(ctx: ToolRequestContext): string | undefined {
+	return getAuthInfo(ctx)?.token;
 }
 
 /**
  * Extract the Bearer token and emit a warning if absent.
  */
 export function getTokenOrWarn(
-	extra: Record<string, unknown>,
+	ctx: ToolRequestContext,
 	logger: { warn: (obj: Record<string, unknown>, msg: string) => void },
 	userId: string,
 ): string | undefined {
-	const token = getToken(extra);
-	if (!token) logger.warn({ userId }, 'No Bearer token in extra');
+	const token = getToken(ctx);
+	if (!token) logger.warn({ userId }, 'No Bearer token in request context');
 	return token;
 }
 
 /**
- * Extract RequestContext from MCP tool handler's extra._meta.
+ * Extract RequestContext from the MCP tool handler's `ctx.mcpReq._meta`.
  */
-export function extractRequestContext(extra: Record<string, unknown>): RequestContext {
-	const meta = RequestMetaSchema.safeParse(extra._meta).data;
+export function extractRequestContext(ctx: ToolRequestContext): RequestContext {
+	const meta = RequestMetaSchema.safeParse(ctx.mcpReq._meta).data;
 	const hostLocale = normalizeLocale(meta?.locale) ?? normalizeLocale(meta?.['openai/locale']);
 	return {
 		locale: normalizeLocale(meta?.['openauto/conversationLocale']) ?? resolveLocale(hostLocale),
@@ -81,18 +85,17 @@ export function extractRequestContext(extra: Record<string, unknown>): RequestCo
 
 /** Convenient scalar API for scheduler/provider mapping boundaries. */
 export function resolveRequestLocale(
-	extra: Record<string, unknown> = {},
+	ctx: ToolRequestContext = { mcpReq: {} },
 ): import('./locale-shared.js').SupportedLocale {
-	return extractRequestContext(extra).locale;
+	return extractRequestContext(ctx).locale;
 }
 
 /** Carry the conversation language without mutating request metadata or shared state. */
-export function withConversationLocale(extra: Record<string, unknown>, locale?: string): Record<string, unknown> {
+export function withConversationLocale(ctx: ToolRequestContext, locale?: string): ToolRequestContext {
 	const conversationLocale = normalizeLocale(locale);
-	if (!conversationLocale) return extra;
-	const meta = extra._meta && typeof extra._meta === 'object' ? extra._meta : {};
+	if (!conversationLocale) return ctx;
 	return {
-		...extra,
-		_meta: { ...meta, 'openauto/conversationLocale': conversationLocale },
+		http: ctx.http,
+		mcpReq: { _meta: { ...ctx.mcpReq._meta, 'openauto/conversationLocale': conversationLocale } },
 	};
 }

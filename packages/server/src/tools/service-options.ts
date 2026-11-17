@@ -1,5 +1,5 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { Service } from '@openauto/brand-pack';
 import type { GetServiceOptionsByMileageOutput } from '@openauto/standards/scheduling/operations';
 import {
@@ -119,8 +119,11 @@ export function registerServiceOptionsTools(server: McpServer): void {
 			},
 		},
 		// includePackages accepted for API shape completeness; demo data has no distinct bundle objects
-		async ({ conversationLocale, dealerId, vin, mileage, mileageUnit, includePackages: _includePackages }, extra) => {
-			extra = withConversationLocale(extra, conversationLocale) as typeof extra;
+		async (
+			{ conversationLocale, dealerId, vin, mileage, mileageUnit, includePackages: _includePackages },
+			requestCtx,
+		) => {
+			const extra = withConversationLocale(requestCtx, conversationLocale);
 			const userId = getUserId(extra);
 			if (!userId || !hasScope(extra, 'scheduling')) {
 				return schedulingAuthChallenge(resolveRequestLocale(extra));
