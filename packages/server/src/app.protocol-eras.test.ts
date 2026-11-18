@@ -1,9 +1,14 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from './app.js';
 import { mintTestToken } from './mock-oauth.js';
 import { resetActivePack } from './pack/active-pack.js';
 import type { RuntimeConfig } from './runtime.js';
 import { testPack } from './test-support/test-pack.js';
+
+const warnMock = vi.hoisted(() => vi.fn());
+vi.mock('./lib/logger.js', () => ({
+	createLogger: () => ({ warn: warnMock, info: vi.fn(), debug: vi.fn(), error: vi.fn() }),
+}));
 
 const MODERN = '2026-07-28';
 const LEGACY = '2025-11-25';
@@ -20,7 +25,10 @@ interface RpcResponse {
 	error?: { code: number; message: string };
 }
 
-afterEach(() => resetActivePack());
+afterEach(() => {
+	resetActivePack();
+	warnMock.mockClear();
+});
 
 type App = Awaited<ReturnType<typeof createApp>>['app'];
 
@@ -139,8 +147,13 @@ describe('/mcp Host header validation (DNS rebinding)', () => {
 		expect(ok.status).toBe(200);
 		const local = await legacy(app, 'initialize', initialize, { host: '127.0.0.1:3200' });
 		expect(local.status).toBe(200);
+		expect(warnMock).not.toHaveBeenCalledWith(expect.anything(), 'MCP request rejected by Host validation');
 		const evil = await legacy(app, 'initialize', initialize, { host: 'evil.example' });
 		expect(evil.status).toBe(403);
+		expect(warnMock).toHaveBeenCalledWith(
+			expect.objectContaining({ host: 'evil.example', allowedHosts: expect.arrayContaining(['example.test']) }),
+			'MCP request rejected by Host validation',
+		);
 	});
 
 	it('validates on a wildcard bind when BASE_URL names a public host', async () => {

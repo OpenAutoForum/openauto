@@ -199,7 +199,20 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 	const allowedHosts = allowedMcpHosts(getRuntime());
 
 	const mcp = new Hono<AuthEnv>();
-	if (allowedHosts) mcp.use(hostHeaderValidation(allowedHosts));
+	if (allowedHosts) {
+		const validateHost = hostHeaderValidation(allowedHosts);
+		mcp.use(async (c, next) => {
+			let passed = false;
+			const res = await validateHost(c, async () => {
+				passed = true;
+				await next();
+			});
+			if (!passed) {
+				logger.warn({ host: c.req.header('host'), allowedHosts }, 'MCP request rejected by Host validation');
+			}
+			return res;
+		});
+	}
 	mcp.use(perToolAuth({ tokenVerifier: extractTokenClaims }));
 	mcp.all('/', async (c) => {
 		try {
