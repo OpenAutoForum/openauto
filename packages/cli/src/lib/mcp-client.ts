@@ -73,17 +73,27 @@ export async function assertOffersModernProtocol(baseUrl: string, token?: string
 		signal: AbortSignal.timeout(30_000),
 	});
 	const text = await response.text();
-	const message: JsonRpcResponse | undefined = response.headers.get('content-type')?.includes('text/event-stream')
-		? text
-				.split('\n')
-				.filter((line) => line.startsWith('data: '))
-				.map((line) => JSON.parse(line.slice(6)) as JsonRpcResponse)
-				.find((entry) => entry.id === DISCOVER_REQUEST.id)
-		: response.ok
-			? (JSON.parse(text) as JsonRpcResponse)
-			: undefined;
+	let message: JsonRpcResponse | undefined;
+	let notJson = false;
+	try {
+		message = response.headers.get('content-type')?.includes('text/event-stream')
+			? text
+					.split('\n')
+					.filter((line) => line.startsWith('data: '))
+					.map((line) => JSON.parse(line.slice(6)) as JsonRpcResponse)
+					.find((entry) => entry.id === DISCOVER_REQUEST.id)
+			: (JSON.parse(text) as JsonRpcResponse);
+	} catch {
+		notJson = true;
+	}
 	const versions = message?.result?.supportedVersions;
 	const offered = Array.isArray(versions) ? versions.map(String) : [];
-	assert(offered.includes(MODERN_PROTOCOL_VERSION), `MCP server does not offer protocol ${MODERN_PROTOCOL_VERSION}`);
+	if (!offered.includes(MODERN_PROTOCOL_VERSION)) {
+		const reason = message?.error?.message ?? (notJson ? 'response is not JSON' : undefined);
+		const detail = [`HTTP ${response.status}`, reason].filter(Boolean).join(': ');
+		throw new Error(
+			`MCP server does not offer protocol ${MODERN_PROTOCOL_VERSION} (server/discover returned ${detail})`,
+		);
+	}
 	return offered;
 }
