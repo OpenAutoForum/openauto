@@ -93,6 +93,39 @@ describe('createApp', () => {
 		expect(body.result.serverInfo.name).toBe('testmotors-open-auto');
 	});
 
+	it('gzips /mcp JSON responses but leaves event streams uncompressed', async () => {
+		const read = (jsonResponse: boolean) =>
+			createApp(testPack, { ...runtime, jsonResponse }).then(({ app }) =>
+				app.request('/mcp', {
+					method: 'POST',
+					headers: {
+						'content-type': 'application/json',
+						accept: 'application/json, text/event-stream',
+						'accept-encoding': 'gzip',
+						'mcp-protocol-version': '2025-06-18',
+						host: 'example.test',
+					},
+					body: JSON.stringify({
+						jsonrpc: '2.0',
+						id: 1,
+						method: 'resources/read',
+						params: { uri: 'ui://widget/inventory-app.html' },
+					}),
+				}),
+			);
+		const json = await read(true);
+		expect(json.status).toBe(200);
+		expect(json.headers.get('content-encoding')).toBe('gzip');
+		const body = (await new Response(json.body?.pipeThrough(new DecompressionStream('gzip'))).json()) as {
+			result: { contents: { text: string }[] };
+		};
+		expect(body.result.contents[0].text).toContain('<div id="root"></div>');
+		resetActivePack();
+		const sse = await read(false);
+		expect(sse.headers.get('content-type')).toContain('text/event-stream');
+		expect(sse.headers.get('content-encoding')).toBeNull();
+	});
+
 	it('OAuth page shows notices.oauth in the request locale and omits it when absent', async () => {
 		const notices = { oauth: { 'en-US': 'Notice <b>EN</b> & more', 'pt-BR': 'Aviso PT' } };
 		const { app } = await createApp(withConfig({ notices }), runtime);

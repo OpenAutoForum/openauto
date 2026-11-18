@@ -22,12 +22,12 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json && vite build",
+		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json && node scripts/build-widgets.mjs",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p widgets/tsconfig.json",
 		"clean": "rm -rf dist",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"build:widgets": "vite build",
+		"build:widgets": "node scripts/build-widgets.mjs",
 		"test:browser": "playwright test --config tests/browser/playwright.config.ts"
 	},
 	"exports": {

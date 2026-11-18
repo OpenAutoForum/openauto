@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { RESOURCE_MIME_TYPE, registerAppResource } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
@@ -17,22 +17,30 @@ interface WidgetHtmlConfig {
 	[key: string]: unknown;
 }
 
-let cachedCssFile: string | undefined;
+interface InlineAsset {
+	mtimeMs: number;
+	text: string;
+}
+
+const inlineAssets = new Map<string, InlineAsset>();
 
 /**
- * The shared CSS bundle emitted by Vite (cssCodeSplit: false), or undefined before the widgets are built.
- * Cached once found; a miss is retried so a build finished after startup is still picked up.
+ * Contents of a built widget file, or undefined before the widgets are built. Cached per file and re-read when its
+ * mtime changes, so a rebuild (pnpm dev) is picked up without a restart.
  */
-function findSharedCssFile(): string | undefined {
-	if (cachedCssFile) return cachedCssFile;
+function readWidgetAsset(file: string): string | undefined {
+	const path = join(resolveWidgetAssetsDir(), file);
+	let mtimeMs: number;
 	try {
-		cachedCssFile = readdirSync(resolveWidgetAssetsDir()).find(
-			(file) => file.endsWith('.css') && !file.startsWith('.'),
-		);
+		mtimeMs = statSync(path).mtimeMs;
 	} catch {
 		return undefined;
 	}
-	return cachedCssFile;
+	const cached = inlineAssets.get(path);
+	if (cached?.mtimeMs === mtimeMs) return cached.text;
+	const text = readFileSync(path, 'utf8');
+	inlineAssets.set(path, { mtimeMs, text });
+	return text;
 }
 
 /** JSON for an inline <script>: `<` is escaped so no config string can close the tag. */
@@ -41,23 +49,36 @@ function serializeForScript(value: unknown): string {
 }
 
 /**
- * Full HTML5 document that loads the widget's JS bundle and the shared CSS bundle from the asset server.
+ * Full HTML5 document for one widget. The widget's own bundle (scripts/build-widgets.mjs: one self-contained JS file
+ * and one CSS file per widget) is inlined, so the host renders it without fetching anything from the server: through
+ * a tunnel those fetches are slow enough on a cold cache to time the widget out. Before the widgets are built, the
+ * document references the files under `<assetBaseUrl>/assets/` instead.
  * The config is serialized as `window.__OPEN_AUTO_CONFIG__` so the widget reads brand/theme data without a fetch.
  */
 export function buildWidgetHtml(widgetName: string, assetBaseUrl: string, config: WidgetHtmlConfig): string {
-	const cssFile = findSharedCssFile();
-	const cssLink = cssFile ? `\n  <link rel="stylesheet" href="${assetBaseUrl}/assets/${cssFile}">` : '';
+	const css = readWidgetAsset(`${widgetName}.css`);
+	const js = readWidgetAsset(`${widgetName}.js`);
+	// `</` cannot appear raw inside <style>/<script>; `<\/` means the same in CSS and in JS strings and regexes.
+	const style =
+		css === undefined
+			? `<link rel="stylesheet" href="${assetBaseUrl}/assets/${widgetName}.css">`
+			: `<style>${css.replace(/<\/(style)/gi, '<\\/$1')}</style>`;
+	const script =
+		js === undefined
+			? `<script type="module" src="${assetBaseUrl}/assets/${widgetName}.js"></script>`
+			: `<script type="module">${js.replace(/<\/(script)/gi, '<\\/$1')}</script>`;
 
 	return `<!DOCTYPE html>
 <html lang="${normalizeLocale(config.locale ?? config.defaultLocale) ?? 'en-US'}">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">${cssLink}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${style}
 </head>
 <body>
 <div id="root"></div>
 <script>window.__OPEN_AUTO_CONFIG__ = ${serializeForScript(config)};</script>
-<script type="module" src="${assetBaseUrl}/assets/${widgetName}.js"></script>
+${script}
 </body>
 </html>`;
 }
