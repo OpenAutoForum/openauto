@@ -114,22 +114,19 @@ describe('protected scheduler lifecycle', () => {
 		expect((vehicles.structuredContent as { count: number }).count).toBe(2);
 	});
 
-	it.each([
-		'start_booking',
-		'start_update',
-		'start_cancellation',
-		'get_customer_profile',
-		'get_customer_vehicles',
-	])('%s requires authentication', async (name) => {
-		const anonymous = await createTestClient();
-		try {
-			const result = await anonymous.client.callTool({ name, arguments: {} });
-			expect(result.isError).toBe(true);
-			expect(text(result).toLowerCase()).toContain('authentication required');
-		} finally {
-			await anonymous.close();
-		}
-	});
+	it.each(['start_booking', 'start_update', 'start_cancellation', 'get_customer_profile', 'get_customer_vehicles'])(
+		'%s requires authentication',
+		async (name) => {
+			const anonymous = await createTestClient();
+			try {
+				const result = await anonymous.client.callTool({ name, arguments: {} });
+				expect(result.isError).toBe(true);
+				expect(text(result).toLowerCase()).toContain('authentication required');
+			} finally {
+				await anonymous.close();
+			}
+		},
+	);
 
 	it.each([
 		'start_booking',

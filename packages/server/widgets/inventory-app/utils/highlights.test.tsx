@@ -81,30 +81,30 @@ describe('inventory highlights in widgets', () => {
 		expect(context.selectedVehicle?.status).toBe('AVAILABLE');
 		expect(context.inventorySearch.visibleVehicles[0]?.highlights).toEqual([highlight, drop]);
 	});
-	it.each([
-		false,
-		true,
-	])('replaces routine availability in sidebar=%s while preserving the current and previous prices', (sidebarLayout) => {
-		const { vehicles } = normalizeSearchPayload({ results: [result], presentation }, { formatterOptions });
-		const html = render(
-			<VehicleCard
-				vehicle={vehicles[0]}
-				fallbackBrand="Demo"
-				loading={false}
-				selected={false}
-				onView={() => {}}
-				sidebarLayout={sidebarLayout}
-			/>,
-		);
-		expect(html).toContain('Good Deal');
-		expect(html).not.toContain('At Dealer');
-		expect(html).not.toContain('Price Drop');
-		expect(html).toContain('$20,000');
-		expect(html).toContain(sidebarLayout ? '$21,000.00' : '$21,000');
-		expect(html).toContain('<del');
-		expect(vehicles[0].numericPrice).toBe(20000);
-		expect(normalizeListingPayload(listing, { formatterOptions })?.previousPriceLabel).toBe('$21,000.00');
-	});
+	it.each([false, true])(
+		'replaces routine availability in sidebar=%s while preserving the current and previous prices',
+		(sidebarLayout) => {
+			const { vehicles } = normalizeSearchPayload({ results: [result], presentation }, { formatterOptions });
+			const html = render(
+				<VehicleCard
+					vehicle={vehicles[0]}
+					fallbackBrand="Demo"
+					loading={false}
+					selected={false}
+					onView={() => {}}
+					sidebarLayout={sidebarLayout}
+				/>,
+			);
+			expect(html).toContain('Good Deal');
+			expect(html).not.toContain('At Dealer');
+			expect(html).not.toContain('Price Drop');
+			expect(html).toContain('$20,000');
+			expect(html).toContain(sidebarLayout ? '$21,000.00' : '$21,000');
+			expect(html).toContain('<del');
+			expect(vehicles[0].numericPrice).toBe(20000);
+			expect(normalizeListingPayload(listing, { formatterOptions })?.previousPriceLabel).toBe('$21,000.00');
+		},
+	);
 	it('keeps legacy rendering and allows a card without a commercial badge', () => {
 		expect(render(<InventoryBadges vehicle={{ statusLabel: 'AVAILABLE' }} />)).toContain('At Dealer');
 		expect(render(<InventoryBadges vehicle={{ statusLabel: 'AVAILABLE', presentation, highlights: [] }} />)).toBe('');
@@ -120,21 +120,18 @@ describe('inventory highlights in widgets', () => {
 			),
 		).toBe('');
 	});
-	it.each([
-		'IN_TRANSIT',
-		'RESERVED',
-		'SALES_HOLD',
-		'UNKNOWN',
-		'SOLD',
-	])('never suppresses exceptional status %s', (statusLabel) => {
-		const selected = selectInventoryBadges({
-			statusLabel,
-			highlights: [highlight, drop],
-			presentation,
-		});
-		expect(selected.showStatus).toBe(true);
-		expect(selected.highlights).toEqual([]);
-	});
+	it.each(['IN_TRANSIT', 'RESERVED', 'SALES_HOLD', 'UNKNOWN', 'SOLD'])(
+		'never suppresses exceptional status %s',
+		(statusLabel) => {
+			const selected = selectInventoryBadges({
+				statusLabel,
+				highlights: [highlight, drop],
+				presentation,
+			});
+			expect(selected.showStatus).toBe(true);
+			expect(selected.highlights).toEqual([]);
+		},
+	);
 	it('localizes known codes and safely renders an unknown code as plain fallback text', () => {
 		for (const [locale, messages, expected] of [
 			['en-US', en, 'Good Deal'],

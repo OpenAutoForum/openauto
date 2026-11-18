@@ -64,21 +64,18 @@ describe('scheduler application-owned localization', () => {
 		}
 	});
 
-	it.each([
-		'start_booking',
-		'start_update',
-		'start_cancellation',
-		'get_customer_profile',
-		'get_customer_vehicles',
-	])('%s uses the Portuguese default and an English host for response and constraints', async (name) => {
-		const pt = await call(name);
-		const en = await call(name, {}, 'en-US');
-		expect(pt.isError).toBeFalsy();
-		expect(en.isError).toBeFalsy();
-		expect(text(pt)).not.toEqual(text(en));
-		expect(JSON.stringify(pt.structuredContent)).not.toEqual(JSON.stringify(en.structuredContent));
-		expect(JSON.stringify(en.structuredContent)).not.toMatch(/perguntas|agendar|seleções/);
-	});
+	it.each(['start_booking', 'start_update', 'start_cancellation', 'get_customer_profile', 'get_customer_vehicles'])(
+		'%s uses the Portuguese default and an English host for response and constraints',
+		async (name) => {
+			const pt = await call(name);
+			const en = await call(name, {}, 'en-US');
+			expect(pt.isError).toBeFalsy();
+			expect(en.isError).toBeFalsy();
+			expect(text(pt)).not.toEqual(text(en));
+			expect(JSON.stringify(pt.structuredContent)).not.toEqual(JSON.stringify(en.structuredContent));
+			expect(JSON.stringify(en.structuredContent)).not.toMatch(/perguntas|agendar|seleções/);
+		},
+	);
 
 	it('localizes auth and denial errors without changing scope checks or challenge metadata', async () => {
 		signIn('cust-test-001', ['profile']);

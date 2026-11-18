@@ -81,17 +81,18 @@ describe('loadBrandPack', () => {
 		expect(catchError(() => loadBrandPack(validPack({ modules: [] }))).code).toBe('INVALID_CONFIG');
 	});
 
-	it.each(
-		Object.entries(MODULE_PROVIDERS),
-	)('rejects %s enabled without its providers (MISSING_PROVIDER names module and provider)', (module, providers) => {
-		for (const provider of providers) {
-			const pack = validPack({ modules: [module as OpenAutoModule] });
-			const { [provider]: _removed, ...rest } = pack.providers;
-			const error = catchError(() => loadBrandPack({ ...pack, providers: rest }));
-			expect(error.code).toBe('MISSING_PROVIDER');
-			expect(error.message).toContain(`Module "${module}" requires provider "${provider}"`);
-		}
-	});
+	it.each(Object.entries(MODULE_PROVIDERS))(
+		'rejects %s enabled without its providers (MISSING_PROVIDER names module and provider)',
+		(module, providers) => {
+			for (const provider of providers) {
+				const pack = validPack({ modules: [module as OpenAutoModule] });
+				const { [provider]: _removed, ...rest } = pack.providers;
+				const error = catchError(() => loadBrandPack({ ...pack, providers: rest }));
+				expect(error.code).toBe('MISSING_PROVIDER');
+				expect(error.message).toContain(`Module "${module}" requires provider "${provider}"`);
+			}
+		},
+	);
 
 	it('does not require providers of disabled modules', () => {
 		const pack = validPack({ modules: ['productComparison'] });

@@ -68,17 +68,12 @@ describe('active pack', () => {
 		expect(hasActivePack()).toBe(false);
 	});
 
-	it.each([
-		'',
-		' ',
-		'unknown',
-		'inventory,',
-		',inventory',
-		'inventory,inventory',
-		'Inventory',
-	])('rejects invalid module configuration %j', (modules) => {
-		expect(() => activatePack(testPack, { ...runtime, modules })).toThrow(/OPEN_AUTO_MODULES/);
-	});
+	it.each(['', ' ', 'unknown', 'inventory,', ',inventory', 'inventory,inventory', 'Inventory'])(
+		'rejects invalid module configuration %j',
+		(modules) => {
+			expect(() => activatePack(testPack, { ...runtime, modules })).toThrow(/OPEN_AUTO_MODULES/);
+		},
+	);
 
 	it('requireProvider names the missing provider', () => {
 		activatePack({ ...testPack, providers: { ...testPack.providers, identity: undefined } }, runtime);

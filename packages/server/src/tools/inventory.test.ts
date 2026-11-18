@@ -157,47 +157,44 @@ describe('search_inventory', () => {
 			});
 		});
 
-		it.each([
-			'PRICE_ASC',
-			'MODEL_YEAR',
-			'RELEVANCE',
-		])('paginates the entire %s result set without duplicates and resets after refinement', async (sortBy) => {
-			const test = await connect(withInventory(testPack, await bulkInventory()));
-			const first = (await search(test, { sortBy, limit: 7 })).data;
-			if (!first) throw new Error('missing first page');
-			const keys = first.results.map((item) => item.vehicleKey);
-			let page = first;
-			while (page.pagination?.hasMore) {
-				const offset = page.pagination.nextOffset;
-				const next = (await search(test, { sortBy, limit: 7, offset })).data;
-				if (!next) throw new Error('missing page');
-				page = next;
-				expect(page.pagination?.offset).toBe(offset);
-				expect(page.totalResults).toBe(first.totalResults);
-				keys.push(...page.results.map((item) => item.vehicleKey));
-			}
-			expect(keys).toHaveLength(first.totalResults);
-			expect(new Set(keys).size).toBe(keys.length);
-			expect(page.pagination?.nextOffset).toBeUndefined();
-			expect((await search(test, { sortBy, limit: 7 })).data?.results).toEqual(first.results);
-			const firstModel = first.results[0]?.model;
-			const refined = (await search(test, { sortBy, limit: 7, models: [firstModel] })).data;
-			expect(refined?.pagination?.offset).toBe(0);
-			expect(refined?.results.every((item) => item.model === firstModel)).toBe(true);
-			const beyond = (await search(test, { offset: first.totalResults + 10, limit: 7 })).data;
-			expect(beyond?.results).toEqual([]);
-			expect(beyond?.pagination?.hasMore).toBe(false);
-		});
+		it.each(['PRICE_ASC', 'MODEL_YEAR', 'RELEVANCE'])(
+			'paginates the entire %s result set without duplicates and resets after refinement',
+			async (sortBy) => {
+				const test = await connect(withInventory(testPack, await bulkInventory()));
+				const first = (await search(test, { sortBy, limit: 7 })).data;
+				if (!first) throw new Error('missing first page');
+				const keys = first.results.map((item) => item.vehicleKey);
+				let page = first;
+				while (page.pagination?.hasMore) {
+					const offset = page.pagination.nextOffset;
+					const next = (await search(test, { sortBy, limit: 7, offset })).data;
+					if (!next) throw new Error('missing page');
+					page = next;
+					expect(page.pagination?.offset).toBe(offset);
+					expect(page.totalResults).toBe(first.totalResults);
+					keys.push(...page.results.map((item) => item.vehicleKey));
+				}
+				expect(keys).toHaveLength(first.totalResults);
+				expect(new Set(keys).size).toBe(keys.length);
+				expect(page.pagination?.nextOffset).toBeUndefined();
+				expect((await search(test, { sortBy, limit: 7 })).data?.results).toEqual(first.results);
+				const firstModel = first.results[0]?.model;
+				const refined = (await search(test, { sortBy, limit: 7, models: [firstModel] })).data;
+				expect(refined?.pagination?.offset).toBe(0);
+				expect(refined?.results.every((item) => item.model === firstModel)).toBe(true);
+				const beyond = (await search(test, { offset: first.totalResults + 10, limit: 7 })).data;
+				expect(beyond?.results).toEqual([]);
+				expect(beyond?.pagination?.hasMore).toBe(false);
+			},
+		);
 
-		it.each([
-			{ offset: -1 },
-			{ offset: 0.5 },
-			{ limit: 0 },
-			{ limit: 31 },
-		])('rejects invalid pagination input %j', async (args) => {
-			const test = await connect();
-			expect((await search(test, args)).result.isError).toBe(true);
-		});
+		it.each([{ offset: -1 }, { offset: 0.5 }, { limit: 0 }, { limit: 31 }])(
+			'rejects invalid pagination input %j',
+			async (args) => {
+				const test = await connect();
+				expect((await search(test, args)).result.isError).toBe(true);
+			},
+		);
 
 		it('counts makes contextually and excludes its own make facet', async () => {
 			const test = await connect(withInventory(testPack, await bulkInventory()));
