@@ -117,7 +117,7 @@ describe('/mcp serves both protocol eras', () => {
 		const res = await modern(app, 'tools/list');
 		expect(res.status).toBe(200);
 		expect(isJson(res)).toBe(true);
-		expect(((await rpc(res)).result?.tools as unknown[]).length).toBeGreaterThan(0);
+		expect((((await rpc(res)).result?.tools as unknown[] | undefined) ?? []).length).toBeGreaterThan(0);
 	});
 
 	it.each([
