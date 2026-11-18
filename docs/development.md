@@ -111,7 +111,7 @@ When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `bro
 
 Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm, GitHub Actions and the Dockerfile base image, plus security updates when advisories land. npm minor and patch updates are grouped into one PR; `@playwright/test` gets its own PR. Major bumps for the tooling and MCP stack are temporarily ignored while they are migrated by hand.
 
-A `@playwright/test` PR must also bump the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs and regenerate the visual baselines before it merges. Node majors are never proposed by Dependabot: move to the next LTS by hand (`engines`, CI, Dockerfile, `@types/node`).
+Majors of `@types/node` and the Docker `node` image are ignored, so Dependabot does not propose them as version updates (security updates still come through): move to the next Node LTS by hand (`engines`, CI, Dockerfile, `@types/node`).
 
 ## Packages
 
