@@ -6,6 +6,7 @@
 		"useIgnoreFile": true
 	},
 	"files": {
+		// .claude/settings.local.json is a gitignored, locally generated file that Biome would otherwise flag
 		"includes": ["**", "!.superpowers", "!.claude/settings.local.json"],
 		"ignoreUnknown": false
 	},
@@ -25,11 +26,13 @@
 			"quoteStyle": "single"
 		}
 	},
+	// Biome 2.6 formats Markdown/YAML by default; off to keep the upgrade scoped (it corrupts changeset frontmatter)
 	"markdown": {
 		"formatter": {
 			"enabled": false
 		}
 	},
+	// Same reason as markdown: avoid quote-style churn in workflows and config
 	"yaml": {
 		"formatter": {
 			"enabled": false
@@ -56,11 +59,34 @@
 	},
 	"overrides": [
 		{
+			// Standalone brand SVG files (used via <img> with alt text), not inline SVG
 			"includes": [".github/assets/**/*.svg"],
 			"linter": {
 				"rules": {
 					"a11y": {
 						"noSvgWithoutTitle": "off"
+					}
+				}
+			}
+		},
+		{
+			// Existing cascade order is intentional; reordering CSS could change rendering, so deferred
+			"includes": ["packages/server/widgets/inventory-app/inventory.css"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDescendingSpecificity": "off"
+					}
+				}
+			}
+		},
+		{
+			// Plain node script run outside turbo, so its env vars are not declared in turbo.json
+			"includes": ["scripts/scan-content.mjs"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noUndeclaredEnvVars": "off"
 					}
 				}
 			}
