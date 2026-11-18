@@ -146,7 +146,15 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 			// In production, restrict origin to the MCP host domain.
 			origin: '*',
 			allowMethods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
-			allowHeaders: ['Content-Type', 'Authorization', 'mcp-session-id', 'mcp-protocol-version', 'last-event-id'],
+			allowHeaders: [
+				'Content-Type',
+				'Authorization',
+				'mcp-session-id',
+				'mcp-protocol-version',
+				'mcp-method',
+				'mcp-name',
+				'last-event-id',
+			],
 			exposeHeaders: ['mcp-session-id'],
 		}),
 	);

@@ -154,3 +154,22 @@ describe('/mcp Host header validation (DNS rebinding)', () => {
 		expect((await legacy(app, 'initialize', initialize, { host: '192.168.1.20:3200' })).status).toBe(200);
 	});
 });
+
+describe('/mcp CORS', () => {
+	it('allows the 2026-07-28 standard headers in a preflight', async () => {
+		const { app } = await createApp(testPack, runtime);
+		const res = await app.fetch(
+			new Request('https://example.test/mcp', {
+				method: 'OPTIONS',
+				headers: {
+					origin: 'https://client.example',
+					'access-control-request-method': 'POST',
+					'access-control-request-headers': 'mcp-method, mcp-name, mcp-protocol-version',
+				},
+			}),
+		);
+		expect(res.status).toBeLessThan(300);
+		const allowed = (res.headers.get('access-control-allow-headers') ?? '').toLowerCase().split(/\s*,\s*/);
+		expect(allowed).toEqual(expect.arrayContaining(['mcp-method', 'mcp-name', 'mcp-protocol-version']));
+	});
+});
