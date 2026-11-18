@@ -1,4 +1,4 @@
-import { type ComponentType, createElement, type ReactNode } from 'react';
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { IntlProvider } from 'react-intl';
 import { describe, expect, it, vi } from 'vitest';
@@ -27,15 +27,10 @@ const appointment = {
 		displayValue: '$125.75',
 	},
 } as StandardAppointment;
-const TestIntlProvider = IntlProvider as unknown as ComponentType<{
-	locale: string;
-	messages: Record<string, string>;
-	children?: ReactNode;
-}>;
 function render(locale: keyof typeof messages, error: string | null = null) {
 	return renderToStaticMarkup(
 		createElement(
-			TestIntlProvider,
+			IntlProvider,
 			{ locale, messages: messages[locale] },
 			createElement(ReviewStep, {
 				appointment,

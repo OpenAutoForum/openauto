@@ -41,17 +41,11 @@ const dealer = {
 };
 
 function render(content: ReactNode, locale: keyof typeof catalogs = 'pt-BR') {
-	// react-intl v6 carries React 18 types; the widgets use React 19.
-	const Provider = IntlProvider as unknown as (props: {
-		locale: string;
-		messages: Record<string, string>;
-		children: ReactNode;
-	}) => ReactNode;
 	return renderToString(
 		<MCPAppContext.Provider value={context}>
-			<Provider locale={locale} messages={{ ...catalogs[locale], ...listMessages[locale] }}>
+			<IntlProvider locale={locale} messages={{ ...catalogs[locale], ...listMessages[locale] }}>
 				{content}
-			</Provider>
+			</IntlProvider>
 		</MCPAppContext.Provider>,
 	)
 		.replace(/<!--.*?-->/g, '')

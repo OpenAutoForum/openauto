@@ -1,4 +1,4 @@
-import { type ComponentType, createElement, type ReactNode } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { IntlProvider } from 'react-intl';
 import { describe, expect, it, vi } from 'vitest';
@@ -35,13 +35,8 @@ const appointment: Appointment = {
 	additionalComments: 'Keep this user text',
 };
 const noop = () => {};
-const TestIntlProvider = IntlProvider as unknown as ComponentType<{
-	locale: string;
-	messages: Record<string, string>;
-	children?: ReactNode;
-}>;
 function render(node: ReactNode, locale: keyof typeof messages = 'pt-BR') {
-	return renderToStaticMarkup(createElement(TestIntlProvider, { locale, messages: messages[locale] }, node));
+	return renderToStaticMarkup(createElement(IntlProvider, { locale, messages: messages[locale] }, node));
 }
 
 describe('update wizard localization', () => {

@@ -1,4 +1,4 @@
-import { type ComponentType, createElement, type ReactNode } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createIntl, createIntlCache, IntlProvider } from 'react-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -34,14 +34,9 @@ const market = {
 	distanceUnit: 'km',
 	timezone: 'America/Sao_Paulo',
 };
-const Provider = IntlProvider as unknown as ComponentType<{
-	locale: string;
-	messages: Record<string, string>;
-	children?: ReactNode;
-}>;
 const render = (node: ReactNode, locale: keyof typeof messages = 'pt-BR') =>
 	renderToStaticMarkup(
-		createElement(Provider, { locale, messages: { ...messages[locale], ...sharedMessages[locale] } }, node),
+		createElement(IntlProvider, { locale, messages: { ...messages[locale], ...sharedMessages[locale] } }, node),
 	);
 function configureMarket() {
 	vi.stubGlobal('window', { __OPEN_AUTO_CONFIG__: { market } });
