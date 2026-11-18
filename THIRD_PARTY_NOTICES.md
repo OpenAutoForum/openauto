@@ -8,7 +8,7 @@ Licenses: MIT: 114, ISC: 8, BSD-3-Clause: 3, BSD-2-Clause: 1, BSD: 1
 | Package | Version | License | Repository |
 | --- | --- | --- | --- |
 | @hono/mcp | 0.2.5 | MIT | https://github.com/honojs/middleware |
-| @hono/node-server | 1.19.19 | MIT | https://github.com/honojs/node-server |
+| @hono/node-server | 2.1.9 | MIT | https://github.com/honojs/node-server |
 | @modelcontextprotocol/ext-apps | 1.7.5 | MIT | https://github.com/modelcontextprotocol/ext-apps |
 | @modelcontextprotocol/sdk | 1.32.2 | MIT | https://github.com/modelcontextprotocol/typescript-sdk |
 | @pinojs/redact | 0.4.0 | MIT | https://github.com/pinojs/redact |
@@ -59,7 +59,7 @@ Licenses: MIT: 114, ISC: 8, BSD-3-Clause: 3, BSD-2-Clause: 1, BSD: 1
 | has-symbols | 1.1.0 | MIT | https://github.com/inspect-js/has-symbols |
 | hasown | 2.0.4 | MIT | https://github.com/inspect-js/hasOwn |
 | help-me | 5.0.0 | MIT | https://github.com/mcollina/help-me |
-| hono | 4.13.18 | MIT | https://github.com/honojs/hono |
+| hono | 4.13.19 | MIT | https://github.com/honojs/hono |
 | hono-rate-limiter | 0.4.2 | MIT | https://github.com/rhinobase/hono-rate-limiter |
 | http-errors | 2.0.1 | MIT | jshttp/http-errors |
 | iconv-lite | 0.7.3 | MIT | https://github.com/pillarjs/iconv-lite |
