@@ -1,5 +1,5 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { Dealer as PackDealer } from '@openauto/brand-pack';
 import type { Dealer } from '@openauto/standards/dealer';
 import { DealerSearchInputSchema, DealerSearchOutputSchema } from '@openauto/standards/dealer/operations';
@@ -205,12 +205,12 @@ export function registerDealerTools(server: McpServer): void {
 				city,
 				state,
 			},
-			extra,
+			requestCtx,
 		) => {
-			extra = withConversationLocale(extra, conversationLocale) as typeof extra;
+			const extra = withConversationLocale(requestCtx, conversationLocale);
 			try {
 				let dealers = await requireProvider('dealers').serviceDealers();
-				const { locale } = extractRequestContext(extra ?? {});
+				const { locale } = extractRequestContext(extra);
 
 				if (brandInput) {
 					dealers = dealers.filter((d) => d.brand.toLowerCase() === brandInput.toLowerCase());
@@ -340,7 +340,7 @@ export function registerDealerTools(server: McpServer): void {
 				logger.error({ error: errorMsg }, 'search_dealers failed');
 				return createMCPErrorResponse(
 					ERROR_CODES.SEARCH_FAILED,
-					backendMessage('dealer.error', extractRequestContext(extra ?? {}).locale),
+					backendMessage('dealer.error', extractRequestContext(extra).locale),
 				);
 			}
 		},

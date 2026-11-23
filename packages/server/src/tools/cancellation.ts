@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { Dealer as PackDealer, VehicleWithEngine } from '@openauto/brand-pack';
 import type { CustomerVehicle } from '@openauto/standards/customer';
 import type { Dealer } from '@openauto/standards/dealer';
@@ -92,7 +92,7 @@ export function registerCancellationTools(server: McpServer): void {
 			},
 		},
 		async (args, extra) => {
-			const ctx = withConversationLocale(extra as Record<string, unknown>, args.conversationLocale);
+			const ctx = withConversationLocale(extra, args.conversationLocale);
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, SCHEDULING_SCOPE)) {
 				logger.warn({ hasUserId: Boolean(userId), requiredScope: SCHEDULING_SCOPE }, 'start_cancellation auth denied');
@@ -213,8 +213,7 @@ export function registerCancellationTools(server: McpServer): void {
 				'openai/toolInvocation/invoked': schedulingToolText('cancel_appointment', 'invoked'),
 			},
 		},
-		async ({ appointmentId, dealerId }, extra) => {
-			const ctx = extra as Record<string, unknown>;
+		async ({ appointmentId, dealerId }, ctx) => {
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, SCHEDULING_SCOPE)) {
 				logger.warn(

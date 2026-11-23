@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { assert, CheckList, normalizeBaseUrl, type SmokeReport, sameUrl } from '../lib/checks.js';
-import { INITIALIZE_PARAMS, mcpClient } from '../lib/mcp-client.js';
+import { assertOffersModernProtocol, INITIALIZE_PARAMS, mcpClient } from '../lib/mcp-client.js';
 
 const REDIRECT_URI = 'http://localhost:9876/openauto-smoke-callback';
 const DEMO_EMAIL_PATTERN = /<code>([^<\s]+@[^<\s]+)<\/code>/g;
@@ -131,6 +131,11 @@ export async function oauthSmoke(baseUrl: string, account?: string): Promise<Smo
 		return { value: body.access_token, detail: `scope ${body.scope}` };
 	});
 	if (!token) return list.report();
+
+	await list.run('mcp 2026-07-28 discover', async () => {
+		const versions = await assertOffersModernProtocol(base, token);
+		return { value: true, detail: versions.join(', ') };
+	});
 
 	await list.run('protected tool', async () => {
 		const rpc = mcpClient(base, token);

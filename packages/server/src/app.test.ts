@@ -73,7 +73,11 @@ describe('createApp', () => {
 		const { app } = await createApp(testPack, { ...runtime, jsonResponse: true });
 		const res = await app.request('/mcp', {
 			method: 'POST',
-			headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+			headers: {
+				'content-type': 'application/json',
+				accept: 'application/json, text/event-stream',
+				host: 'example.test',
+			},
 			body: JSON.stringify({
 				jsonrpc: '2.0',
 				id: 1,

@@ -137,7 +137,7 @@ docker run -p 127.0.0.1:3200:3200 -e BASE_URL=http://localhost:3200 openauto
 node packages/cli/dist/bin.js smoke http://localhost:3200
 ```
 
-Put a TLS-terminating reverse proxy in front of it for anything public.
+Put a TLS-terminating reverse proxy in front of it for anything public. The proxy must forward the public Host (for example nginx `proxy_set_header Host $host;`): `/mcp` only accepts the `BASE_URL` host and localhost names and answers anything else with 403.
 
 ## Commits
 

@@ -10,7 +10,7 @@
  */
 
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { BrandPackConfig, Dealer as DealerRecord, InventoryVehicle } from '@openauto/brand-pack';
 import type {
 	AppliedFilters,
@@ -40,7 +40,7 @@ import {
 	buildProductCatalogConstraint,
 	getInventoryPriceType,
 } from '../lib/posture.js';
-import { extractRequestContext, withConversationLocale } from '../lib/request-context.js';
+import { extractRequestContext, type ToolRequestContext, withConversationLocale } from '../lib/request-context.js';
 import { noauthMeta, oauth2Meta } from '../lib/security-schemes.js';
 import { getPackConfig, requireProvider } from '../pack/active-pack.js';
 import { getTemplateUri } from '../widgets/meta.js';
@@ -90,7 +90,7 @@ interface GeoContext {
  */
 async function resolveGeoContext(
 	input: InventorySearchInput,
-	extra: Record<string, unknown>,
+	extra: ToolRequestContext,
 	defaultDistanceUnit: DistanceUnit,
 ): Promise<(GeoContext & { source: string; postalCode?: string }) | undefined> {
 	const coords = await resolveInventoryLocation(input, extra);
@@ -642,9 +642,7 @@ NOTE: This tool is read-only. It cannot reserve, hold, or modify inventory.`,
 			logger.info({ input }, 'search_inventory invoked');
 
 			try {
-				const { locale } = extractRequestContext(
-					withConversationLocale(extra as Record<string, unknown>, input.conversationLocale),
-				);
+				const { locale } = extractRequestContext(withConversationLocale(extra, input.conversationLocale));
 				const localeConfig = getLocaleConfig(locale);
 				const defaultDistanceUnit: DistanceUnit = localeConfig.distanceUnit === 'km' ? 'KILOMETERS' : 'MILES';
 
@@ -674,7 +672,7 @@ NOTE: This tool is read-only. It cannot reserve, hold, or modify inventory.`,
 				const dealers = await requireProvider('dealers').inventorySellers();
 				const dealerMap = buildDealerMap(dealers);
 
-				const geo = await resolveGeoContext(input, extra as Record<string, unknown>, defaultDistanceUnit);
+				const geo = await resolveGeoContext(input, extra, defaultDistanceUnit);
 				logger.debug(
 					{
 						geoResolved: geo != null,

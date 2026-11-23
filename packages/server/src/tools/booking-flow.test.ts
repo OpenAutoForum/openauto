@@ -1,4 +1,4 @@
-import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import type { Client } from '@modelcontextprotocol/client';
 import type { Appointment } from '@openauto/standards/scheduling';
 import type { BookAppointmentInput } from '@openauto/standards/scheduling/operations';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

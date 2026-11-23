@@ -11,6 +11,8 @@ export interface RuntimeConfig {
 	dealerSearchScope?: string;
 	jsonResponse?: boolean;
 	devUiOrigin?: string;
+	/** Address the HTTP server binds to (e.g. 127.0.0.1, 0.0.0.0); decides whether /mcp validates the Host header. */
+	host?: string;
 	/** Secret for the mock OAuth tokens. Demo only; defaults to a fixed public value. */
 	jwtSecret?: string;
 }
@@ -22,6 +24,7 @@ export interface ResolvedRuntimeConfig {
 	dealerSearchScope: DealerSearchScope;
 	jsonResponse: boolean;
 	devUiOrigin?: string;
+	host?: string;
 	jwtSecret: string;
 }
 

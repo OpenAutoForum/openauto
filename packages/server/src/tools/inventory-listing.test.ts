@@ -1,4 +1,3 @@
-import { ListToolsResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import type { BrandPack } from '@openauto/brand-pack';
 import { InventoryGetListingOutputSchema } from '@openauto/standards/vehicle/operations';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -32,7 +31,7 @@ function withConfig(pack: BrandPack, config: Partial<BrandPack['config']>): Bran
 describe('get_inventory_listing', () => {
 	it('exposes listing details to model and widget and reports an unknown key as an error', async () => {
 		const test = await connect();
-		const { tools } = await test.client.request({ method: 'tools/list' }, ListToolsResultSchema);
+		const { tools } = await test.client.request({ method: 'tools/list' });
 		const tool = tools.find((t) => t.name === 'get_inventory_listing');
 		expect(tool?._meta?.ui).toMatchObject({ visibility: ['model', 'app'] });
 		expect(tool?.annotations?.readOnlyHint).toBe(true);

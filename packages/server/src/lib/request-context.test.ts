@@ -2,7 +2,18 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { activatePack, resetActivePack } from '../pack/active-pack.js';
 import { testPack } from '../test-support/test-pack.js';
 import { getLocaleConfig, getMarketConfig, normalizeLocale, resolveLocale } from './locale-config.js';
-import { extractRequestContext, withConversationLocale } from './request-context.js';
+import {
+	extractRequestContext,
+	getToken,
+	getUserId,
+	hasScope,
+	type ToolRequestContext,
+	withConversationLocale,
+} from './request-context.js';
+
+/** Builds the v2 tool handler context shape: request `_meta` under `mcpReq`, auth under `http.authInfo`. */
+const withMeta = (_meta: Record<string, unknown>): ToolRequestContext => ({ mcpReq: { _meta } });
+const empty: ToolRequestContext = { mcpReq: {} };
 
 const brazil = {
 	defaultLocale: 'pt-BR',
@@ -27,20 +38,16 @@ describe('shared locale resolution', () => {
 	};
 
 	it('prefers host metadata locale, then openai/locale', () => {
-		expect(
-			extractRequestContext({
-				_meta: { locale: 'es-MX', 'openai/locale': 'en-US' },
-			}).locale,
-		).toBe('es-MX');
-		expect(extractRequestContext({ _meta: { 'openai/locale': 'PT_br' } }).locale).toBe('pt-BR');
+		expect(extractRequestContext(withMeta({ locale: 'es-MX', 'openai/locale': 'en-US' })).locale).toBe('es-MX');
+		expect(extractRequestContext(withMeta({ 'openai/locale': 'PT_br' })).locale).toBe('pt-BR');
 	});
 	it('conversation language wins over host and forced deployment without leaking across requests', () => {
 		activate('es-MX');
-		const original = { _meta: { locale: 'en-US', 'openai/locale': 'en-US' } };
+		const original = withMeta({ locale: 'en-US', 'openai/locale': 'en-US' });
 		const scoped = withConversationLocale(original, 'pt-BR');
 		expect(extractRequestContext(scoped).locale).toBe('pt-BR');
 		expect(extractRequestContext(original).locale).toBe('es-MX');
-		expect(original._meta).not.toHaveProperty('openauto/conversationLocale');
+		expect(original.mcpReq._meta).not.toHaveProperty('openauto/conversationLocale');
 		expect(withConversationLocale(original, 'fr-FR')).toBe(original);
 	});
 	it('normalizes language aliases and casing to supported locales', () => {
@@ -68,19 +75,19 @@ describe('shared locale resolution', () => {
 		activate(undefined, brazilPack);
 		expect(resolveLocale()).toBe('pt-BR');
 		expect(resolveLocale('en')).toBe('en-US');
-		expect(extractRequestContext({}).locale).toBe('pt-BR');
+		expect(extractRequestContext(empty).locale).toBe('pt-BR');
 		expect(getMarketConfig('pt-BR')).toEqual(testPack.config.market);
 	});
 	it('unsupported/blank values fall through consistently; malformed metadata is safe', () => {
 		activate('fr-FR');
 		expect(resolveLocale('de-DE', brazil)).toBe('pt-BR');
-		expect(extractRequestContext({ _meta: null }).locale).toBe('en-US');
-		expect(extractRequestContext({ _meta: { locale: 'fr', 'openai/locale': 'es' } }).locale).toBe('es-MX');
+		expect(extractRequestContext({ mcpReq: { _meta: null } } as unknown as ToolRequestContext).locale).toBe('en-US');
+		expect(extractRequestContext(withMeta({ locale: 'fr', 'openai/locale': 'es' })).locale).toBe('es-MX');
 	});
 	it('reads fresh host context rather than caching requests', () => {
 		activate(undefined, brazilPack);
-		expect(extractRequestContext({}).locale).toBe('pt-BR');
-		expect(extractRequestContext({ _meta: { locale: 'en-US' } }).locale).toBe('en-US');
+		expect(extractRequestContext(empty).locale).toBe('pt-BR');
+		expect(extractRequestContext(withMeta({ locale: 'en-US' })).locale).toBe('en-US');
 	});
 	it('retains legacy language-derived units on unconfigured markets', () => {
 		expect(getLocaleConfig('es-ES', {})).toMatchObject({
@@ -91,5 +98,29 @@ describe('shared locale resolution', () => {
 			currency: 'USD',
 			distanceUnit: 'mi',
 		});
+	});
+});
+
+describe('request auth context', () => {
+	const signedIn: ToolRequestContext = {
+		mcpReq: {},
+		http: { authInfo: { token: 'demo-token', clientId: 'customer-1', scopes: ['profile', 'scheduling'] } },
+	};
+
+	it('reads the user, token and scopes from http.authInfo', () => {
+		expect(getUserId(signedIn)).toBe('customer-1');
+		expect(getToken(signedIn)).toBe('demo-token');
+		expect(hasScope(signedIn, 'scheduling')).toBe(true);
+		expect(hasScope(signedIn, 'vehicles')).toBe(false);
+	});
+	it('is anonymous without http.authInfo', () => {
+		expect(getUserId(empty)).toBeNull();
+		expect(getToken(empty)).toBeUndefined();
+		expect(hasScope(empty, 'profile')).toBe(false);
+	});
+	it('keeps the auth context when scoping the conversation locale', () => {
+		const scoped = withConversationLocale(signedIn, 'pt-BR');
+		expect(getUserId(scoped)).toBe('customer-1');
+		expect(extractRequestContext(scoped).locale).toBe('pt-BR');
 	});
 });

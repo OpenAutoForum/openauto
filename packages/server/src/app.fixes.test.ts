@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { StreamableHTTPTransport } from '@hono/mcp';
+import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from './app.js';
 import { extractTokenClaims } from './mock-oauth.js';
@@ -13,7 +13,11 @@ const init = {
 	method: 'initialize',
 	params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } },
 };
-const mcpHeaders = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+const mcpHeaders = {
+	'content-type': 'application/json',
+	accept: 'application/json, text/event-stream',
+	host: 'example.test',
+};
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -23,7 +27,7 @@ afterEach(() => {
 describe('/mcp errors and transport mode', () => {
 	it('returns a JSON 500 without a stack trace when the handler fails', async () => {
 		const { app } = await createApp(testPack, runtime);
-		vi.spyOn(StreamableHTTPTransport.prototype, 'handleRequest').mockRejectedValue(
+		vi.spyOn(WebStandardStreamableHTTPServerTransport.prototype, 'handleRequest').mockRejectedValue(
 			new Error('boom at /secret/path.ts:1:1'),
 		);
 		const res = await app.request('/mcp', { method: 'POST', headers: mcpHeaders, body: JSON.stringify(init) });

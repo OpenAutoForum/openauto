@@ -36,6 +36,7 @@ export function activatePack(pack: unknown, runtime: RuntimeConfig): LoadedBrand
 			jwtSecret: runtime.jwtSecret || DEFAULT_JWT_SECRET,
 			...(runtime.locale && { locale: runtime.locale }),
 			...(runtime.devUiOrigin && { devUiOrigin: runtime.devUiOrigin }),
+			...(runtime.host && { host: runtime.host }),
 		},
 		schedulingStore: loaded.providers.scheduling ?? createInMemorySchedulingStore(),
 	};

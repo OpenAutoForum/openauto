@@ -1,5 +1,5 @@
 import { assert, CheckList, getJson, normalizeBaseUrl, type SmokeReport, sameOrigin, sameUrl } from '../lib/checks.js';
-import { INITIALIZE_PARAMS, mcpClient } from '../lib/mcp-client.js';
+import { assertOffersModernProtocol, INITIALIZE_PARAMS, mcpClient } from '../lib/mcp-client.js';
 
 export type { SmokeCheck, SmokeReport } from '../lib/checks.js';
 
@@ -50,6 +50,11 @@ export async function smoke(baseUrl: string): Promise<SmokeReport> {
 		return { value: true, detail: info?.name };
 	});
 	if (!initialized) return list.report();
+
+	await list.run('mcp 2026-07-28 discover', async () => {
+		const versions = await assertOffersModernProtocol(base);
+		return { value: true, detail: versions.join(', ') };
+	});
 
 	await list.run('transport errors keep their status', async () => {
 		const response = await fetch(`${base}/mcp`, {

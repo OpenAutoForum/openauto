@@ -203,7 +203,9 @@ export function MCPAppProvider({ name, version = '1.0.0', children }: MCPAppProv
 				hasMeta: !!(params as Record<string, unknown>)._meta,
 			});
 			conversationLocale.current =
-				normalizeLocale(params.structuredContent?.conversationLocale) ?? conversationLocale.current;
+				normalizeLocale(
+					(params.structuredContent as { conversationLocale?: unknown } | undefined)?.conversationLocale,
+				) ?? conversationLocale.current;
 			setToolResult(params as ToolResult);
 		};
 

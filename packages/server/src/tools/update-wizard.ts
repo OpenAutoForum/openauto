@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import {
 	StartUpdateWizardInputSchema,
 	StartUpdateWizardOutputSchema,
@@ -61,7 +61,7 @@ export function registerUpdateWizardTools(server: McpServer): void {
 			},
 		},
 		async (args, extra) => {
-			const ctx = withConversationLocale(extra as Record<string, unknown>, args.conversationLocale);
+			const ctx = withConversationLocale(extra, args.conversationLocale);
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, SCHEDULING_SCOPE)) {
 				logger.warn({ hasUserId: Boolean(userId), requiredScope: SCHEDULING_SCOPE }, 'start_update auth denied');
@@ -186,8 +186,7 @@ export function registerUpdateWizardTools(server: McpServer): void {
 				'openai/toolInvocation/invoked': schedulingToolText('update_appointment', 'invoked'),
 			},
 		},
-		async ({ appointmentId, dealerId, updates }, extra) => {
-			const ctx = extra as Record<string, unknown>;
+		async ({ appointmentId, dealerId, updates }, ctx) => {
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, SCHEDULING_SCOPE)) {
 				logger.warn({ hasUserId: Boolean(userId), requiredScope: SCHEDULING_SCOPE }, 'update_appointment auth denied');

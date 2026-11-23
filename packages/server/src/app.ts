@@ -5,7 +5,8 @@
  * - Mock OAuth endpoints (demo only)
  * - CORS for MCP hosts
  * - Per-tool auth middleware (progressive auth)
- * - Stateless MCP endpoint using @hono/mcp StreamableHTTPTransport
+ * - Stateless MCP endpoint serving protocol 2026-07-28 (createMcpHandler) and 2025-era clients (per-request
+ *   web-standard Streamable HTTP transport), with Host header validation against DNS rebinding
  * - Static asset serving for widget bundles (GET /assets/*) and pack assets (GET /pack-assets/*)
  * - Dev proxy to the widget UI dev server when runtime.devUiOrigin is set (HTTP only)
  */
@@ -13,17 +14,23 @@
 import { existsSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { StreamableHTTPTransport } from '@hono/mcp';
+import { hostHeaderValidation } from '@modelcontextprotocol/hono';
+import {
+	type AuthInfo,
+	createMcpHandler,
+	isLegacyRequest,
+	localhostAllowedHostnames,
+	WebStandardStreamableHTTPServerTransport,
+} from '@modelcontextprotocol/server';
 import type { BrandPack, LoadedBrandPack } from '@openauto/brand-pack';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { HTTPException } from 'hono/http-exception';
-import { perToolAuth } from './auth/mcp-auth-handler.js';
+import { type AuthEnv, perToolAuth } from './auth/mcp-auth-handler.js';
 import { createLogger } from './lib/logger.js';
 import { getEnabledModules, servedOAuthScopes } from './lib/modules.js';
 import { extractTokenClaims, type MockUser, registerOAuthRoutes } from './mock-oauth.js';
 import { activatePack, getActivePack, getPackConfig, getRuntime } from './pack/active-pack.js';
-import type { RuntimeConfig } from './runtime.js';
+import type { ResolvedRuntimeConfig, RuntimeConfig } from './runtime.js';
 import { createMcpServer } from './server.js';
 import { resolveWidgetAssetsDir } from './widgets/assets-dir.js';
 
@@ -77,6 +84,35 @@ async function serveStatic(rootDir: string, assetPath: string): Promise<Response
 	});
 }
 
+function isLoopbackHost(hostname: string): boolean {
+	const host = hostname.toLowerCase();
+	return host === 'localhost' || host === '::1' || host === '[::1]' || /^127(?:\.\d{1,3}){3}$/.test(host);
+}
+
+/**
+ * Hosts /mcp accepts in the Host header, or undefined to skip the check. Validation applies when the server is bound
+ * to loopback or BASE_URL names a public host, and always admits the BASE_URL host (with --tunnel the CLI sets
+ * BASE_URL to the tunnel URL, so that is the tunnel host). Bound beyond loopback with no known public host
+ * (e.g. 0.0.0.0 on a LAN), any Host is accepted.
+ */
+function allowedMcpHosts({ baseUrl, host }: ResolvedRuntimeConfig): string[] | undefined {
+	const baseHost = new URL(baseUrl).hostname;
+	const loopbackBind = host !== undefined && isLoopbackHost(host);
+	if (!loopbackBind && isLoopbackHost(baseHost)) return undefined;
+	return [...new Set([...localhostAllowedHostnames(), baseHost])];
+}
+
+/** 2025-era requests: a fresh server per request over the stateless web-standard Streamable HTTP transport. */
+async function serveLegacy(request: Request, authInfo: AuthInfo | undefined): Promise<Response> {
+	// Quick Tunnels do not support SSE, so the CLI sets jsonResponse for --tunnel.
+	const transport = new WebStandardStreamableHTTPServerTransport({
+		sessionIdGenerator: undefined,
+		enableJsonResponse: getRuntime().jsonResponse,
+	});
+	await createMcpServer().connect(transport);
+	return transport.handleRequest(request, { authInfo });
+}
+
 async function resolveDemoUsers(pack: LoadedBrandPack): Promise<MockUser[]> {
 	const { identity, customers } = pack.providers;
 	if (identity) return identity.demoUsers();
@@ -110,7 +146,15 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 			// In production, restrict origin to the MCP host domain.
 			origin: '*',
 			allowMethods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
-			allowHeaders: ['Content-Type', 'Authorization', 'mcp-session-id', 'mcp-protocol-version', 'last-event-id'],
+			allowHeaders: [
+				'Content-Type',
+				'Authorization',
+				'mcp-session-id',
+				'mcp-protocol-version',
+				'mcp-method',
+				'mcp-name',
+				'last-event-id',
+			],
 			exposeHeaders: ['mcp-session-id'],
 		}),
 	);
@@ -146,33 +190,55 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 		return serveStatic(resolve(assetsDir), c.req.path.replace(/^\/pack-assets\//, ''));
 	});
 
-	app.use('/mcp', perToolAuth({ tokenVerifier: extractTokenClaims }));
+	// 2026-07-28 requests (per-request _meta envelope). Legacy traffic is routed below instead of the handler's built-in
+	// stateless fallback, which cannot answer JSON-only (needed for --tunnel).
+	const modern = createMcpHandler(createMcpServer, {
+		legacy: 'reject',
+		responseMode: getRuntime().jsonResponse ? 'json' : 'auto',
+	});
+	const allowedHosts = allowedMcpHosts(getRuntime());
 
-	app.all('/mcp', async (c) => {
+	const mcp = new Hono<AuthEnv>();
+	if (allowedHosts) {
+		const validateHost = hostHeaderValidation(allowedHosts);
+		mcp.use(async (c, next) => {
+			let passed = false;
+			const res = await validateHost(c, async () => {
+				passed = true;
+				await next();
+			});
+			if (!passed) {
+				logger.warn({ host: c.req.header('host'), allowedHosts }, 'MCP request rejected by Host validation');
+			}
+			return res;
+		});
+	}
+	mcp.use(perToolAuth({ tokenVerifier: extractTokenClaims }));
+	mcp.all('/', async (c) => {
 		try {
-			// Quick Tunnels do not support SSE, so the CLI sets jsonResponse for --tunnel.
-			const transport = new StreamableHTTPTransport({ enableJsonResponse: getRuntime().jsonResponse });
-			const server = createMcpServer();
-			await server.connect(transport);
-			return await transport.handleRequest(c);
-		} catch (err) {
-			// The transport rejects bad requests (406/404/400...) with an HTTPException carrying a JSON-RPC error
-			// body that MCP clients use to renegotiate; pass it through instead of masking it as a 500.
-			if (err instanceof HTTPException) {
+			const authInfo = c.get('auth');
+			const res = (await isLegacyRequest(c.req.raw))
+				? await serveLegacy(c.req.raw, authInfo)
+				: await modern.fetch(c.req.raw, { authInfo });
+			// Rejections (406/400 with -32022...) come back as responses carrying a JSON-RPC error body that MCP clients
+			// use to renegotiate; pass them through as-is and log them.
+			if (res.status >= 400) {
 				logger.warn(
 					{
-						status: err.status,
+						status: res.status,
 						accept: c.req.header('accept'),
 						mcpProtocolVersion: c.req.header('mcp-protocol-version'),
 					},
 					'MCP transport rejected request',
 				);
-				return err.getResponse();
 			}
+			return res;
+		} catch (err) {
 			logger.error({ err, method: c.req.method }, 'MCP handler error');
 			return c.json({ error: 'Internal server error' }, 500);
 		}
 	});
+	app.route('/mcp', mcp);
 
 	return { app, pack: loaded, demoUsers };
 }

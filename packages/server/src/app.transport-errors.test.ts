@@ -8,7 +8,7 @@ const initialize = {
 	jsonrpc: '2.0',
 	id: 1,
 	method: 'initialize',
-	params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } },
+	params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } },
 };
 const bothAccept = 'application/json, text/event-stream';
 
@@ -19,7 +19,7 @@ async function post(runtimeOverrides: Record<string, unknown>, headers: Record<s
 	return app.fetch(
 		new Request('https://example.test/mcp', {
 			method: 'POST',
-			headers: { 'content-type': 'application/json', ...headers },
+			headers: { 'content-type': 'application/json', host: 'example.test', ...headers },
 			body: JSON.stringify(body),
 		}),
 	);
@@ -34,15 +34,40 @@ describe('/mcp transport rejections keep their status', () => {
 		expect(body.error.message).toContain('text/event-stream');
 	});
 
-	it('returns 404 with a JSON-RPC error for an unsupported mcp-protocol-version', async () => {
+	// The v1 Hono transport answered 404 here; the SDK v2 transport answers the spec's 400.
+	it('returns 400 with a JSON-RPC error for an unsupported legacy mcp-protocol-version header', async () => {
 		const res = await post(
 			{},
 			{ accept: bothAccept, 'mcp-protocol-version': '1999-01-01' },
 			{ jsonrpc: '2.0', id: 2, method: 'tools/list' },
 		);
-		expect(res.status).toBe(404);
-		const body = (await res.json()) as { error: { code: number } };
+		expect(res.status).toBe(400);
+		const body = (await res.json()) as { error: { code: number; message: string } };
 		expect(typeof body.error.code).toBe('number');
+		expect(body.error.message).toContain('1999-01-01');
+	});
+
+	it('modern request with protocol version 1999-01-01 returns 400 with error code -32022', async () => {
+		const res = await post(
+			{},
+			{ accept: bothAccept, 'mcp-protocol-version': '1999-01-01', 'mcp-method': 'tools/list' },
+			{
+				jsonrpc: '2.0',
+				id: 3,
+				method: 'tools/list',
+				params: {
+					_meta: {
+						'io.modelcontextprotocol/protocolVersion': '1999-01-01',
+						'io.modelcontextprotocol/clientInfo': { name: 't', version: '1' },
+						'io.modelcontextprotocol/clientCapabilities': {},
+					},
+				},
+			},
+		);
+		expect(res.status).toBe(400);
+		const body = (await res.json()) as { error: { code: number; data?: { supported?: string[] } } };
+		expect(body.error.code).toBe(-32022);
+		expect(body.error.data?.supported).toContain('2026-07-28');
 	});
 
 	it.each([

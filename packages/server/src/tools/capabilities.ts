@@ -1,5 +1,5 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import { GetSystemCapabilitiesOutputSchema } from '@openauto/standards/capabilities/operations';
 import { z } from 'zod';
 import { backendMessage } from '../lib/backend-i18n.js';
@@ -33,7 +33,7 @@ export function registerCapabilitiesTool(
 			},
 		},
 		async (_args, extra) => {
-			const { locale } = extractRequestContext(extra ?? {});
+			const { locale } = extractRequestContext(extra);
 			return {
 				content: [
 					{

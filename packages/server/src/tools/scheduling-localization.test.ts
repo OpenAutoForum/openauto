@@ -1,4 +1,4 @@
-import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import type { Client } from '@modelcontextprotocol/client';
 import type { BrandPack } from '@openauto/brand-pack';
 import type { Appointment } from '@openauto/standards/scheduling';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

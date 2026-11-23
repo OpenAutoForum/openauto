@@ -1,4 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import type { OpenAutoModule } from '@openauto/brand-pack';
 import { needsCustomerAndDealerTools, servesOwnedVehicles } from '../lib/modules.js';
 import { getPackConfig } from '../pack/active-pack.js';

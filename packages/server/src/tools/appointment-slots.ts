@@ -1,5 +1,5 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { McpServer } from '@modelcontextprotocol/server';
 import {
 	GetAppointmentsInputSchema,
 	GetAppointmentsOutputSchema,
@@ -50,8 +50,7 @@ export function registerSchedulingTools(server: McpServer): void {
 				'openai/toolInvocation/invoked': schedulingToolText('get_available_time_slots', 'invoked'),
 			},
 		},
-		async ({ dealerId, startDate, endDate, vin, opCodeIDs, advisorId, transportationId }, extra) => {
-			const ctx = extra as Record<string, unknown>;
+		async ({ dealerId, startDate, endDate, vin, opCodeIDs, advisorId, transportationId }, ctx) => {
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, 'scheduling')) return schedulingAuthChallenge(resolveRequestLocale(ctx));
 
@@ -128,8 +127,7 @@ export function registerSchedulingTools(server: McpServer): void {
 				'openai/toolInvocation/invoked': schedulingToolText('get_appointments', 'invoked'),
 			},
 		},
-		async ({ dealerId, appointmentId, vin, startDate, endDate }, extra) => {
-			const ctx = extra as Record<string, unknown>;
+		async ({ dealerId, appointmentId, vin, startDate, endDate }, ctx) => {
 			const userId = getUserId(ctx);
 			if (!userId || !hasScope(ctx, 'scheduling')) return schedulingAuthChallenge(resolveRequestLocale(ctx));
 
