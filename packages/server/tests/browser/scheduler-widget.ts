@@ -25,7 +25,7 @@ if (!entries[widget]) throw new Error(`Unknown scheduler widget: ${widget}`);
 if (params.get('built') === '1') {
 	const stylesheet = document.createElement('link');
 	stylesheet.rel = 'stylesheet';
-	stylesheet.href = '/__built/server.css';
+	stylesheet.href = `/__built/${widget}.css`;
 	document.head.append(stylesheet);
 	const builtEntry = `/__built/${widget}.js`;
 	await import(/* @vite-ignore */ builtEntry);

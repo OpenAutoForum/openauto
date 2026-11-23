@@ -68,16 +68,9 @@ export interface IntlWrapperProps {
 export function IntlWrapper({ children }: IntlWrapperProps) {
 	const locale = useLocale();
 	const resolvedLocale = resolveLocale(locale);
-	const RawIntlProvider = IntlProvider as unknown as (props: {
-		locale: string;
-		messages: Record<string, string>;
-		defaultLocale?: string;
-		onError?: (err: unknown) => void;
-		children?: unknown;
-	}) => JSX.Element;
 
 	return (
-		<RawIntlProvider
+		<IntlProvider
 			locale={resolvedLocale}
 			messages={messages[resolvedLocale]}
 			defaultLocale="en-US"
@@ -93,7 +86,7 @@ export function IntlWrapper({ children }: IntlWrapperProps) {
 			}}
 		>
 			{children}
-		</RawIntlProvider>
+		</IntlProvider>
 	);
 }
 

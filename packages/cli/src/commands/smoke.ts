@@ -4,6 +4,8 @@ import { assertOffersModernProtocol, INITIALIZE_PARAMS, mcpClient } from '../lib
 export type { SmokeCheck, SmokeReport } from '../lib/checks.js';
 
 const ASSET_PATTERN = /(?:src|href)="([^"]+\/assets\/[^"]+)"/g;
+/** A module script with its bundle inline (no src): the server inlines built widgets into their resource. */
+const INLINE_BUNDLE_PATTERN = /<script type="module">[^<]/;
 
 /** Unauthenticated end-to-end checks against a running Open Auto server. */
 export async function smoke(baseUrl: string): Promise<SmokeReport> {
@@ -91,14 +93,15 @@ export async function smoke(baseUrl: string): Promise<SmokeReport> {
 			const html = contents?.[0]?.text;
 			assert(html, 'resource has no HTML');
 			const assets = [...html.matchAll(ASSET_PATTERN)].map((match) => match[1]);
-			assert(assets.length > 0, 'no widget assets referenced');
+			const inlined = INLINE_BUNDLE_PATTERN.test(html);
+			assert(inlined || assets.length > 0, 'no widget bundle inlined or referenced');
 			for (const asset of assets) {
 				assert(sameOrigin(asset, base), `asset ${asset} is not served from ${base}`);
 				const response = await fetch(asset, { signal: AbortSignal.timeout(15_000) });
 				assert(response.status === 200, `asset ${new URL(asset).pathname} returned HTTP ${response.status}`);
 				await response.arrayBuffer();
 			}
-			return { value: true, detail: `${assets.length} assets` };
+			return { value: true, detail: inlined ? 'bundle inlined' : `${assets.length} assets` };
 		});
 	}
 

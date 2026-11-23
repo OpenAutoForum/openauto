@@ -1,4 +1,4 @@
-import { type ComponentType, createElement, type ReactNode } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { IntlProvider } from 'react-intl';
 import { describe, expect, it, vi } from 'vitest';
@@ -23,14 +23,9 @@ vi.mock('../utils/formatters', async (importOriginal) => ({
 	}),
 }));
 
-const TestIntlProvider = IntlProvider as unknown as ComponentType<{
-	locale: string;
-	messages: Record<string, string>;
-	children?: ReactNode;
-}>;
 function render(locale: keyof typeof messages, child: ReactNode) {
 	context.locale = locale;
-	return renderToStaticMarkup(createElement(TestIntlProvider, { locale, messages: messages[locale] }, child));
+	return renderToStaticMarkup(createElement(IntlProvider, { locale, messages: messages[locale] }, child));
 }
 const dealer = (id: string, distance?: DealerStepDealer['distance']): DealerStepDealer => ({
 	id,

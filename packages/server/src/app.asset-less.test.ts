@@ -36,7 +36,7 @@ afterEach(async () => {
 });
 
 describe('asset-less pack', () => {
-	it('serves every widget without pack asset references, and its widget assets resolve', async () => {
+	it('serves every widget without pack asset references, with its bundle inlined or resolvable', async () => {
 		const { app } = await createApp(assetLessPack(), { baseUrl: 'https://example.test' });
 		const test = await createTestClient(assetLessPack(), { baseUrl: 'https://example.test' });
 		open.push(test);
@@ -48,6 +48,8 @@ describe('asset-less pack', () => {
 			const html = String((contents[0] as { text?: string }).text);
 			expect(html).not.toContain('/pack-assets/');
 			expect(html).not.toContain('logoUrl');
+			// Built widgets are inlined; references to /assets/ (widgets not built) must resolve.
+			if (html.includes('<script type="module">')) assets++;
 			for (const [, asset] of html.matchAll(/(?:src|href)="https:\/\/example\.test(\/assets\/[^"]+)"/g)) {
 				expect((await app.fetch(new Request(`https://example.test${asset}`))).status, asset).toBe(200);
 				assets++;

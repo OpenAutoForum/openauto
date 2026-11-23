@@ -109,9 +109,11 @@ When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `bro
 
 ### Dependency updates
 
-Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm, GitHub Actions and the Dockerfile base image, plus security updates when advisories land. npm minor and patch updates are grouped into one PR; `@playwright/test` gets its own PR. Major bumps for the tooling and MCP stack are temporarily ignored while they are migrated by hand.
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm, GitHub Actions and the Dockerfile base image, plus security updates when advisories land. npm minor and patch updates are grouped into one PR; `@playwright/test` gets its own PR, and other majors arrive as individual PRs.
 
 Majors of `@types/node` and the Docker `node` image are ignored, so Dependabot does not propose them as version updates (security updates still come through): move to the next Node LTS by hand (`engines`, CI, Dockerfile, `@types/node`).
+
+Keep `@babel/core` on 7.x in `packages/server`: React Compiler 1.0 (`babel-plugin-react-compiler`) silently skips components under Babel 8, and the build still passes. Dependabot is not told to ignore it, so close a Babel 8 PR until the compiler supports Babel 8.
 
 ## Packages
 
