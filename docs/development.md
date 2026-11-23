@@ -6,7 +6,7 @@ How to build, run, test and self-host Open Auto from a checkout of this reposito
 
 ## Run from a checkout
 
-Requires Node.js 22.13 or newer and git. The packages are not on npm yet, so run it from a checkout:
+Requires Node.js 24 or newer and git. The packages are not on npm yet, so run it from a checkout:
 
 ```bash
 git clone https://github.com/OpenAutoForum/openauto.git
@@ -57,7 +57,7 @@ Both accept every `openauto start` option, for example `pnpm dev --pack ./path/t
 
 ## Toolchain
 
-- Node.js `>=22.13.0`
+- Node.js `>=24.0.0`
 - pnpm `10.15.1`, via corepack: `corepack enable`
 - TypeScript, ESM only, `.js` extensions on local imports
 - Biome (tabs, single quotes, 120 columns), Vitest, Turborepo, Zod 4 (define the schema first, infer the type)
@@ -106,6 +106,12 @@ pnpm test:apps:visual:docker --update    # regenerate them after an intentional 
 In CI the visual step is currently non-blocking (`continue-on-error: true` on the visual step of the `apps-visual` job), because the committed baselines were first generated on arm64 and CI runs x64, so the `apps-visual` job runs only on manual runs of the CI workflow; E2E stays blocking. The widget browser tests run Chromium on pull requests and WebKit on pushes to `main`; pushes to `main` run no other CI job, because pull requests already ran them on the merge result. To refresh the baselines from CI, run the CI workflow manually (Actions, CI, Run workflow) with `update_snapshots` ticked. It regenerates the baselines in the same container and uploads them as the `apps-visual-baselines` artifact; unzip it over `e2e/apps/tests/__screenshots__`, review the PNGs and commit them. A failing normal run also uploads `e2e/apps/test-results` (actual, expected and diff PNGs) as `apps-visual-report`. Once the x64 baselines are committed and the visual step is green, remove `continue-on-error`.
 
 When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines. Evals and tests against live ChatGPT or Claude are future work and are not part of the release gate.
+
+### Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm, GitHub Actions and the Dockerfile base image, plus security updates when advisories land. npm minor and patch updates are grouped into one PR; `@playwright/test` gets its own PR. Major bumps for the tooling and MCP stack are temporarily ignored while they are migrated by hand.
+
+Majors of `@types/node` and the Docker `node` image are ignored, so Dependabot does not propose them as version updates (security updates still come through): move to the next Node LTS by hand (`engines`, CI, Dockerfile, `@types/node`).
 
 ## Packages
 

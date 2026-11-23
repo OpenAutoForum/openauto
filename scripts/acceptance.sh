@@ -137,7 +137,7 @@ for name in standards brand-pack server example-oem cli; do
 		})' "$VERSION" || die "bad internal dependency range in @openauto/${name}"
 done
 
-step "Running the CLI from a clean node:22-alpine container (${MODE})"
+step "Running the CLI from a clean node:24-alpine container (${MODE})"
 cat >"${TMP}/inner.sh" <<'EOF'
 set -eu
 REG="http://${VERDACCIO}:4873"
@@ -186,7 +186,7 @@ EOF
 docker run --rm --name "$CLIENT" --network "$NETWORK" \
 	-e "VERDACCIO=${VERDACCIO}" -e "VERSION=${VERSION}" -e "MODE=${MODE}" \
 	-v "${TMP}/inner.sh:/inner.sh:ro" \
-	node:22-alpine sh /inner.sh
+	node:24-alpine sh /inner.sh
 
 step "Working tree check"
 restore_versions

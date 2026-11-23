@@ -22,4 +22,4 @@ const { app } = await createApp(pack, { baseUrl: 'http://localhost:3200' });
 
 To build your own pack, copy this package's `package.json`, build setup and `src/pack.ts`, then follow the [pack guide](https://github.com/OpenAutoForum/openauto/blob/main/docs/create-a-pack.md).
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 24 or newer.

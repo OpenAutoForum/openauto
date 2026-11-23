@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-FFCC00?labelColor=000000" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/node-%3E%3D22.13-FFCC00?labelColor=000000" alt="Node.js 22.13 or newer">
+  <img src="https://img.shields.io/badge/node-%3E%3D24-FFCC00?labelColor=000000" alt="Node.js 24 or newer">
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-FFCC00?labelColor=000000" alt="MCP server"></a>
   <a href="https://www.openautoforum.org/"><img src="https://img.shields.io/badge/web-openautoforum.org-FFCC00?labelColor=000000" alt="openautoforum.org"></a>
 </p>
@@ -19,7 +19,7 @@ This repository is its open-source reference implementation: an MCP server that 
 
 > **Note:** The packages are not on npm yet. Until they are, run Open Auto from a checkout: see [Run from a checkout](docs/development.md#run-from-a-checkout).
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 24 or newer.
 
 ```bash
 npx @openauto/cli start --tunnel
