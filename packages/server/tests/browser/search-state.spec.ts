@@ -65,7 +65,7 @@ test('load more reuses confirmed filters and appends each vehicle only once with
 	await expect(page.getByTestId('results')).toHaveText('first,shared,next');
 	await expect(page.getByTestId('generation')).toHaveText(generation ?? '');
 	await page.getByRole('button', { name: 'Inspect calls', exact: true }).click();
-	const calls = JSON.parse(await page.getByTestId('calls').innerText());
+	const calls = JSON.parse((await page.getByTestId('calls').textContent()) ?? '');
 	expect(calls).toEqual([
 		{
 			makes: ['Northgate Motors'],
@@ -79,7 +79,7 @@ test('load more reuses confirmed filters and appends each vehicle only once with
 	]);
 	await page.getByRole('button', { name: 'Load more', exact: true }).click();
 	await page.getByRole('button', { name: 'Inspect calls', exact: true }).click();
-	expect(JSON.parse(await page.getByTestId('calls').innerText())).toHaveLength(1);
+	expect(JSON.parse((await page.getByTestId('calls').textContent()) ?? '')).toHaveLength(1);
 });
 
 test('a host search supersedes an in-flight next page and discards its late results', async ({ page }) => {
@@ -95,7 +95,7 @@ test('a host search supersedes an in-flight next page and discards its late resu
 	await expect(page.getByTestId('error')).toBeEmpty();
 	await page.getByRole('button', { name: 'Retry search', exact: true }).click();
 	await page.getByRole('button', { name: 'Inspect calls', exact: true }).click();
-	expect(JSON.parse(await page.getByTestId('calls').innerText())).toHaveLength(1);
+	expect(JSON.parse((await page.getByTestId('calls').textContent()) ?? '')).toHaveLength(1);
 });
 
 test('failed refinement preserves confirmed results and retry repeats the failed intention', async ({ page }) => {
@@ -109,7 +109,7 @@ test('failed refinement preserves confirmed results and retry repeats the failed
 	await expect(page.getByTestId('results')).toHaveText('widget');
 	await expect(page.getByTestId('request')).toContainText('"maxPrice":20000');
 	await page.getByRole('button', { name: 'Inspect calls', exact: true }).click();
-	const calls = JSON.parse(await page.getByTestId('calls').innerText());
+	const calls = JSON.parse((await page.getByTestId('calls').textContent()) ?? '');
 	expect(calls).toHaveLength(2);
 	expect(calls[1]).toEqual(calls[0]);
 	expect(calls[1]).toMatchObject({
@@ -130,7 +130,7 @@ test('failed next page keeps existing results and retry appends rather than repl
 	await expect(page.getByTestId('results')).toHaveText('first,shared,next');
 	await expect(page.getByTestId('error')).toBeEmpty();
 	await page.getByRole('button', { name: 'Inspect calls', exact: true }).click();
-	const calls = JSON.parse(await page.getByTestId('calls').innerText());
+	const calls = JSON.parse((await page.getByTestId('calls').textContent()) ?? '');
 	expect(calls).toHaveLength(2);
 	expect(calls[1]).toEqual(calls[0]);
 	expect(calls[1]).toMatchObject({ offset: 2, limit: 2, maxPrice: 30000 });

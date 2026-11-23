@@ -13,18 +13,12 @@ describe('locale budget input', () => {
 	] as const)('parses %s amount %s without changing its magnitude', (locale, input, expected) => {
 		expect(parseLocaleBudget(input, locale)).toBe(expected);
 	});
-	it.each([
-		'100,000.50',
-		'10.00,50',
-		'100.000,',
-		'-1',
-		'Infinity',
-		'1e5',
-		'R$ 100',
-		'100000,501',
-	])('rejects malformed Brazilian input %s', (input) => {
-		expect(parseLocaleBudget(input, 'pt-BR')).toBeNull();
-	});
+	it.each(['100,000.50', '10.00,50', '100.000,', '-1', 'Infinity', '1e5', 'R$ 100', '100000,501'])(
+		'rejects malformed Brazilian input %s',
+		(input) => {
+			expect(parseLocaleBudget(input, 'pt-BR')).toBeNull();
+		},
+	);
 	it('distinguishes clearing, malformed input and an inconsistent price range', () => {
 		expect(parseLocaleBudget('  ', 'pt-BR')).toBeUndefined();
 		expect(budgetValidationError('1.000,00', 'pt-BR', 2000)).toBe('range');

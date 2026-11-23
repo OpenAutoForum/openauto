@@ -328,30 +328,29 @@ function schedulerScenarios(pack: BrandPack, modules: OpenAutoModule[], locales:
 	describe('serviceScheduler locale', () => {
 		const t = useClient(pack, modules);
 
-		it.each([
-			'start_booking',
-			'start_update',
-			'start_cancellation',
-		])('%s prioritizes the conversation locale argument over the host locale', async (name) => {
-			const fx = await deriveFixtures(pack);
-			t.signIn(fx.customer.id);
-			const texts: string[] = [];
-			for (const locale of locales) {
-				const host = locales.find((l) => l !== locale) ?? 'en-US';
-				const result = await t.client.callTool({
-					name,
-					arguments: { conversationLocale: locale },
-					_meta: { 'openai/locale': host },
-				});
-				expect(result.isError, text(result)).toBeFalsy();
-				expect(result.structuredContent).toMatchObject({ conversationLocale: locale });
-				texts.push(text(result));
-			}
-			const fallback = await t.client.callTool({ name, arguments: {} });
-			expect(fallback.isError, text(fallback)).toBeFalsy();
-			expect((fallback.structuredContent as Record<string, unknown> | undefined)?.conversationLocale).toBeUndefined();
-			if (locales.length > 1) expect(new Set(texts).size).toBeGreaterThan(1);
-		});
+		it.each(['start_booking', 'start_update', 'start_cancellation'])(
+			'%s prioritizes the conversation locale argument over the host locale',
+			async (name) => {
+				const fx = await deriveFixtures(pack);
+				t.signIn(fx.customer.id);
+				const texts: string[] = [];
+				for (const locale of locales) {
+					const host = locales.find((l) => l !== locale) ?? 'en-US';
+					const result = await t.client.callTool({
+						name,
+						arguments: { conversationLocale: locale },
+						_meta: { 'openai/locale': host },
+					});
+					expect(result.isError, text(result)).toBeFalsy();
+					expect(result.structuredContent).toMatchObject({ conversationLocale: locale });
+					texts.push(text(result));
+				}
+				const fallback = await t.client.callTool({ name, arguments: {} });
+				expect(fallback.isError, text(fallback)).toBeFalsy();
+				expect((fallback.structuredContent as Record<string, unknown> | undefined)?.conversationLocale).toBeUndefined();
+				if (locales.length > 1) expect(new Set(texts).size).toBeGreaterThan(1);
+			},
+		);
 	});
 
 	describe('serviceScheduler provider failure', () => {

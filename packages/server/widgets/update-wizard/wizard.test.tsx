@@ -40,7 +40,7 @@ const TestIntlProvider = IntlProvider as unknown as ComponentType<{
 	messages: Record<string, string>;
 	children?: ReactNode;
 }>;
-function render(node: React.ReactNode, locale: keyof typeof messages = 'pt-BR') {
+function render(node: ReactNode, locale: keyof typeof messages = 'pt-BR') {
 	return renderToStaticMarkup(createElement(TestIntlProvider, { locale, messages: messages[locale] }, node));
 }
 

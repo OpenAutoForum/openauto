@@ -117,25 +117,28 @@ describe('/mcp serves both protocol eras', () => {
 		const res = await modern(app, 'tools/list');
 		expect(res.status).toBe(200);
 		expect(isJson(res)).toBe(true);
-		expect(((await rpc(res)).result?.tools as unknown[]).length).toBeGreaterThan(0);
+		expect((((await rpc(res)).result?.tools as unknown[] | undefined) ?? []).length).toBeGreaterThan(0);
 	});
 
 	it.each([
 		['legacy', legacy],
 		['modern', modern],
-	])('authenticated tools/call on an auth-gated tool sees the token claims; unauthenticated gets the auth challenge result (%s)', async (_era, send) => {
-		const { app } = await createApp(testPack, runtime);
-		const call = { name: 'get_customer_profile', arguments: {} };
+	])(
+		'authenticated tools/call on an auth-gated tool sees the token claims; unauthenticated gets the auth challenge result (%s)',
+		async (_era, send) => {
+			const { app } = await createApp(testPack, runtime);
+			const call = { name: 'get_customer_profile', arguments: {} };
 
-		const anonymous = (await rpc(await send(app, 'tools/call', call))).result;
-		expect(anonymous?._meta?.['mcp/www_authenticate']).toBeDefined();
+			const anonymous = (await rpc(await send(app, 'tools/call', call))).result;
+			expect(anonymous?._meta?.['mcp/www_authenticate']).toBeDefined();
 
-		const authorization = `Bearer ${mintTestToken('cust-test-001', ['profile'])}`;
-		const signedIn = (await rpc(await send(app, 'tools/call', call, { authorization }))).result;
-		expect(signedIn?.isError).not.toBe(true);
-		expect(signedIn?._meta?.['mcp/www_authenticate']).toBeUndefined();
-		expect(signedIn?.structuredContent).toMatchObject({ customerKey: 'cust-test-001' });
-	});
+			const authorization = `Bearer ${mintTestToken('cust-test-001', ['profile'])}`;
+			const signedIn = (await rpc(await send(app, 'tools/call', call, { authorization }))).result;
+			expect(signedIn?.isError).not.toBe(true);
+			expect(signedIn?._meta?.['mcp/www_authenticate']).toBeUndefined();
+			expect(signedIn?.structuredContent).toMatchObject({ customerKey: 'cust-test-001' });
+		},
+	);
 });
 
 describe('/mcp Host header validation (DNS rebinding)', () => {
