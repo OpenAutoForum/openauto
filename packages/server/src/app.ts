@@ -7,7 +7,8 @@
  * - Per-tool auth middleware (progressive auth)
  * - Stateless MCP endpoint serving protocol 2026-07-28 (createMcpHandler) and 2025-era clients (per-request
  *   web-standard Streamable HTTP transport), with Host header validation against DNS rebinding
- * - Static asset serving for widget bundles (GET /assets/*) and pack assets (GET /pack-assets/*)
+ * - Gzip responses (widget resources inline their bundle; event streams stay uncompressed)
+ * - Static asset serving for built widget files (GET /assets/*) and pack assets (GET /pack-assets/*)
  * - Dev proxy to the widget UI dev server when runtime.devUiOrigin is set (HTTP only)
  */
 
@@ -24,6 +25,7 @@ import {
 } from '@modelcontextprotocol/server';
 import type { BrandPack, LoadedBrandPack } from '@openauto/brand-pack';
 import { Hono } from 'hono';
+import { compress } from 'hono/compress';
 import { cors } from 'hono/cors';
 import { type AuthEnv, perToolAuth } from './auth/mcp-auth-handler.js';
 import { createLogger } from './lib/logger.js';
@@ -139,6 +141,10 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 		await next();
 		logger.debug({ method: c.req.method, path: c.req.path, status: c.res.status, ms: Date.now() - start }, 'request');
 	});
+
+	// Widget resources inline their bundle (~1.4 MB for inventory-app); gzip keeps that small on the wire, notably
+	// between the server and a tunnel's edge. Server-sent event streams are left uncompressed.
+	app.use('*', compress());
 
 	app.use(
 		'*',

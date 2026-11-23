@@ -30,6 +30,12 @@ function getWidgetEntries(): Record<string, string> {
 	return entries;
 }
 
+// Each widget is built on its own (scripts/build-widgets.mjs sets OPENAUTO_WIDGET) into one self-contained JS file and
+// one CSS file, so the server can inline both into the widget's ui:// resource and the host fetches nothing to render.
+const widget = process.env.OPENAUTO_WIDGET;
+const entries = getWidgetEntries();
+if (widget && !entries[widget]) throw new Error(`Unknown widget "${widget}"`);
+
 export default defineConfig(({ mode }) => ({
 	plugins: [tailwindcss(), react(), babel({ presets: [reactCompilerPreset()] })],
 	root: 'widgets',
@@ -50,15 +56,16 @@ export default defineConfig(({ mode }) => ({
 	},
 	build: {
 		outDir: '../dist/widget-ui',
-		emptyOutDir: true,
+		emptyOutDir: !widget,
 		lib: {
-			entry: getWidgetEntries(),
+			entry: widget ? { [widget]: entries[widget] } : entries,
 			formats: ['es'],
 			fileName: (_format, entryName) => `${entryName}.js`,
 		},
 		rolldownOptions: {
 			output: {
-				assetFileNames: '[name].[ext]',
+				assetFileNames: widget ? `${widget}.[ext]` : '[name].[ext]',
+				codeSplitting: !widget,
 				// Minify syntax and whitespace but keep identifiers: mangled short names are arbitrary and can trip content scanning.
 				// Vite skips whitespace minification for ES library builds by default (codegen: false); re-enable it here.
 				minify: { compress: true, mangle: false, codegen: true },

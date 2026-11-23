@@ -1,11 +1,25 @@
 import type { BrandPack } from '@openauto/brand-pack';
 import { toBrowserConfig } from '@openauto/brand-pack';
-import { afterEach, describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { getPackConfig, resetActivePack } from '../pack/active-pack.js';
 import { createTestClient } from '../test-support/harness.js';
 import { testPack } from '../test-support/test-pack.js';
 import { buildWidgetConfig } from './config.js';
 import { buildWidgetHtml } from './resources.js';
+
+const assetsDir = vi.hoisted(() => ({ path: '' }));
+vi.mock('./assets-dir.js', () => ({ resolveWidgetAssetsDir: () => assetsDir.path }));
+assetsDir.path = mkdtempSync(join(tmpdir(), 'widget-ui-'));
+afterAll(() => rmSync(assetsDir.path, { recursive: true, force: true }));
+
+function writeBuilt(file: string, text: string, mtime?: Date) {
+	mkdirSync(assetsDir.path, { recursive: true });
+	writeFileSync(join(assetsDir.path, file), text);
+	if (mtime) utimesSync(join(assetsDir.path, file), mtime, mtime);
+}
 
 const BASE_URL = 'https://widgets-test.example.com';
 const SENTINEL = 'SENTINEL-POLICY-7f3a';
@@ -66,9 +80,36 @@ describe('buildWidgetHtml', () => {
 		expect(html).toContain('<div id="root"></div>');
 	});
 
-	it('references the widget JS bundle under the asset base URL', () => {
-		const html = buildWidgetHtml('vehicle-list', 'https://cdn.example.com/widgets', minimalConfig);
-		expect(html).toContain('src="https://cdn.example.com/widgets/assets/vehicle-list.js"');
+	it('references the widget bundle under the asset base URL before the widgets are built', () => {
+		const html = buildWidgetHtml('not-built', 'https://cdn.example.com/widgets', minimalConfig);
+		expect(html).toContain('<script type="module" src="https://cdn.example.com/widgets/assets/not-built.js"></script>');
+		expect(html).toContain('<link rel="stylesheet" href="https://cdn.example.com/widgets/assets/not-built.css">');
+	});
+
+	it('inlines the built widget JS and CSS so the host fetches nothing to render', () => {
+		writeBuilt('inline-widget.js', 'console.log("inline-widget");');
+		writeBuilt('inline-widget.css', '.inline-widget{color:red}');
+		const html = buildWidgetHtml('inline-widget', 'https://cdn.example.com/widgets', minimalConfig);
+		expect(html).toContain('<script type="module">console.log("inline-widget");</script>');
+		expect(html).toContain('<style>.inline-widget{color:red}</style>');
+		expect(html).not.toContain('/assets/');
+	});
+
+	it('escapes closing tags inside the inlined bundle', () => {
+		writeBuilt('closing-tags.js', 'const a = "</script><script>alert(1)</SCRIPT>";');
+		writeBuilt('closing-tags.css', '.x::after{content:"</style>"}');
+		const html = buildWidgetHtml('closing-tags', 'https://example.com', minimalConfig);
+		expect(html).toContain('const a = "<\\/script><script>alert(1)<\\/SCRIPT>";');
+		expect(html).toContain('.x::after{content:"<\\/style>"}');
+		expect(html.match(/<\/script>/g)).toHaveLength(2);
+		expect(html.match(/<\/style>/g)).toHaveLength(1);
+	});
+
+	it('picks up a rebuilt bundle without a restart', () => {
+		writeBuilt('rebuilt.js', 'console.log(1);', new Date(1_000_000));
+		expect(buildWidgetHtml('rebuilt', 'https://example.com', minimalConfig)).toContain('console.log(1);');
+		writeBuilt('rebuilt.js', 'console.log(2);', new Date(2_000_000));
+		expect(buildWidgetHtml('rebuilt', 'https://example.com', minimalConfig)).toContain('console.log(2);');
 	});
 
 	it('injects window.__OPEN_AUTO_CONFIG__ before the module script', () => {
