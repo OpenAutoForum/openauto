@@ -6,7 +6,8 @@
  * - CORS for MCP hosts
  * - Per-tool auth middleware (progressive auth)
  * - Stateless MCP endpoint serving protocol 2026-07-28 (createMcpHandler) and 2025-era clients (per-request
- *   web-standard Streamable HTTP transport), with Host header validation against DNS rebinding
+ *   web-standard Streamable HTTP transport), with Host and (local BASE_URL only) Origin validation against DNS
+ *   rebinding
  * - Gzip responses (widget resources inline their bundle; event streams stay uncompressed)
  * - Static asset serving for built widget files (GET /assets/*) and pack assets (GET /pack-assets/*)
  * - Dev proxy to the widget UI dev server when runtime.devUiOrigin is set (HTTP only)
@@ -15,7 +16,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { hostHeaderValidation } from '@modelcontextprotocol/hono';
+import { hostHeaderValidation, originValidation } from '@modelcontextprotocol/hono';
 import {
 	type AuthInfo,
 	createMcpHandler,
@@ -216,6 +217,21 @@ export async function createApp(pack: BrandPack, runtime: RuntimeConfig): Promis
 			if (!passed) {
 				logger.warn({ host: c.req.header('host'), allowedHosts }, 'MCP request rejected by Host validation');
 			}
+			return res;
+		});
+	}
+	// Origin validation against DNS rebinding, independent of CORS. Only a loopback BASE_URL is exposed to it (a page
+	// rebinding a public name cannot reach this server). Public and --tunnel deployments skip it: MCP hosts call them
+	// from their own backends with Origins we cannot list, and the bearer token guards those. No Origin header passes.
+	if (isLoopbackHost(new URL(getRuntime().baseUrl).hostname)) {
+		const validateOrigin = originValidation(localhostAllowedHostnames());
+		mcp.use(async (c, next) => {
+			let passed = false;
+			const res = await validateOrigin(c, async () => {
+				passed = true;
+				await next();
+			});
+			if (!passed) logger.warn({ origin: c.req.header('origin') }, 'MCP request rejected by Origin validation');
 			return res;
 		});
 	}

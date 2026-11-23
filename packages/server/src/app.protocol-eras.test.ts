@@ -171,6 +171,29 @@ describe('/mcp Host header validation (DNS rebinding)', () => {
 	});
 });
 
+describe('/mcp Origin validation (DNS rebinding)', () => {
+	const local: RuntimeConfig = { baseUrl: 'http://127.0.0.1:3200', host: '127.0.0.1' };
+	const host = '127.0.0.1:3200';
+
+	it('rejects a foreign Origin with 403 on a local BASE_URL and admits localhost or no Origin', async () => {
+		const { app } = await createApp(testPack, local);
+		expect((await legacy(app, 'initialize', initialize, { host })).status).toBe(200);
+		expect((await legacy(app, 'initialize', initialize, { host, origin: 'http://localhost:6274' })).status).toBe(200);
+		const evil = await modern(app, 'tools/list', {}, { host, origin: 'https://evil.example' });
+		expect(evil.status).toBe(403);
+		expect(warnMock).toHaveBeenCalledWith(
+			{ origin: 'https://evil.example' },
+			'MCP request rejected by Origin validation',
+		);
+	});
+
+	it('does not validate Origin when BASE_URL is public (deployments and --tunnel)', async () => {
+		const { app } = await createApp(testPack, { ...runtime, host: '127.0.0.1' });
+		const res = await legacy(app, 'initialize', initialize, { origin: 'https://chatgpt.com' });
+		expect(res.status).toBe(200);
+	});
+});
+
 describe('/mcp CORS', () => {
 	it('allows the 2026-07-28 standard headers in a preflight', async () => {
 		const { app } = await createApp(testPack, runtime);
