@@ -34,7 +34,7 @@ export function VehicleCard({ vehicle, categories, focusCategories, className, s
 			content: [
 				{
 					type: 'text',
-					text: `${text.inventory}: ${vehicle.modelYear} ${vehicle.make} ${vehicle.model} ${vehicle.trimName}`,
+					text: text.inventoryFor(`${vehicle.modelYear} ${vehicle.make} ${vehicle.model} ${vehicle.trimName}`),
 				},
 			],
 		});
@@ -85,7 +85,7 @@ export function VehicleCard({ vehicle, categories, focusCategories, className, s
 				</p>
 				<p className="text-xs text-secondary mt-0.5 truncate">{vehicle.versionName ?? vehicle.trimName}</p>
 				<p className="text-sm font-medium text-primary mt-1">
-					{getComparisonCurrency() === 'USD' ? 'MSRP' : text.price}{' '}
+					{getComparisonCurrency() === 'USD' ? text.msrp : text.price}{' '}
 					{formatComparisonPrice(vehicle.msrp, locale, getComparisonCurrency())}
 				</p>
 			</div>

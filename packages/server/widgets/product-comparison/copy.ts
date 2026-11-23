@@ -1,50 +1,28 @@
-import { useLocale } from '../shared/hooks/use-display-mode.js';
+import { useIntl } from 'react-intl';
 
-const copy = {
-	'en-US': {
-		loading: 'Loading comparison…',
-		empty: 'No vehicles to compare',
-		select: 'Select 2–5 vehicles to compare side by side.',
-		vehicle: 'Vehicle',
-		vehicles: 'Vehicles',
-		subtitle: 'Side-by-side comparison',
-		left: 'Scroll left',
-		right: 'Scroll right',
-		image: 'No image',
-		inventory: 'View inventory',
-		price: 'Reference price',
-	},
-	'pt-BR': {
-		loading: 'Carregando comparação…',
-		empty: 'Nenhum veículo para comparar',
-		select: 'Selecione de 2 a 5 veículos para comparar.',
-		vehicle: 'Veículo',
-		vehicles: 'Veículos',
-		subtitle: 'Comparação lado a lado',
-		left: 'Rolar à esquerda',
-		right: 'Rolar à direita',
-		image: 'Imagem indisponível',
-		inventory: 'Ver estoque',
-		price: 'Preço de referência',
-	},
-	'es-MX': {
-		loading: 'Cargando comparación…',
-		empty: 'No hay vehículos para comparar',
-		select: 'Selecciona de 2 a 5 vehículos para comparar.',
-		vehicle: 'Vehículo',
-		vehicles: 'Vehículos',
-		subtitle: 'Comparación lado a lado',
-		left: 'Desplazar a la izquierda',
-		right: 'Desplazar a la derecha',
-		image: 'Imagen no disponible',
-		inventory: 'Ver inventario',
-		price: 'Precio de referencia',
-	},
-};
+/** Comparison copy from the shared widget catalogs (`comparison.*`). */
 export function useComparisonCopy() {
-	const locale = useLocale();
-	return { locale, text: copy[locale as keyof typeof copy] ?? copy['en-US'] };
+	const intl = useIntl();
+	const t = (id: string, values?: Record<string, string | number>) => intl.formatMessage({ id }, values);
+	return {
+		locale: intl.locale,
+		text: {
+			loading: t('comparison.loading'),
+			empty: t('comparison.empty'),
+			select: t('comparison.select'),
+			vehicleCount: (count: number) => t('comparison.vehicleCount', { count }),
+			subtitle: t('comparison.subtitle'),
+			left: t('comparison.scrollLeft'),
+			right: t('comparison.scrollRight'),
+			image: t('comparison.noImage'),
+			inventory: t('comparison.viewInventory'),
+			inventoryFor: (vehicle: string) => t('comparison.viewInventoryFor', { vehicle }),
+			price: t('comparison.referencePrice'),
+			msrp: t('comparison.msrp'),
+		},
+	};
 }
+
 /** Only explicit markets override the legacy USD catalog currency. */
 export function formatComparisonPrice(value: number, locale: string, currency = 'USD') {
 	return new Intl.NumberFormat(locale, {

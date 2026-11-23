@@ -2,6 +2,7 @@ import type { ComparisonVehicle } from '@openauto/standards/comparison';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MCPAppContext, type MCPAppContextValue } from '../shared/hooks/use-mcp-app.js';
+import { IntlWrapper } from '../shared/i18n/IntlWrapper.js';
 import { VehicleCard } from './components/VehicleCard.js';
 
 vi.mock('react-dom/client', () => ({ createRoot: vi.fn() }));
@@ -26,10 +27,12 @@ const vehicle = {
 	msrp: 38000,
 } as ComparisonVehicle;
 
-function render(card: ComparisonVehicle): string {
+function render(card: ComparisonVehicle, locale = 'en-US'): string {
 	return renderToString(
-		<MCPAppContext.Provider value={context}>
-			<VehicleCard vehicle={card} categories={[]} focusCategories={[]} />
+		<MCPAppContext.Provider value={{ ...context, hostContext: { locale } }}>
+			<IntlWrapper>
+				<VehicleCard vehicle={card} categories={[]} focusCategories={[]} />
+			</IntlWrapper>
 		</MCPAppContext.Provider>,
 	).replace(/<!--.*?-->/g, '');
 }
@@ -49,5 +52,16 @@ describe('comparison card for an asset-less pack', () => {
 		expect(render({ ...vehicle, imageUrl: 'https://images.example.com/k.jpg' })).toContain(
 			'<img src="https://images.example.com/k.jpg"',
 		);
+	});
+
+	it.each([
+		['en-US', 'No image', 'MSRP'],
+		['pt-BR', 'Imagem indisponível', 'Preço sugerido'],
+		['es-MX', 'Imagen no disponible', 'Precio sugerido'],
+		['fr-FR', 'No image', 'MSRP'],
+	])('renders the card copy in %s (unsupported locales fall back to English)', (locale, noImage, price) => {
+		const html = render(vehicle, locale);
+		expect(html).toContain(noImage);
+		expect(html).toContain(price);
 	});
 });

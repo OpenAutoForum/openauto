@@ -196,6 +196,19 @@ const messages: Record<string, string> = {
 	'contact.dealer.cta.sending': 'Sending...',
 	'contact.dealer.cta.submit': 'Submit',
 	'contact.dealer.introMobile': 'Fill out the form to send an inquiry about this vehicle.',
+	// Product comparison
+	'comparison.loading': 'Loading comparison…',
+	'comparison.empty': 'No vehicles to compare',
+	'comparison.select': 'Select 2–5 vehicles to compare side by side.',
+	'comparison.vehicleCount': '{count, plural, one {# Vehicle} other {# Vehicles}}',
+	'comparison.subtitle': 'Side-by-side comparison',
+	'comparison.scrollLeft': 'Scroll left',
+	'comparison.scrollRight': 'Scroll right',
+	'comparison.noImage': 'No image',
+	'comparison.viewInventory': 'View inventory',
+	'comparison.viewInventoryFor': 'View inventory: {vehicle}',
+	'comparison.referencePrice': 'Reference price',
+	'comparison.msrp': 'MSRP',
 };
 
 export default messages;

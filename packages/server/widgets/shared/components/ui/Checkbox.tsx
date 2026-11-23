@@ -50,8 +50,8 @@ export function Checkbox({ checked, onCheckedChange, disabled, className, id, na
 					strokeWidth="2"
 					strokeLinecap="round"
 					strokeLinejoin="round"
+					aria-hidden="true"
 				>
-					<title>Checked</title>
 					<path d="M2.5 6.5L5 9L9.5 3.5" />
 				</svg>
 			</RadixCheckbox.Indicator>

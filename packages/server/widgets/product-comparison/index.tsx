@@ -60,7 +60,7 @@ function ProductComparisonContent() {
 	return (
 		<WidgetShell className="p-4">
 			<div className="mb-4">
-				<h2 className="heading-sm">{`${count} ${count === 1 ? text.vehicle : text.vehicles}`}</h2>
+				<h2 className="heading-sm">{text.vehicleCount(count)}</h2>
 				<p className="text-sm text-secondary mt-1">{text.subtitle}</p>
 			</div>
 
