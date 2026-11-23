@@ -196,6 +196,19 @@ const messages: Record<string, string> = {
 	'contact.dealer.cta.sending': 'Enviando...',
 	'contact.dealer.cta.submit': 'Enviar',
 	'contact.dealer.introMobile': 'Preencha o formulário para enviar uma solicitação sobre este veículo.',
+	// Product comparison
+	'comparison.loading': 'Carregando comparação…',
+	'comparison.empty': 'Nenhum veículo para comparar',
+	'comparison.select': 'Selecione de 2 a 5 veículos para comparar.',
+	'comparison.vehicleCount': '{count, plural, one {# Veículo} other {# Veículos}}',
+	'comparison.subtitle': 'Comparação lado a lado',
+	'comparison.scrollLeft': 'Rolar à esquerda',
+	'comparison.scrollRight': 'Rolar à direita',
+	'comparison.noImage': 'Imagem indisponível',
+	'comparison.viewInventory': 'Ver estoque',
+	'comparison.viewInventoryFor': 'Ver estoque: {vehicle}',
+	'comparison.referencePrice': 'Preço de referência',
+	'comparison.msrp': 'Preço sugerido',
 };
 
 export default messages;

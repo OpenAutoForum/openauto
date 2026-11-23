@@ -177,7 +177,6 @@ const messages: Record<string, string> = {
 	'inventory.status.salesHold': 'En retención de venta',
 
 	// Disclaimers
-	'inventory.disclaimer.pricesInMXN': 'Todos los precios mostrados están en MXN.',
 
 	// Contact dealer flow
 	'contact.dealer.submitError': 'No se pudo enviar su solicitud al distribuidor.',
@@ -202,6 +201,19 @@ const messages: Record<string, string> = {
 	'contact.dealer.cta.sending': 'Enviando...',
 	'contact.dealer.cta.submit': 'Enviar',
 	'contact.dealer.introMobile': 'Llene el formulario para enviar una solicitud sobre este vehículo.',
+	// Product comparison
+	'comparison.loading': 'Cargando comparación…',
+	'comparison.empty': 'No hay vehículos para comparar',
+	'comparison.select': 'Selecciona de 2 a 5 vehículos para comparar.',
+	'comparison.vehicleCount': '{count, plural, one {# Vehículo} other {# Vehículos}}',
+	'comparison.subtitle': 'Comparación lado a lado',
+	'comparison.scrollLeft': 'Desplazar a la izquierda',
+	'comparison.scrollRight': 'Desplazar a la derecha',
+	'comparison.noImage': 'Imagen no disponible',
+	'comparison.viewInventory': 'Ver inventario',
+	'comparison.viewInventoryFor': 'Ver inventario: {vehicle}',
+	'comparison.referencePrice': 'Precio de referencia',
+	'comparison.msrp': 'Precio sugerido',
 };
 
 export default messages;

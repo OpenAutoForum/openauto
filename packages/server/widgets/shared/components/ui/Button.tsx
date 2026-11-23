@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ButtonHTMLAttributes, forwardRef } from 'react';
+import { useLoadingLabel } from '../../i18n/use-loading-label.js';
 import { cn } from '../../utils/cn.js';
 
 const buttonVariants = cva(
@@ -140,8 +141,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 });
 
 function LoadingSpinner() {
+	const label = useLoadingLabel();
 	return (
-		<output aria-label="Loading">
+		<output aria-label={label}>
 			<span
 				aria-hidden="true"
 				className="inline-block size-[1em] animate-spin rounded-full border-2 border-current border-r-transparent"
