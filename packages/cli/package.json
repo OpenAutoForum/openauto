@@ -38,7 +38,7 @@
 		}
 	},
 	"dependencies": {
-		"@hono/node-server": "^2.1.9",
+		"@hono/node-server": "^2.1.11",
 		"@openauto/brand-pack": "workspace:*",
 		"@openauto/example-oem": "workspace:*",
 		"@openauto/server": "workspace:*"
