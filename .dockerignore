@@ -6,6 +6,7 @@
 **/playwright-report
 .git
 **/.env*
+**/.auth
 .superpowers
 .changeset
 coverage

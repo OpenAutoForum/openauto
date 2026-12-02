@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  sunpeak@0.20.99:
+    hash: 1e693c9fb44d98a901fd8c8021a3ac101887a88db9500e78d65d8aa5fc419348
+    path: patches/sunpeak@0.20.99.patch
+
 importers:
 
   .:
@@ -52,7 +57,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       sunpeak:
         specifier: 0.20.99
-        version: 0.20.99(@rolldown/plugin-babel@0.3.1(@babel/core@7.29.13)(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tsx@4.23.15)(yaml@2.9.1)
+        version: 0.20.99(patch_hash=1e693c9fb44d98a901fd8c8021a3ac101887a88db9500e78d65d8aa5fc419348)(@rolldown/plugin-babel@0.3.1(@babel/core@7.29.13)(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tsx@4.23.15)(yaml@2.9.1)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -4806,7 +4811,7 @@ snapshots:
 
   strip-json-comments@5.0.3: {}
 
-  sunpeak@0.20.99(@rolldown/plugin-babel@0.3.1(@babel/core@7.29.13)(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tsx@4.23.15)(yaml@2.9.1):
+  sunpeak@0.20.99(patch_hash=1e693c9fb44d98a901fd8c8021a3ac101887a88db9500e78d65d8aa5fc419348)(@rolldown/plugin-babel@0.3.1(@babel/core@7.29.13)(rolldown@1.2.19)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
       '@ai-sdk/anthropic': 4.0.102(zod@4.6.7)
       '@ai-sdk/openai': 4.0.115(zod@4.6.7)

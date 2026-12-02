@@ -17,6 +17,7 @@
 		"format:fix": "biome format --fix .",
 		"test": "turbo run test && pnpm test:scripts",
 		"test:apps": "turbo run test:e2e",
+		"test:apps:live": "pnpm --filter @openauto/e2e-apps run test:live",
 		"test:apps:visual": "turbo run test:e2e:visual",
 		"test:apps:visual:docker": "node e2e/apps/scripts/visual-docker.mjs",
 		"test:scripts": "node --test scripts/*.test.mjs",

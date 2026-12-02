@@ -2,3 +2,6 @@ packages:
   - packages/*
   - packs/*
   - e2e/*
+
+patchedDependencies:
+  sunpeak@0.20.99: patches/sunpeak@0.20.99.patch

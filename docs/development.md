@@ -105,7 +105,40 @@ pnpm test:apps:visual:docker --update    # regenerate them after an intentional 
 
 In CI the visual step is currently non-blocking (`continue-on-error: true` on the visual step of the `apps-visual` job), because the committed baselines were first generated on arm64 and CI runs x64, so the `apps-visual` job runs only on manual runs of the CI workflow; E2E stays blocking. The widget browser tests run Chromium on pull requests and WebKit on pushes to `main`; pushes to `main` run no other CI job, because pull requests already ran them on the merge result. To refresh the baselines from CI, run the CI workflow manually (Actions, CI, Run workflow) with `update_snapshots` ticked. It regenerates the baselines in the same container and uploads them as the `apps-visual-baselines` artifact; unzip it over `e2e/apps/tests/__screenshots__`, review the PNGs and commit them. A failing normal run also uploads `e2e/apps/test-results` (actual, expected and diff PNGs) as `apps-visual-report`. Once the x64 baselines are committed and the visual step is green, remove `continue-on-error`.
 
-When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines. Evals and tests against live ChatGPT or Claude are future work and are not part of the release gate.
+When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `browser`, `apps-e2e` and `apps-visual` CI jobs to the same version and regenerate the baselines.
+
+### Live ChatGPT smoke test
+
+Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](https://sunpeak.ai/docs/testing/live) opens a visible Chromium window, refreshes a developer-mode plugin in ChatGPT, and sends a prompt in a new chat. The [live specs](../e2e/apps/live) cover inventory rendering and HTTPS images, a budget-filtered Strata search, a side-by-side trim comparison, and the registered vehicles and service actions for the signed-in demo account. The live command runs separately from the CI and release workflows. The Sunpeak patch in `patches/` adapts the runner to the current ChatGPT profile, plugin settings, and `@` mention picker.
+
+1. Install dependencies and the Playwright browser from the repository root. Use a machine with a desktop session and a ChatGPT account with permission to create developer-mode plugins.
+
+   ```bash
+   pnpm install
+   pnpm --filter @openauto/e2e-apps exec playwright install chromium
+   ```
+
+2. Start the demo server and keep this terminal open. The command builds the current checkout and serves its widget assets through a Cloudflare Quick Tunnel. Use only the fictional example pack for this public tunnel.
+
+   ```bash
+   pnpm start --tunnel --host 127.0.0.1 --port 3392 --pack @openauto/example-oem
+   ```
+
+3. Open `/health` on the printed tunnel origin and confirm that it returns `"status":"ok"`. In ChatGPT on the web, open **Plugins → + → Add custom MCP server** and enter the server's printed MCP URL, including `/mcp`. Name the plugin exactly **`openauto-live`**, choose **OAuth**, then create and install it. When prompted, connect with `avery.holloway@example.com` and any demo password. The registered-vehicles scenario uses Avery’s two demo vehicles. Each new Quick Tunnel gets a new URL. Point the plugin to the current URL or recreate it with the same name before rerunning the suite.
+
+4. Run the suite in a second terminal from the repository root, and sign in to ChatGPT in the Playwright window if prompted. Use the same account and workspace where you created the plugin. Confirm that Playwright reports **4 passed**, then stop the demo server with Ctrl+C.
+
+   ```bash
+   pnpm test:apps:live
+   ```
+
+Sunpeak stores the browser session in the gitignored `e2e/apps/.auth/chatgpt.json`. If it expires, log in again in the visible test window or delete that session file and rerun. If the plugin refresh fails, check the plugin name and confirm that it points to the current tunnel. Run `pnpm test:apps:live --list` to check test discovery without signing in.
+
+If Open Auto is already running on its default port with a tunnel, reuse it with `OPENAUTO_LIVE_MCP_URL=http://127.0.0.1:3200/mcp pnpm test:apps:live`. In ChatGPT, use the public tunnel URL for the connector.
+
+To keep the Quick Tunnel URL while iterating, use `pnpm dev` in place of `pnpm start` in step 2. Keep that process open across rebuilds and test runs. To keep one URL across separate development sessions, use a [named Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) with a fixed hostname and pass its HTTPS origin via `--tunnel-url`.
+
+If Cloudflare returns [error 1033](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1033/), check outbound connectivity on port 7844 or use an existing HTTPS tunnel that forwards to `http://127.0.0.1:3392`. For an existing tunnel, replace `--tunnel` in step 2 with `--tunnel-url https://your-tunnel.example` so Open Auto uses that origin for OAuth and widget assets.
 
 ### Dependency updates
 
