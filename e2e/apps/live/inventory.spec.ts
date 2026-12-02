@@ -16,3 +16,15 @@ test('shows the Kestrel Strata Core and its pack image in ChatGPT', async ({ liv
 	await expect(image).toHaveAttribute('src', /^https:\/\/.+\/pack-assets\/strata\.svg$/);
 	await expect.poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });
+
+test('shows only the new Strata within a $33,000 inventory budget', async ({ live }) => {
+	const app = (await live.invoke(
+		'Show me new 2025 Kestrel Strata listings under US $33,000 across all dealers. Use search_inventory and show the interactive results.',
+	)) as FrameLocator;
+
+	const cards = app.locator('article.inventory-vehicle');
+	await expect(cards).toHaveCount(1);
+	await expect(cards.getByRole('heading', { name: 'Kestrel Strata', exact: true })).toBeVisible();
+	await expect(cards.getByText('Core', { exact: true })).toBeVisible();
+	await expect(cards.getByText(/31[,.]900/)).toBeVisible();
+});

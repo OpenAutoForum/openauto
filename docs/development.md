@@ -109,7 +109,7 @@ When you bump `@playwright/test` in `e2e/apps`, update the image tag in the `bro
 
 ### Live ChatGPT smoke test
 
-Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](https://sunpeak.ai/docs/testing/live) opens a visible Chromium window, refreshes a developer-mode plugin in ChatGPT, and sends a prompt in a new chat. The [inventory spec](../e2e/apps/live/inventory.spec.ts) calls `search_inventory` through ChatGPT and checks that the widget renders the demo Kestrel Strata Core and loads its image over HTTPS. The live command runs separately from the CI and release workflows. The Sunpeak patch in `patches/` adapts the runner to the current ChatGPT profile, plugin settings, and `@` mention picker.
+Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](https://sunpeak.ai/docs/testing/live) opens a visible Chromium window, refreshes a developer-mode plugin in ChatGPT, and sends a prompt in a new chat. The [live specs](../e2e/apps/live) cover inventory rendering and HTTPS images, a budget-filtered Strata search, a side-by-side trim comparison, and the registered vehicles and service actions for the signed-in demo account. The live command runs separately from the CI and release workflows. The Sunpeak patch in `patches/` adapts the runner to the current ChatGPT profile, plugin settings, and `@` mention picker.
 
 1. Install dependencies and the Playwright browser from the repository root. Use a machine with a desktop session and a ChatGPT account with permission to create developer-mode plugins.
 
@@ -124,9 +124,9 @@ Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](ht
    pnpm start --tunnel --host 127.0.0.1 --port 3392 --pack @openauto/example-oem
    ```
 
-3. Open `/health` on the printed tunnel origin and confirm that it returns `"status":"ok"`. In ChatGPT on the web, open **Plugins → + → Add custom MCP server** and enter the server's printed MCP URL, including `/mcp`. Name the plugin exactly **`openauto-live`**, choose **OAuth**, then create and install it. When prompted, connect with `avery.holloway@example.com` and any demo password. Each new Quick Tunnel gets a new URL. Point the plugin to the current URL or recreate it with the same name before rerunning the suite.
+3. Open `/health` on the printed tunnel origin and confirm that it returns `"status":"ok"`. In ChatGPT on the web, open **Plugins → + → Add custom MCP server** and enter the server's printed MCP URL, including `/mcp`. Name the plugin exactly **`openauto-live`**, choose **OAuth**, then create and install it. When prompted, connect with `avery.holloway@example.com` and any demo password. The registered-vehicles scenario uses Avery’s two demo vehicles. Each new Quick Tunnel gets a new URL. Point the plugin to the current URL or recreate it with the same name before rerunning the suite.
 
-4. Run the suite in a second terminal from the repository root, and sign in to ChatGPT in the Playwright window if prompted. Use the same account and workspace where you created the plugin. Confirm that Playwright reports **1 passed**, then stop the demo server with Ctrl+C.
+4. Run the suite in a second terminal from the repository root, and sign in to ChatGPT in the Playwright window if prompted. Use the same account and workspace where you created the plugin. Confirm that Playwright reports **4 passed**, then stop the demo server with Ctrl+C.
 
    ```bash
    pnpm test:apps:live
