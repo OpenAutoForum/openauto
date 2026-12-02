@@ -81,7 +81,7 @@ Building, testing (unit, widget browser and sunpeak widget end-to-end tests) and
 
 ## License
 
-Copyright 2026 CI&T
+Copyright 2026 Open Auto, Inc.
 
 Licensed under the [Apache License, Version 2.0](LICENSE); see [NOTICE](NOTICE). Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
