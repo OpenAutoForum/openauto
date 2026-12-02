@@ -5,6 +5,7 @@ dist
 test-results
 playwright-report
 .env*
+.auth/
 coverage
 .DS_Store
 __pycache__

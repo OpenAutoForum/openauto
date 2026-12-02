@@ -6,6 +6,7 @@
 	"description": "Widget end-to-end and visual tests: the sunpeak inspector replays the ChatGPT and Claude app runtimes against a locally started Open Auto server",
 	"scripts": {
 		"test:e2e": "playwright test --grep-invert @visual",
+		"test:live": "sunpeak test --live",
 		"test:e2e:visual": "SUNPEAK_VISUAL=true playwright test --grep @visual",
 		"test:e2e:visual:update": "SUNPEAK_VISUAL=true playwright test --grep @visual --update-snapshots",
 		"typecheck": "tsc --noEmit"
