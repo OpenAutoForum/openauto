@@ -1,0 +1,121 @@
+diff --git a/bin/lib/live/chatgpt-page.mjs b/bin/lib/live/chatgpt-page.mjs
+--- a/bin/lib/live/chatgpt-page.mjs
++++ b/bin/lib/live/chatgpt-page.mjs
+@@ -15,19 +15,19 @@
+  */
+ const SELECTORS = {
+   // Chat interface
+-  chatInput: '#prompt-textarea',
+-  sendButton: '[data-testid="send-button"]',
++  chatInput: ':is(#prompt-textarea, [aria-label="Pergunte ao ChatGPT"], [aria-label="Ask ChatGPT"], main [contenteditable="true"]):visible',
++  sendButton: ':is([data-testid="send-button"], button[aria-label="Enviar mensagem"], button[aria-label="Send message"], button[aria-label="Enviar"], button[aria-label="Send"]):visible',
+   newChatLink: '[data-testid="create-new-chat-button"]',
+ 
+   // Login detection — ChatGPT renders two profile buttons (sidebar compact + expanded); always use .first().
+-  loggedInIndicator: '[data-testid="accounts-profile-button"]',
+-  loginPage: 'button:has-text("Log in")',
++  loggedInIndicator: ':is([data-testid="accounts-profile-button"], button[aria-label="Open profile menu"], button[aria-label="Abrir menu do perfil"]):visible',
++  loginPage: 'button:has-text("Log in"), button:has-text("Entrar")',
+ 
+   // Plugin directory navigation
+   createdByYou:
+     'button:has-text("Created by you"), [role="tab"]:has-text("Created by you"), a:has-text("Created by you")',
+-  refreshButton: 'button:has-text("Refresh")',
+-  reconnectButton: 'button:has-text("Reconnect")',
++  refreshButton: 'button:text-is("Refresh"), button:text-is("Refresh tools"), button:text-is("Atualizar"), button:text-is("Atualizar ferramentas")',
++  reconnectButton: 'button:text-is("Reconnect"), button:text-is("Reconectar")',
+ 
+   // App iframe — ChatGPT uses a nested iframe structure:
+   //   outer: iframe[sandbox] (connector sandbox, no direct content)
+@@ -41,7 +41,7 @@
+ 
+ const URLS = {
+   base: 'https://chatgpt.com',
+-  plugins: 'https://chatgpt.com/plugins#settings/Plugins',
++  plugins: 'https://chatgpt.com/settings/plugins-settings',
+ };
+ 
+ const PLUGIN_SETUP_HINT =
+@@ -103,7 +103,7 @@
+ 
+     // Navigate back to chat
+     await this.page.goto(URLS.base, { waitUntil: 'domcontentloaded' });
+-    await this.page.locator(SELECTORS.chatInput).waitFor({ timeout: 10_000 });
++    await this.page.locator(SELECTORS.chatInput).first().waitFor({ timeout: 20_000 });
+   }
+ 
+   /**
+@@ -152,30 +152,24 @@
+   }
+ 
+   /**
+-   * Send a message, pausing around the space after the /{appName} prefix.
+-   * ChatGPT needs a moment to associate the app before the rest of the prompt is typed.
++   * Select the plugin in the mention picker before typing the prompt.
+    */
+   async sendMessage(text) {
+-    const input = this.page.locator(SELECTORS.chatInput);
++    const input = this.page.locator(SELECTORS.chatInput).first();
+     await input.waitFor({ timeout: 10_000 });
+     await input.click();
+ 
+-    if (text.startsWith('/')) {
+-      const spaceIdx = text.indexOf(' ');
+-      if (spaceIdx !== -1) {
+-        await input.pressSequentially(text.slice(0, spaceIdx), { delay: 10 });
+-        await this.page.waitForTimeout(500);
+-        await input.pressSequentially(' ', { delay: 10 });
+-        await this.page.waitForTimeout(500);
+-        await input.pressSequentially(text.slice(spaceIdx + 1), { delay: 10 });
+-      } else {
+-        await input.pressSequentially(text, { delay: 10 });
+-      }
++    const match = /^@([^ ]+) (.*)$/s.exec(text);
++    if (match) {
++      const [, name, prompt] = match;
++      await input.pressSequentially('@' + name, { delay: 30 });
++      await this.page.getByRole('button', { name: name + ' ' + name, exact: true }).click({ timeout: 15_000 });
++      await input.pressSequentially(prompt, { delay: 10 });
+     } else {
+       await input.pressSequentially(text, { delay: 10 });
+     }
+ 
+-    const sendBtn = this.page.locator(SELECTORS.sendButton);
++    const sendBtn = this.page.locator(SELECTORS.sendButton).first();
+     await sendBtn.waitFor({ state: 'visible', timeout: 10_000 });
+     await sendBtn.click();
+   }
+@@ -203,8 +197,8 @@
+       const escapedAppName = appName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+       const pluginRowName = new RegExp(`^${escapedAppName}(?:\\s|$)`, 'i');
+       const strategies = [
++        () => this.page.getByRole('link', { name: pluginRowName }).first(),
+         () => this.page.getByText(appName, { exact: true }).first(),
+-        () => this.page.getByRole('link', { name: appName, exact: true }).first(),
+         () => this.page.getByRole('button', { name: pluginRowName }).first(),
+       ];
+ 
+diff --git a/bin/lib/live/host-page.mjs b/bin/lib/live/host-page.mjs
+--- a/bin/lib/live/host-page.mjs
++++ b/bin/lib/live/host-page.mjs
+@@ -184,7 +184,7 @@
+     // Navigate directly rather than clicking — ChatGPT's sidebar compact
+     // icon can overlay the "New chat" link and intercept pointer events.
+     await this.page.goto(this.urls.base, { waitUntil: 'domcontentloaded' });
+-    await this.page.locator(this.selectors.chatInput).waitFor({ timeout: 10_000 });
++    await this.page.locator(this.selectors.chatInput).first().waitFor({ timeout: 10_000 });
+   }
+ 
+   /**
+diff --git a/bin/lib/live/live-fixtures.mjs b/bin/lib/live/live-fixtures.mjs
+--- a/bin/lib/live/live-fixtures.mjs
++++ b/bin/lib/live/live-fixtures.mjs
+@@ -30,7 +30,7 @@
+       this._cached ??= import('./chatgpt-page.mjs').then((m) => m.ChatGPTPage);
+       return this._cached;
+     },
+-    formatMessage: (name, text) => `/${name} ${text}`,
++    formatMessage: (name, text) => `@${name} ${text}`,
+   },
+   // Future: claude: { _cached: null, load() { ... }, formatMessage: ... }
+ };
