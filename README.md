@@ -11,7 +11,7 @@
 
 # Open Auto
 
-[Open Auto Forum](https://www.openautoforum.org/) is an independent, neutral initiative building shared standards for AI-native automotive retail.
+[Open Auto](https://www.openautoforum.org/) brings the industry together to develop open-source reference implementations for AI-native automotive retail.
 
 This repository is its open-source reference implementation: an MCP server that brings service scheduling, inventory search and product comparison to ChatGPT and other AI assistants, as tools and interactive widgets. Everything is driven by a **brand pack**: a small TypeScript module with configuration and data providers, so you can swap the fictional demo brand for your own.
 
