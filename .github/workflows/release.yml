@@ -6,26 +6,52 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [changeset-release/main]
+  push:
+    branches: [main]
+    paths: [packages/cli/package.json]
   workflow_dispatch:
-    inputs:
-      beta_run:
-        description: Successful beta run ID for this exact tree
-        required: true
-        type: string
-
-concurrency:
-  group: release
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  release:
+  approval:
     if: >-
       vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-        (github.event.workflow_run.event == 'pull_request' &&
+      github.event_name != 'workflow_run'
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.check.outputs.merged }}
+    steps:
+      - name: Only a merged version PR can release stable
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls")
+          if jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" '
+            any(.[]; .merged_at != null and .merge_commit_sha == $sha and
+              .base.ref == "main" and .head.repo.full_name == $repo and
+              .head.ref == "changeset-release/main")' <<< "$prs" >/dev/null; then
+            echo 'merged=true' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "::error::Retry the original merged version PR run."
+            exit 1
+          fi
+
+  release:
+    needs: approval
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    if: >-
+      vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      !cancelled() && (needs.approval.outputs.merged == 'true' ||
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.event == 'pull_request' &&
          github.event.workflow_run.conclusion == 'success' &&
          github.event.workflow_run.head_repository.full_name == github.repository &&
          github.event.workflow_run.head_branch == 'changeset-release/main'))
@@ -66,7 +92,6 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ github.token }}
-          BETA_RUN: ${{ inputs.beta_run }}
         run: node scripts/release-version.mjs
       - name: Verify third-party notices
         run: pnpm notices && git diff --exit-code -- THIRD_PARTY_NOTICES.md
@@ -98,6 +123,7 @@ jobs:
         run: bash scripts/publish-release.sh
 
   smoke:
+    if: "!cancelled() && needs.release.result == 'success'"
     needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -114,7 +140,7 @@ jobs:
         run: bash scripts/smoke-release.sh
 
   github-release:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'workflow_run'
     needs: [release, smoke]
     runs-on: ubuntu-latest
     permissions:

@@ -17,10 +17,17 @@ export function checkRun(run, workflow) {
 	assert.equal(run.conclusion, 'success');
 }
 
+export function betaRunId(version, tree, tag) {
+	const parts = tag.split('.');
+	const run = parts.at(-3);
+	assert.equal(tag, candidate(version, tree, run, parts.at(-2)), 'The beta must match the merged release tree');
+	return run;
+}
+
 function prepare() {
-	const { GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, GITHUB_OUTPUT, GITHUB_EVENT_NAME, BETA_RUN } = process.env;
+	const { GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, GITHUB_OUTPUT, GITHUB_EVENT_NAME } = process.env;
 	const beta = GITHUB_EVENT_NAME === 'workflow_run';
-	assert.ok(beta || GITHUB_EVENT_NAME === 'workflow_dispatch');
+	assert.ok(beta || GITHUB_EVENT_NAME === 'workflow_dispatch' || GITHUB_EVENT_NAME === 'push');
 	const packages = [
 		'packages/standards',
 		'packages/brand-pack',
@@ -40,18 +47,16 @@ function prepare() {
 			writeFileSync(`${packages[i]}/package.json`, `${JSON.stringify(pkg, null, '\t')}\n`);
 		}
 	} else {
-		assert.match(BETA_RUN, /^[1-9]\d*$/);
+		const tags = manifests.map((pkg) =>
+			execFileSync('npm', ['view', `${pkg.name}@beta`, 'version', '--prefer-online'], { encoding: 'utf8' }).trim(),
+		);
+		const runId = betaRunId(version, tree, tags[0]);
 		const api = (path) =>
 			JSON.parse(execFileSync('gh', ['api', `repos/{owner}/{repo}/actions/${path}`], { encoding: 'utf8' }));
-		const run = api(`runs/${BETA_RUN}`);
+		const run = api(`runs/${runId}`);
 		checkRun(run, api('workflows/release.yml').id);
 		prerelease = candidate(version, tree, run.id, run.run_attempt);
-		for (const pkg of manifests) {
-			const actual = execFileSync('npm', ['view', `${pkg.name}@beta`, 'version', '--prefer-online'], {
-				encoding: 'utf8',
-			});
-			assert.equal(actual.trim(), prerelease, `Missing matching beta for ${pkg.name}: ${prerelease}`);
-		}
+		for (const tag of tags) assert.equal(tag, prerelease, 'All five packages must match the successful beta run');
 	}
 	appendFileSync(GITHUB_OUTPUT, `version=${beta ? prerelease : version}\ntag=${beta ? 'beta' : 'latest'}\n`);
 }

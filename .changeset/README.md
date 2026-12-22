@@ -4,12 +4,15 @@ Run `pnpm changeset` to describe a change to a public package. The five public p
 (`@openautoforum/standards`, `@openautoforum/brand-pack`, `@openautoforum/server`, `@openautoforum/example-oem`, `@openautoforum/cli`)
 are a `fixed` group: they always share a single version.
 
-## Test a release candidate
+## Release a version
 
-1. Start a clean branch named `changeset-release/main` at the current `main` in this repository.
-2. Run `pnpm install --frozen-lockfile` and `pnpm changeset version`. Commit only the generated version changes, push the branch and open a PR against `main`.
-3. After CI succeeds, the Release workflow regenerates those changes from trusted `main` and compares the complete Git tree with the open PR. It never checks out code from the PR. If the trees differ, regenerate the version PR from the current base.
-4. Wait for the Release workflow to finish. It publishes all five packages under `beta`, verifies their integrity and runs MCP and OAuth smoke tests in an empty project. Try `npx @openautoforum/cli@beta start`. Record the Release run ID from the Actions URL.
-5. Merge the tested version PR. Run Release manually from `main` with that beta run ID. A changed tree, an unsuccessful run or a different beta on any package blocks the stable release. Never move `latest` directly to a prerelease version.
+1. Run `pnpm changeset` on your feature branch. Commit the generated Markdown file with your change and merge the feature PR as usual.
+2. After each push to `main` with pending changesets, **Version PR** creates or refreshes one signed PR from `changeset-release/main`. Changesets computes the version and changelogs. Avoid editing this branch by hand.
+3. After the version PR passes CI, **Release** reproduces the proposed tree from trusted `main`, publishes all five packages under `beta`, verifies their integrity and tests MCP and OAuth in a clean installation. Wait for the successful Release run for the latest PR revision. Try `npx @openautoforum/cli@beta start`.
+4. **Approving and merging the version PR authorizes stable publication.** Use squash merge. The push to `main` starts Release automatically. It reads the beta run ID from npm, checks the successful workflow, attempt, version and complete Git tree for all five packages, publishes `latest`, runs smoke tests and creates the GitHub release.
 
-The same workflow and GitHub environment handle both channels via npm trusted publishing. If npm is still processing an upload, wait for propagation before retrying. A stable retry skips an existing version only if its integrity matches. Rerunning a beta generates a new prerelease version.
+To change a beta, merge a fix with a changeset into `main` and wait for the refreshed PR. To recover a failed release, rerun the original workflow after checking npm propagation. Never move `latest` directly to a prerelease.
+
+## Maintainer setup
+
+The private GitHub App is installed on this repository with contents and pull requests write permissions. Its OIDC trust is limited to the Version PR workflow on `main`. Store the public client ID as `VERSION_APP_CLIENT_ID`. The App only writes the version branch and PR. The separate Release workflow uses npm trusted publishing in `npm-production`. Both workflows require `RELEASE_ENABLED=true`.
