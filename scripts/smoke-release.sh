@@ -2,7 +2,12 @@
 set -euo pipefail
 cd "$(mktemp -d)"
 npm init -y >/dev/null
-npm install --ignore-scripts --prefer-online "@openautoforum/cli@$VERSION"
+specs=()
+while read -r spec; do specs+=("$spec"); done < <(jq -r '.[] | .name + "@" + .version' <<< "$PLAN")
+npm install --ignore-scripts --prefer-online "${specs[@]}"
+node -e 'for(const {name,version} of JSON.parse(process.env.PLAN)) {
+  require("node:assert/strict").equal(require("./node_modules/"+name+"/package.json").version,version)
+}'
 npm ls --all >/dev/null
 cli=./node_modules/.bin/openauto
 "$cli" start --port 3200 >server.log 2>&1 &

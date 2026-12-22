@@ -8,7 +8,7 @@ on:
     branches: [changeset-release/main]
   push:
     branches: [main]
-    paths: [packages/cli/package.json]
+    paths: ['packages/*/package.json', 'packs/*/package.json']
   workflow_dispatch:
 
 permissions:
@@ -61,7 +61,7 @@ jobs:
       pull-requests: read
       id-token: write
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      plan: ${{ steps.version.outputs.plan }}
     timeout-minutes: 35
     environment: npm-production
     runs-on: ubuntu-latest
@@ -116,9 +116,9 @@ jobs:
             echo "::error::Run pnpm changeset version and merge the version PR first."
             exit 1
           fi
-      - name: Publish and verify all five packages
+      - name: Publish and verify changed packages
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          PLAN: ${{ steps.version.outputs.plan }}
           TAG: ${{ steps.version.outputs.tag }}
         run: bash scripts/publish-release.sh
 
@@ -136,7 +136,7 @@ jobs:
           node-version: 24
       - name: Install the published CLI and exercise MCP and OAuth
         env:
-          VERSION: ${{ needs.release.outputs.version }}
+          PLAN: ${{ needs.release.outputs.plan }}
         run: bash scripts/smoke-release.sh
 
   github-release:
@@ -146,11 +146,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Record the verified stable release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record verified package releases
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.release.outputs.version }}
-        run: |
-          gh release view "v$VERSION" >/dev/null 2>&1 ||
-            gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes
+          PLAN: ${{ needs.release.outputs.plan }}
+        run: node scripts/github-release.mjs
