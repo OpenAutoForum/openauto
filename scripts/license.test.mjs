@@ -15,6 +15,7 @@ for (const dir of published) {
 	test(`${dir} ships the root LICENSE and NOTICE under Apache-2.0`, () => {
 		const pkg = JSON.parse(read(`${dir}/package.json`));
 		assert.equal(pkg.license, 'Apache-2.0');
+		assert.ok(pkg.files.includes('THIRD_PARTY_NOTICES.md'));
 		assert.ok(pkg.files.includes('LICENSE') && pkg.files.includes('NOTICE'));
 		assert.equal(read(`${dir}/LICENSE`), read('LICENSE'));
 		assert.equal(read(`${dir}/NOTICE`), read('NOTICE'));

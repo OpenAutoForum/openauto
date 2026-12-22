@@ -10,3 +10,7 @@ coverage
 .DS_Store
 __pycache__
 .idea/
+
+# Copied into package tarballs by prepack
+/packages/*/THIRD_PARTY_NOTICES.md
+/packs/*/THIRD_PARTY_NOTICES.md

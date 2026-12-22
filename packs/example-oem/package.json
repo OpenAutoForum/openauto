@@ -18,6 +18,7 @@
 	"files": [
 		"LICENSE",
 		"NOTICE",
+		"THIRD_PARTY_NOTICES.md",
 		"README.md",
 		"assets",
 		"dist"
@@ -28,7 +29,7 @@
 		"clean": "rm -rf dist",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"prepack": "pnpm run build"
+		"prepack": "pnpm run build && node ../../scripts/pack-notices.mjs"
 	},
 	"exports": {
 		".": {

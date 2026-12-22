@@ -7,7 +7,7 @@ Licenses: MIT: 40, ISC: 5, Apache-2.0: 4, BSD-3-Clause: 1, BSD: 1
 
 | Package | Version | License | Repository |
 | --- | --- | --- | --- |
-| @hono/node-server | 2.1.9 | MIT | https://github.com/honojs/node-server |
+| @hono/node-server | 2.1.11 | MIT | https://github.com/honojs/node-server |
 | @modelcontextprotocol/client | 2.4.0 | Apache-2.0 | https://github.com/modelcontextprotocol/typescript-sdk |
 | @modelcontextprotocol/core | 2.4.0 | Apache-2.0 | https://github.com/modelcontextprotocol/typescript-sdk |
 | @modelcontextprotocol/ext-apps | 2.0.4 | MIT | https://github.com/modelcontextprotocol/ext-apps |
@@ -17,7 +17,7 @@ Licenses: MIT: 40, ISC: 5, Apache-2.0: 4, BSD-3-Clause: 1, BSD: 1
 | @standard-schema/spec | 1.1.0 | MIT | https://github.com/standard-schema/standard-schema |
 | atomic-sleep | 1.0.0 | MIT | https://github.com/davidmarkclements/atomic-sleep |
 | colorette | 2.0.20 | MIT | jorgebucaran/colorette |
-| cross-spawn | 7.0.6 | MIT | git@github.com:moxystudio/node-cross-spawn |
+| cross-spawn | 7.1.2 | MIT | git@github.com:moxystudio/node-cross-spawn |
 | dateformat | 4.6.3 | MIT | https://github.com/felixge/node-dateformat |
 | end-of-stream | 1.4.5 | MIT | https://github.com/mafintosh/end-of-stream |
 | eventsource | 3.0.7 | MIT | https://git@github.com/EventSource/eventsource |
@@ -25,7 +25,7 @@ Licenses: MIT: 40, ISC: 5, Apache-2.0: 4, BSD-3-Clause: 1, BSD: 1
 | fast-copy | 4.3.1 | MIT | https://github.com/planttheidea/fast-copy |
 | fast-safe-stringify | 2.1.1 | MIT | https://github.com/davidmarkclements/fast-safe-stringify |
 | help-me | 5.0.0 | MIT | https://github.com/mcollina/help-me |
-| hono | 4.13.19 | MIT | https://github.com/honojs/hono |
+| hono | 4.13.23 | MIT | https://github.com/honojs/hono |
 | isexe | 2.0.0 | ISC | https://github.com/isaacs/isexe |
 | jose | 6.2.17 | MIT | panva/jose |
 | joycon | 3.1.1 | MIT | egoist/joycon |

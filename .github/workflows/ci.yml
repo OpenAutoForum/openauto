@@ -35,6 +35,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Verify third-party notices
+        run: pnpm notices && git diff --exit-code -- THIRD_PARTY_NOTICES.md
       - run: pnpm build
       - name: Generated JSON Schema is up to date
         run: |

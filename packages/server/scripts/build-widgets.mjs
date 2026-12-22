@@ -17,7 +17,8 @@ rmSync(join(root, 'dist', 'widget-ui'), { recursive: true, force: true });
 
 function build(widget) {
 	return new Promise((resolve, reject) => {
-		const child = spawn(process.execPath, [viteBin, 'build', '--logLevel', 'warn'], {
+		// Each worker owns distinct output files. Vite 8.4 otherwise locks the entire project.
+		const child = spawn(process.execPath, [viteBin, 'build', '--bypass-lock', '--logLevel', 'warn'], {
 			cwd: root,
 			stdio: 'inherit',
 			env: { ...process.env, OPENAUTO_WIDGET: widget },
