@@ -113,7 +113,9 @@ jobs:
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:changeset-release/main&base=main&state=open" --jq '.[0].head.sha')" = "$EXPECTED"
           find .changeset -name '*.md' ! -name README.md | grep -q .
-          pnpm changeset version
+          # Changesets status resolves the configured local base even on a detached checkout.
+          git show-ref --verify --quiet refs/heads/main || git branch main HEAD
+          node scripts/version-packages.mjs
           git add -A -- .changeset packages packs pnpm-lock.yaml
           test "$(git write-tree)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$EXPECTED" --jq .tree.sha)"
       - name: Select beta or verify the tested release tree
@@ -142,7 +144,7 @@ jobs:
       - name: Require a reviewed version bump before publishing
         run: |
           if find .changeset -name '*.md' ! -name README.md | grep -q .; then
-            echo "::error::Run pnpm changeset version and merge the version PR first."
+            echo "::error::Run node scripts/version-packages.mjs and merge the version PR first."
             exit 1
           fi
       - name: Publish and verify changed packages
@@ -178,7 +180,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Record verified package releases
+      - name: Tag packages and publish the verified product release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TARGET: ${{ needs.release.outputs.target }}
