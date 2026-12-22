@@ -24,3 +24,16 @@ To change a beta, merge a fix with a changeset into `main` and wait for the refr
 ## Maintainer setup
 
 The private GitHub App is installed on this repository with contents and pull requests write permissions. Its OIDC trust is limited to the Version PR workflow on `main`. Store the public client ID as `VERSION_APP_CLIENT_ID`. The App only writes the version branch and PR. The separate Release workflow uses npm trusted publishing in `npm-production`. Both workflows require `RELEASE_ENABLED=true`.
+
+## Emergency patch while a beta is pending
+
+1. Start from an up-to-date main checkout with clean tracked files and run `pnpm hotfix`. Choose a package and describe the fix. For example, `pnpm hotfix server "Fix a timeout during login"` prepares the same branch without prompts.
+2. Implement the fix and regression tests inside the selected package's `src/`. The command prepares patch versions and changelogs for the package and its exact runtime dependents. Do not add a changeset, update the branch from main, or include unrelated files. Use the normal release path for dependency, build or multi-package source changes.
+3. Sign your commits, push the branch and open a PR against main. Wait for green checks and independent approval of the final commit. Choose **Create a merge commit**. Squash and rebase lose the second parent needed for this release. If there is a conflict, stop and resolve the divergence on main before retrying.
+4. Wait for Release to finish before merging another version PR. It checks the approved second parent against the stable baseline, builds and tests that isolated checkout, then publishes the patches directly to `latest`. Tags target the reviewed hotfix commit. The merge itself brings the fix into main. The hotfix publisher never writes `beta`. Pending changesets on main can separately trigger a fresh beta with the fix. Wait for the new successful run before approving the version PR.
+
+Every package is currently a direct or transitive pinned dependency of the CLI. Use the latest
+CLI tag as the complete stable snapshot, including previous dependent patches. The command checks
+every manifest against npm latest before switching branches. The first snapshot is `v0.2.0`.
+If versions, tags or the reviewed head disagree, investigate before proceeding. To retry a failed
+publication use the original Release run, preserving the merge SHA and the approved source.

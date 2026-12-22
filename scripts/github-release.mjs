@@ -5,7 +5,7 @@ import { exec } from './release-version.mjs';
 for (const { name, version, dir, publish } of JSON.parse(process.env.PLAN)) {
 	if (!publish) continue;
 	const tag = name + '@' + version;
-	const sha = process.env.GITHUB_SHA;
+	const sha = process.env.RELEASE_TARGET;
 	const notes = readFileSync(dir + '/CHANGELOG.md', 'utf8')
 		.split('\n## ' + version + '\n')[1]
 		?.split('\n## ')[0]

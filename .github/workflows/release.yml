@@ -25,8 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       merged: ${{ steps.check.outputs.merged }}
+      hotfix: ${{ steps.check.outputs.hotfix }}
+      branch: ${{ steps.check.outputs.branch }}
     steps:
-      - name: Only a merged version PR can release stable
+      - name: Only a merged version PR or reviewed hotfix can release stable
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,6 +38,20 @@ jobs:
             any(.[]; .merged_at != null and .merge_commit_sha == $sha and
               .base.ref == "main" and .head.repo.full_name == $repo and
               .head.ref == "changeset-release/main")' <<< "$prs" >/dev/null; then
+            echo 'merged=true' >> "$GITHUB_OUTPUT"
+          elif hotfix=$(jq -ec --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" '
+            .[] | select(.merged_at != null and .merge_commit_sha == $sha and
+              .base.ref == "main" and .head.repo.full_name == $repo and
+              (.head.ref | test("^hotfix/[a-z-]+-[0-9]+[.][0-9]+[.][0-9]+$")))' <<< "$prs"); then
+            number=$(jq -r .number <<< "$hotfix")
+            head=$(jq -r .head.sha <<< "$hotfix")
+            author=$(jq -r .user.login <<< "$hotfix")
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$number/reviews" |
+              jq -e --arg head "$head" --arg author "$author" '
+                add | any(.[]; .state == "APPROVED" and .commit_id == $head and
+                  .user.login != $author and .user.type == "User")' >/dev/null
+            echo "hotfix=$head" >> "$GITHUB_OUTPUT"
+            echo "branch=$(jq -r .head.ref <<< "$hotfix")" >> "$GITHUB_OUTPUT"
             echo 'merged=true' >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             echo "::error::Retry the original merged version PR run."
@@ -61,7 +77,8 @@ jobs:
       pull-requests: read
       id-token: write
     outputs:
-      plan: ${{ steps.version.outputs.plan }}
+      plan: ${{ steps.version.outputs.plan || steps.patch.outputs.plan }}
+      target: ${{ needs.approval.outputs.hotfix || github.sha }}
     timeout-minutes: 35
     environment: npm-production
     runs-on: ubuntu-latest
@@ -75,6 +92,17 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - run: cp scripts/publish-release.sh "$RUNNER_TEMP/publish-release.sh"
+      # Validate with trusted main tooling, then build only the isolated stable parent.
+      - name: Verify reviewed hotfix and select its exact source
+        id: patch
+        if: needs.approval.outputs.hotfix != ''
+        env:
+          HOTFIX_HEAD: ${{ needs.approval.outputs.hotfix }}
+          HOTFIX_BRANCH: ${{ needs.approval.outputs.branch }}
+        run: |
+          node scripts/hotfix.mjs --release
+          git switch --detach "$HOTFIX_HEAD"
       - run: pnpm install --frozen-lockfile
       # Reproduce the version PR from trusted main. Never execute its checkout or artifacts.
       - name: Reproduce and verify the open version PR
@@ -90,6 +118,7 @@ jobs:
           test "$(git write-tree)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$EXPECTED" --jq .tree.sha)"
       - name: Select beta or verify the tested release tree
         id: version
+        if: needs.approval.outputs.hotfix == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/release-version.mjs
@@ -118,9 +147,9 @@ jobs:
           fi
       - name: Publish and verify changed packages
         env:
-          PLAN: ${{ steps.version.outputs.plan }}
-          TAG: ${{ steps.version.outputs.tag }}
-        run: bash scripts/publish-release.sh
+          PLAN: ${{ steps.version.outputs.plan || steps.patch.outputs.plan }}
+          TAG: ${{ steps.version.outputs.tag || steps.patch.outputs.tag }}
+        run: bash "$RUNNER_TEMP/publish-release.sh"
 
   smoke:
     if: "!cancelled() && needs.release.result == 'success'"
@@ -152,6 +181,7 @@ jobs:
       - name: Record verified package releases
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TARGET: ${{ needs.release.outputs.target }}
           GH_REPO: ${{ github.repository }}
           PLAN: ${{ needs.release.outputs.plan }}
         run: node scripts/github-release.mjs
