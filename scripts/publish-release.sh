@@ -15,12 +15,23 @@ done
 for p in "${OA_PACKAGES[@]}"; do
   name="@openautoforum/${p##*/}"
   file="$dir/openautoforum-${p##*/}-$VERSION.tgz"
-  tar -xOf "$file" package/package.json | node -e '
-    const pkg = JSON.parse(require("node:fs").readFileSync(0, "utf8"))
+  # pnpm can resolve workspace dependencies in different orders across runs.
+  # Sort only dependency maps. Conditional exports must keep their declared order.
+  work=$(mktemp -d)
+  tar -xzf "$file" -C "$work"
+  node -e '
+    const fs = require("node:fs")
+    const path = process.argv[2]
+    const pkg = JSON.parse(fs.readFileSync(path, "utf8"))
     if (pkg.name !== process.argv[1] || pkg.version !== process.env.VERSION) process.exit(1)
     for (const [key,value] of Object.entries(pkg.dependencies ?? {})) {
       if (key.startsWith("@openautoforum/") && value !== pkg.version) process.exit(1)
-    }' "$name"
+    }
+    for (const field of ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]) {
+      if (pkg[field]) pkg[field] = Object.fromEntries(Object.keys(pkg[field]).sort().map(k => [k, pkg[field][k]]))
+    }
+    fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n")' "$name" "$work/package/package.json"
+  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C "$work" -cf - package | gzip -n > "$file"
   hash="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
   echo "$name $hash" >> "$dir/expected"
 done
