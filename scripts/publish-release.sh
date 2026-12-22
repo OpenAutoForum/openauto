@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Publish only the five packages in dependency order. Never retry a registry write blindly.
+set -euo pipefail
+source scripts/lib/version-stamp.sh
+case "$TAG:$VERSION" in
+  beta:*-beta.*) ;;
+  latest:*-*) exit 1 ;;
+  latest:*) ;;
+  *) exit 1 ;;
+esac
+dir=$(mktemp -d)
+for p in "${OA_PACKAGES[@]}"; do
+  (cd "$p" && pnpm pack --pack-destination "$dir")
+done
+for p in "${OA_PACKAGES[@]}"; do
+  name="@openautoforum/${p##*/}"
+  file="$dir/openautoforum-${p##*/}-$VERSION.tgz"
+  tar -xOf "$file" package/package.json | node -e '
+    const pkg = JSON.parse(require("node:fs").readFileSync(0, "utf8"))
+    if (pkg.name !== process.argv[1] || pkg.version !== process.env.VERSION) process.exit(1)
+    for (const [key,value] of Object.entries(pkg.dependencies ?? {})) {
+      if (key.startsWith("@openautoforum/") && value !== pkg.version) process.exit(1)
+    }' "$name"
+  hash="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
+  echo "$name $hash" >> "$dir/expected"
+done
+while read -r name hash; do
+  file="$dir/openautoforum-${name##*/}-$VERSION.tgz"
+  status=$(curl -sS -o "$dir/info" -w '%{http_code}' "https://registry.npmjs.org/$name/$VERSION")
+  case "$status" in
+    200) test "$(jq -r .dist.integrity "$dir/info")" = "$hash" ;;
+    404)
+      if ! npm publish "$file" --access public --tag "$TAG" --ignore-scripts --provenance >"$dir/result" 2>&1; then
+        cat "$dir/result"
+        # A previous run may still be propagating. Only the exact verified bytes can pass below.
+        grep -Fq 'E409' "$dir/result" || exit 1
+      fi
+      ;;
+    *) echo "Unexpected registry response $status for $name"; exit 1 ;;
+  esac
+done < "$dir/expected"
+# A successful PUT can precede public availability by several minutes.
+for attempt in {1..60}; do
+  ready=true
+  while read -r name hash; do
+    if ! curl -fsS "https://registry.npmjs.org/$name/$TAG" |
+      jq -e --arg v "$VERSION" --arg h "$hash" '.version == $v and .dist.integrity == $h' >/dev/null; then
+      ready=false
+      break
+    fi
+  done < "$dir/expected"
+  if "$ready"; then break; fi
+  sleep 15
+done
+"$ready" || { echo "Registry has not exposed all five matching tarballs"; exit 1; }
+echo "Verified $TAG $VERSION"

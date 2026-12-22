@@ -2,29 +2,72 @@
 name: Release
 
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [changeset-release/main]
   workflow_dispatch:
+    inputs:
+      beta_run:
+        description: Successful beta run ID for this exact tree
+        required: true
+        type: string
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
   release:
-    if: vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: >-
+      vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.workflow_run.event == 'pull_request' &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_branch == 'changeset-release/main'))
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      id-token: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    timeout-minutes: 35
     environment: npm-production
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Reproduce the version PR from trusted main. Never execute its checkout or artifacts.
+      - name: Reproduce and verify the open version PR
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:changeset-release/main&base=main&state=open" --jq '.[0].head.sha')" = "$EXPECTED"
+          find .changeset -name '*.md' ! -name README.md | grep -q .
+          pnpm changeset version
+          git add -A -- .changeset packages packs pnpm-lock.yaml
+          test "$(git write-tree)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$EXPECTED" --jq .tree.sha)"
+      - name: Select beta or verify the tested release tree
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BETA_RUN: ${{ inputs.beta_run }}
+        run: node scripts/release-version.mjs
       - name: Verify third-party notices
         run: pnpm notices && git diff --exit-code -- THIRD_PARTY_NOTICES.md
       - run: pnpm build
@@ -48,9 +91,40 @@ jobs:
             echo "::error::Run pnpm changeset version and merge the version PR first."
             exit 1
           fi
-      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
-        with:
-          publish-script: pnpm changeset publish
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish and verify all five packages
         env:
-          NPM_CONFIG_PROVENANCE: true
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: bash scripts/publish-release.sh
+
+  smoke:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install the published CLI and exercise MCP and OAuth
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: bash scripts/smoke-release.sh
+
+  github-release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [release, smoke]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Record the verified stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          gh release view "v$VERSION" >/dev/null 2>&1 ||
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes
