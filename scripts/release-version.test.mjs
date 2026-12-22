@@ -35,3 +35,32 @@ test('stable discovers the successful beta ID only for this version and Git tree
 		assert.throws(() => betaRunId('0.3.0', tree, invalid));
 	}
 });
+
+import { planRelease, verifyLatest, verifyBetas } from './release-version.mjs';
+const packages = ['server', 'cli'].map((name, i) => ({ name, version: '0.2.0', dependencies: i ? ['server'] : [] }));
+const cliOnly = planRelease(packages, [packages[0], { ...packages[1], version: '0.3.0' }]);
+test('a CLI minor leaves the server untouched and requires the original stable baseline', () => {
+	assert.deepEqual(
+		cliOnly.filter((p) => p.publish).map((p) => p.name),
+		['cli'],
+	);
+	const latest = { server: '0.2.0', cli: '0.2.0' };
+	verifyLatest(cliOnly, latest, true);
+	verifyLatest(cliOnly, { ...latest, cli: '0.3.0' }, false);
+	assert.throws(() => verifyLatest(cliOnly, { ...latest, server: '0.2.1' }, false));
+	assert.throws(() => verifyLatest(cliOnly, { ...latest, cli: '0.3.0' }, true));
+	assert.throws(() => planRelease(packages, packages));
+	assert.throws(() => planRelease(packages, [{ ...packages[0], version: '0.2.1' }, packages[1]]));
+	assert.throws(() => planRelease(packages, [packages[0], { ...packages[1], version: '0.1.0' }]));
+});
+test('different versions must share the same tested tree, run and attempt', () => {
+	const plan = planRelease(packages, [
+		{ ...packages[0], version: '0.3.0' },
+		{ ...packages[1], version: '0.2.1' },
+	]);
+	const tree = 'b'.repeat(40);
+	const run = { workflow_id: 5, event: 'workflow_run', conclusion: 'success', id: 7, run_attempt: 2 };
+	const tags = { server: candidate('0.3.0', tree, 7, 2), cli: candidate('0.2.1', tree, 7, 2) };
+	verifyBetas(plan, tags, tree, run, 5);
+	assert.throws(() => verifyBetas(plan, { ...tags, cli: candidate('0.2.1', tree, 7, 1) }, tree, run, 5));
+});

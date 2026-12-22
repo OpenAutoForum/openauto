@@ -3,15 +3,7 @@
 	"changelog": "@changesets/cli/changelog",
 	"commit": false,
 	"format": false,
-	"fixed": [
-		[
-			"@openautoforum/standards",
-			"@openautoforum/brand-pack",
-			"@openautoforum/server",
-			"@openautoforum/example-oem",
-			"@openautoforum/cli"
-		]
-	],
+	"fixed": [],
 	"linked": [],
 	"access": "public",
 	"baseBranch": "main",
