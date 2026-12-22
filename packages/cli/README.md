@@ -21,9 +21,11 @@ openauto start [--pack <pkg>] [--port 3200] [--locale <tag>] [--tunnel] [--host 
 openauto pack validate <pkg>
 openauto smoke <url>
 openauto oauth-smoke <url> [--account <email>]
+openauto --version
 openauto --help
 ```
 
+- `--version` or `-v` prints the installed CLI version, including any prerelease suffix.
 - `start --tunnel` exposes the server through a Quick Tunnel. With `--tunnel` or a non-loopback `--host`, the server uses a random per-run JWT secret unless `JWT_SECRET` is set, so connector sign-ins do not survive a restart.
 - `start --host 0.0.0.0 --base-url https://demo.your-host.example` serves behind your own reverse proxy. A non-loopback base URL requires `JWT_SECRET`. `--base-url` cannot be combined with `--tunnel`.
 - `--locale` forces the conversation language: `en`, `es` or `pt` (for example `pt-BR`).
