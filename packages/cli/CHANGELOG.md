@@ -1,5 +1,11 @@
 # @openautoforum/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- 08acb5e: Add `openauto --version` and `openauto -v` to print the installed CLI version, including prerelease suffixes.
+
 ## 0.2.0
 
 ### Minor Changes
