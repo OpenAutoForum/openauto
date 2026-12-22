@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadBrandPack } from '@openauto/brand-pack';
-import { createApp } from '@openauto/server';
+import { loadBrandPack } from '@openautoforum/brand-pack';
+import { createApp } from '@openautoforum/server';
 import { describe, expect, it } from 'vitest';
 import { BRAND_NAME, MAKE } from './brand.js';
 import pack from './index.js';

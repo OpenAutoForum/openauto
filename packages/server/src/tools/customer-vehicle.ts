@@ -1,7 +1,7 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { Customer, VehicleWithEngine } from '@openauto/brand-pack';
-import type { CustomerVehicle } from '@openauto/standards/customer';
+import type { Customer, VehicleWithEngine } from '@openautoforum/brand-pack';
+import type { CustomerVehicle } from '@openautoforum/standards/customer';
 import {
 	type GetCustomerProfileOutput,
 	GetCustomerProfileOutputSchema,
@@ -10,7 +10,7 @@ import {
 	GetVehicleOutputSchema,
 	ListCustomerVehiclesInputSchema,
 	ListCustomerVehiclesOutputSchema,
-} from '@openauto/standards/customer/operations';
+} from '@openautoforum/standards/customer/operations';
 import { z } from 'zod';
 import { backendMessage } from '../lib/backend-i18n.js';
 import { createMCPErrorResponse, ERROR_CODES } from '../lib/errors.js';

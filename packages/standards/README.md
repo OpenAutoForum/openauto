@@ -1,15 +1,15 @@
-# @openauto/standards
+# @openautoforum/standards
 
 Canonical domain model for automotive retail platforms, aligned with STAR Standards.
 
-This package is the **Published Language** for the Open Auto ecosystem. It defines the shared vocabulary — as Zod schemas with inferred TypeScript types — that the Open Auto server, brand packs and other integrations use to exchange data. The root and bounded-context paths (`@openauto/standards`, `@openauto/standards/dealer`, etc.) expose domain types. MCP operation schemas (tool input/output contracts) are exposed through dedicated `/operations` sub-paths (e.g., `@openauto/standards/scheduling/operations`). Generated JSON Schemas (`openauto-domain.schema.json` and `openauto-operations.schema.json`) are the language-agnostic distributables for non-TypeScript consumers.
+This package is the **Published Language** for the Open Auto ecosystem. It defines the shared vocabulary — as Zod schemas with inferred TypeScript types — that the Open Auto server, brand packs and other integrations use to exchange data. The root and bounded-context paths (`@openautoforum/standards`, `@openautoforum/standards/dealer`, etc.) expose domain types. MCP operation schemas (tool input/output contracts) are exposed through dedicated `/operations` sub-paths (e.g., `@openautoforum/standards/scheduling/operations`). Generated JSON Schemas (`openauto-domain.schema.json` and `openauto-operations.schema.json`) are the language-agnostic distributables for non-TypeScript consumers.
 
 **Standards:** STAR Automotive Domain Model, STAR Service Schedule Booking API v2.0.0
 
 ## Installation
 
 ```bash
-pnpm add @openauto/standards
+pnpm add @openautoforum/standards
 ```
 
 Zod v4 is a peer dependency:
@@ -21,7 +21,7 @@ pnpm add zod
 ## Quick Start
 
 ```typescript
-import { OperationSchema, type Operation } from '@openauto/standards';
+import { OperationSchema, type Operation } from '@openautoforum/standards';
 
 // Validate data
 const result = OperationSchema.safeParse(data);
@@ -37,15 +37,15 @@ const op: Operation = {
 Import from a specific bounded context:
 
 ```typescript
-import { DealerSchema } from '@openauto/standards/dealer';
-import { AppointmentSchema } from '@openauto/standards/scheduling';
+import { DealerSchema } from '@openautoforum/standards/dealer';
+import { AppointmentSchema } from '@openautoforum/standards/scheduling';
 ```
 
 MCP operation schemas are imported from dedicated `/operations` sub-paths:
 
 ```typescript
-import { InventorySearchInputSchema } from '@openauto/standards/vehicle/operations';
-import { CompareProductsOutputSchema } from '@openauto/standards/comparison/operations';
+import { InventorySearchInputSchema } from '@openautoforum/standards/vehicle/operations';
+import { CompareProductsOutputSchema } from '@openautoforum/standards/comparison/operations';
 ```
 
 ## Bounded Contexts
@@ -193,7 +193,7 @@ The generated files are the language-agnostic distributables for non-TypeScript 
 **Generate:**
 
 ```bash
-pnpm --filter @openauto/standards generate:json-schema
+pnpm --filter @openautoforum/standards generate:json-schema
 ```
 
 **Output:** `src/json-schema/openauto-domain.schema.json` and `src/json-schema/openauto-operations.schema.json`

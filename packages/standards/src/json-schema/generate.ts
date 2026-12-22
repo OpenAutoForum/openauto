@@ -389,7 +389,7 @@ const DOMAIN_ID = 'openauto-domain.schema.json'; // Used for cross-file $ref rew
 const domainOutput = buildJsonSchema(
 	domainSchemas,
 	'Open Auto Domain Types',
-	'Open Auto domain model types from spec §3.1 $defs. Generated from @openauto/standards Zod schemas. Shared types use $ref for deduplication.',
+	'Open Auto domain model types from spec §3.1 $defs. Generated from @openautoforum/standards Zod schemas. Shared types use $ref for deduplication.',
 	DOMAIN_ID,
 );
 
@@ -403,7 +403,7 @@ const domainDefNames = new Set(Object.keys(domainOutput.$defs as object));
 const rawOperationsOutput = buildJsonSchema(
 	operationSchemas,
 	'Open Auto MCP Operations',
-	'MCP tool input/output contracts for all Open Auto tools. Generated from @openauto/standards Zod schemas. Domain types referenced via $ref from openauto-domain.schema.json.',
+	'MCP tool input/output contracts for all Open Auto tools. Generated from @openautoforum/standards Zod schemas. Domain types referenced via $ref from openauto-domain.schema.json.',
 );
 
 const operationsOutput = rewriteExternalRefs(rawOperationsOutput, domainDefNames, DOMAIN_ID) as Record<string, unknown>;

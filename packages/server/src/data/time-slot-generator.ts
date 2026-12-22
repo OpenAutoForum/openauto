@@ -1,5 +1,5 @@
-import type { Dealer } from '@openauto/brand-pack';
-import { type AppointmentTimeSlots, type DayOfWeek, DayOfWeekTypeSchema } from '@openauto/standards/scheduling';
+import type { Dealer } from '@openautoforum/brand-pack';
+import { type AppointmentTimeSlots, type DayOfWeek, DayOfWeekTypeSchema } from '@openautoforum/standards/scheduling';
 
 type DealerServiceHours = NonNullable<Dealer['serviceHours']>;
 

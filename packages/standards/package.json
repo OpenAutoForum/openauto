@@ -1,5 +1,5 @@
 {
-	"name": "@openauto/standards",
+	"name": "@openautoforum/standards",
 	"version": "0.1.0",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {
@@ -93,7 +93,7 @@
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
-		"@openauto/tsconfig": "workspace:*",
+		"@openautoforum/tsconfig": "workspace:*",
 		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2",
 		"vitest": "5.1.2",

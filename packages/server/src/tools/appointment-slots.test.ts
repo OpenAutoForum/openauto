@@ -1,5 +1,5 @@
 import type { Client } from '@modelcontextprotocol/client';
-import type { BookAppointmentInput } from '@openauto/standards/scheduling/operations';
+import type { BookAppointmentInput } from '@openautoforum/standards/scheduling/operations';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getSchedulingStore, resetActivePack } from '../pack/active-pack.js';
 import { createTestClient } from '../test-support/harness.js';

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { type ParseArgsOptionsConfig, parseArgs } from 'node:util';
-import { runtimeConfigFromEnv } from '@openauto/server';
+import { runtimeConfigFromEnv } from '@openautoforum/server';
 import { oauthSmoke } from './commands/oauth-smoke.js';
 import { smoke } from './commands/smoke.js';
 import {
@@ -15,7 +15,7 @@ import { CliError, errorMessage } from './errors.js';
 import type { SmokeReport } from './lib/checks.js';
 import { killTunnelsNow, openQuickTunnel } from './tunnel.js';
 
-export const DEFAULT_PACK = '@openauto/example-oem';
+export const DEFAULT_PACK = '@openautoforum/example-oem';
 export const DEFAULT_PORT = 3200;
 
 const USAGE = `Usage:

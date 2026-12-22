@@ -3,11 +3,17 @@
 	"changelog": "@changesets/cli/changelog",
 	"commit": false,
 	"fixed": [
-		["@openauto/standards", "@openauto/brand-pack", "@openauto/server", "@openauto/example-oem", "@openauto/cli"]
+		[
+			"@openautoforum/standards",
+			"@openautoforum/brand-pack",
+			"@openautoforum/server",
+			"@openautoforum/example-oem",
+			"@openautoforum/cli"
+		]
 	],
 	"linked": [],
 	"access": "public",
 	"baseBranch": "main",
 	"updateInternalDependencies": "patch",
-	"ignore": ["@openauto/tsconfig"]
+	"ignore": ["@openautoforum/tsconfig"]
 }

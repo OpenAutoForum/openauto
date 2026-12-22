@@ -1,4 +1,4 @@
-import type { OpenAutoModule } from '@openauto/brand-pack';
+import type { OpenAutoModule } from '@openautoforum/brand-pack';
 import type { DealerSearchScope } from './lib/dealer-search-scope.js';
 
 /** Deployment settings supplied by the host application or CLI; never read from the environment elsewhere. */

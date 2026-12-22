@@ -1,12 +1,12 @@
 import { createServer, type Server } from 'node:net';
 import { networkInterfaces } from 'node:os';
-import { createApp } from '@openauto/server';
+import { createApp } from '@openautoforum/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CliError } from '../errors.js';
 import type { TunnelExit } from '../tunnel.js';
 import { EPHEMERAL_SECRET_NOTICE, NOT_REACHABLE_YET_WARNING, start } from './start.js';
 
-const PACK = '@openauto/example-oem';
+const PACK = '@openautoforum/example-oem';
 const DEMO_SECRET = 'mock-jwt-secret-for-demo-only';
 const quiet = () => {};
 

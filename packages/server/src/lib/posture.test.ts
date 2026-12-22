@@ -1,4 +1,4 @@
-import type { BrandPackConfig } from '@openauto/brand-pack';
+import type { BrandPackConfig } from '@openautoforum/brand-pack';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { activatePack, getPackConfig, resetActivePack } from '../pack/active-pack.js';
 import { testPack } from '../test-support/test-pack.js';

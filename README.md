@@ -22,7 +22,7 @@ This repository is its open-source reference implementation: an MCP server that 
 Requires Node.js 24 or newer.
 
 ```bash
-npx @openauto/cli start --tunnel
+npx @openautoforum/cli start --tunnel
 ```
 
 This starts the server with the fictional demo brand behind a public HTTPS URL and prints a banner:
@@ -49,9 +49,9 @@ The public URL is a Cloudflare Quick Tunnel, meant for demos: see its [limits](d
 
 ```mermaid
 flowchart LR
-    Pack["Brand pack<br/>config + providers"] --> Server["@openauto/server<br/>MCP tools, widgets, mock OAuth"]
+    Pack["Brand pack<br/>config + providers"] --> Server["@openautoforum/server<br/>MCP tools, widgets, mock OAuth"]
     Server -- "MCP over HTTP (/mcp)" --> Client["MCP client<br/>(ChatGPT, ...)"]
-    CLI["@openauto/cli<br/>openauto start"] -- "loads pack, binds port" --> Server
+    CLI["@openautoforum/cli<br/>openauto start"] -- "loads pack, binds port" --> Server
     CLI -. "optional Quick Tunnel" .-> Tunnel["Cloudflare tunnel"]
     Tunnel -.-> Client
 ```

@@ -5,7 +5,7 @@
  * flat InventoryVehicleSummary objects the widget can render.
  *
  * We own both sides of the contract — the server output schema is defined
- * in @openauto/standards operations.ts and validated by outputSchema.
+ * in @openautoforum/standards operations.ts and validated by outputSchema.
  */
 
 import { PLACEHOLDER_IMAGE } from '../assets/placeholders.js';

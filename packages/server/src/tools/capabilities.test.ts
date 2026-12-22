@@ -1,4 +1,4 @@
-import type { GetSystemCapabilitiesOutput } from '@openauto/standards/capabilities/operations';
+import type { GetSystemCapabilitiesOutput } from '@openautoforum/standards/capabilities/operations';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildCapabilities } from '../lib/capabilities-data.js';
 import { getPackConfig, resetActivePack } from '../pack/active-pack.js';

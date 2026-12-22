@@ -1,4 +1,4 @@
-# @openauto/brand-pack
+# @openautoforum/brand-pack
 
 Brand pack contract for [Open Auto](https://github.com/OpenAutoForum/openauto): the config schema, provider interfaces and helpers that turn a brand's configuration and data into something the Open Auto server can serve.
 
@@ -7,13 +7,13 @@ Requires Node.js 24 or newer. Zod 4 is a peer dependency.
 ## Install
 
 ```bash
-npm install @openauto/brand-pack zod
+npm install @openautoforum/brand-pack zod
 ```
 
 ## Usage
 
 ```ts
-import { defineBrandPack, fromData } from '@openauto/brand-pack';
+import { defineBrandPack, fromData } from '@openautoforum/brand-pack';
 
 export default defineBrandPack({
 	apiVersion: 1,
@@ -40,5 +40,5 @@ Use only fictional or properly licensed data in a pack you publish.
 ## More
 
 - [Create a brand pack](https://github.com/OpenAutoForum/openauto/blob/main/docs/create-a-pack.md)
-- [Fictional example pack](https://www.npmjs.com/package/@openauto/example-oem)
+- [Fictional example pack](https://www.npmjs.com/package/@openautoforum/example-oem)
 - [Repository](https://github.com/OpenAutoForum/openauto)

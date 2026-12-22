@@ -1,5 +1,5 @@
 {
-	"name": "@openauto/e2e-apps",
+	"name": "@openautoforum/e2e-apps",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,8 +12,8 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@openauto/cli": "workspace:*",
-		"@openauto/tsconfig": "workspace:*",
+		"@openautoforum/cli": "workspace:*",
+		"@openautoforum/tsconfig": "workspace:*",
 		"@playwright/test": "1.65.1",
 		"@types/node": "^24.19.4",
 		"react": "^19.3.1",

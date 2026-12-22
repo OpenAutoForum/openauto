@@ -1,5 +1,5 @@
-import { type BrandPackConfig, resolveLocalized } from '@openauto/brand-pack';
-import type { GetSystemCapabilitiesOutput } from '@openauto/standards/capabilities/operations';
+import { type BrandPackConfig, resolveLocalized } from '@openautoforum/brand-pack';
+import type { GetSystemCapabilitiesOutput } from '@openautoforum/standards/capabilities/operations';
 import { getPackConfig } from '../pack/active-pack.js';
 import { type BackendMessageKey, backendMessage } from './backend-i18n.js';
 import { resolveLocale } from './locale-config.js';

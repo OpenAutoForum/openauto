@@ -3,7 +3,7 @@ import { resetActivePack } from '../pack/active-pack.js';
 import { testPack } from '../test-support/test-pack.js';
 import * as conformance from './index.js';
 
-describe('@openauto/server/conformance exports', () => {
+describe('@openautoforum/server/conformance exports', () => {
 	it('exposes createInMemoryClient so packs can test their own tool outputs, signed in, then out', async () => {
 		const harness = await conformance.createInMemoryClient(testPack);
 		try {

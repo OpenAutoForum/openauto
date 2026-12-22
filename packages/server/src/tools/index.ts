@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { OpenAutoModule } from '@openauto/brand-pack';
+import type { OpenAutoModule } from '@openautoforum/brand-pack';
 import { needsCustomerAndDealerTools, servesOwnedVehicles } from '../lib/modules.js';
 import { getPackConfig } from '../pack/active-pack.js';
 import { registerSchedulingTools } from './appointment-slots.js';

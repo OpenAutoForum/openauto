@@ -1,6 +1,6 @@
 import '../shared/main.css';
 
-import type { CompareProductsOutput } from '@openauto/standards/comparison/operations';
+import type { CompareProductsOutput } from '@openautoforum/standards/comparison/operations';
 import { StrictMode, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { cn, MCPAppProvider, useToolOutput, WidgetEmptyState, WidgetLoadingState, WidgetShell } from '../shared';

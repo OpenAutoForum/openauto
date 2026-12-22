@@ -24,7 +24,7 @@ import {
 	localhostAllowedHostnames,
 	WebStandardStreamableHTTPServerTransport,
 } from '@modelcontextprotocol/server';
-import type { BrandPack, LoadedBrandPack } from '@openauto/brand-pack';
+import type { BrandPack, LoadedBrandPack } from '@openautoforum/brand-pack';
 import { Hono } from 'hono';
 import { compress } from 'hono/compress';
 import { cors } from 'hono/cors';

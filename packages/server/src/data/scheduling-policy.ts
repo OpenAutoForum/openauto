@@ -1,5 +1,5 @@
-import type { Advisor as PackAdvisor, Dealer, Service, TransportOption } from '@openauto/brand-pack';
-import type { Advisor, Operation, Transport } from '@openauto/standards/scheduling';
+import type { Advisor as PackAdvisor, Dealer, Service, TransportOption } from '@openautoforum/brand-pack';
+import type { Advisor, Operation, Transport } from '@openautoforum/standards/scheduling';
 import { getPackConfig, requireProvider } from '../pack/active-pack.js';
 import { generateTimeSlots, isFutureAppointment } from './time-slot-generator.js';
 

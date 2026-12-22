@@ -1,4 +1,4 @@
-import type { InventorySearchInput } from '@openauto/standards/vehicle/operations';
+import type { InventorySearchInput } from '@openautoforum/standards/vehicle/operations';
 import zipcodes from 'zipcodes';
 import { requireProvider } from '../pack/active-pack.js';
 import { createLogger } from './logger.js';

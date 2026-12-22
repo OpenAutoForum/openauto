@@ -37,10 +37,10 @@ importers:
 
   e2e/apps:
     devDependencies:
-      '@openauto/cli':
+      '@openautoforum/cli':
         specifier: workspace:*
         version: link:../../packages/cli
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@playwright/test':
@@ -64,11 +64,11 @@ importers:
 
   packages/brand-pack:
     dependencies:
-      '@openauto/standards':
+      '@openautoforum/standards':
         specifier: workspace:*
         version: link:../standards
     devDependencies:
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       esbuild:
@@ -89,17 +89,17 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@4.13.23)
-      '@openauto/brand-pack':
+      '@openautoforum/brand-pack':
         specifier: workspace:*
         version: link:../brand-pack
-      '@openauto/example-oem':
+      '@openautoforum/example-oem':
         specifier: workspace:*
         version: link:../../packs/example-oem
-      '@openauto/server':
+      '@openautoforum/server':
         specifier: workspace:*
         version: link:../server
     devDependencies:
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':
@@ -132,10 +132,10 @@ importers:
       '@modelcontextprotocol/server':
         specifier: ^2.4.0
         version: 2.4.0
-      '@openauto/brand-pack':
+      '@openautoforum/brand-pack':
         specifier: workspace:*
         version: link:../brand-pack
-      '@openauto/standards':
+      '@openautoforum/standards':
         specifier: workspace:*
         version: link:../standards
       hono:
@@ -163,7 +163,7 @@ importers:
       '@hookform/resolvers':
         specifier: ^7.0.12
         version: 7.0.12(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@playwright/test':
@@ -241,7 +241,7 @@ importers:
 
   packages/standards:
     devDependencies:
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       esbuild:
@@ -261,17 +261,17 @@ importers:
 
   packs/example-oem:
     dependencies:
-      '@openauto/brand-pack':
+      '@openautoforum/brand-pack':
         specifier: workspace:*
         version: link:../../packages/brand-pack
     devDependencies:
-      '@openauto/server':
+      '@openautoforum/server':
         specifier: workspace:*
         version: link:../../packages/server
-      '@openauto/standards':
+      '@openautoforum/standards':
         specifier: workspace:*
         version: link:../../packages/standards
-      '@openauto/tsconfig':
+      '@openautoforum/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       esbuild:

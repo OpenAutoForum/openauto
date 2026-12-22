@@ -1,4 +1,4 @@
-import type { MetricValue } from '@openauto/standards/shared';
+import type { MetricValue } from '@openautoforum/standards/shared';
 import { useIntl } from 'react-intl';
 import { useLocale } from '../hooks/use-display-mode';
 import messages from '../i18n/shared-scheduler-messages';

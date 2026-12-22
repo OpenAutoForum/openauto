@@ -2,19 +2,19 @@
 
 # Create a brand pack
 
-A brand pack is an ES module whose default export describes one brand: configuration (name, locales, market, theme, notices, policy) plus **providers** that supply data. `@openauto/example-oem` (`packs/example-oem`) is the template; this guide walks through it. To have a coding agent do all of this for you, use [create-a-demo-prompt.md](create-a-demo-prompt.md).
+A brand pack is an ES module whose default export describes one brand: configuration (name, locales, market, theme, notices, policy) plus **providers** that supply data. `@openautoforum/example-oem` (`packs/example-oem`) is the template; this guide walks through it. To have a coding agent do all of this for you, use [create-a-demo-prompt.md](create-a-demo-prompt.md).
 
-A pack is a normal npm package. Its `package.json` needs `"type": "module"` and an `exports` map whose `.` entry points at the built `dist/index.js` (copy `packs/example-oem/package.json` and its build setup). Depend on `@openauto/brand-pack` and `@openauto/cli` (it provides the `openauto` command used below, run with `npx openauto`); add `@openauto/server`, `vitest` and `@openauto/standards` as dev dependencies for the conformance test.
+A pack is a normal npm package. Its `package.json` needs `"type": "module"` and an `exports` map whose `.` entry points at the built `dist/index.js` (copy `packs/example-oem/package.json` and its build setup). Depend on `@openautoforum/brand-pack` and `@openautoforum/cli` (it provides the `openauto` command used below, run with `npx openauto`); add `@openautoforum/server`, `vitest` and `@openautoforum/standards` as dev dependencies for the conformance test.
 
 **Before the packages are on npm**, install them from a local registry. In a checkout of this repository:
 
 ```bash
 pnpm install
 pnpm registry:local    # starts a local npm registry on http://localhost:4873
-pnpm publish:local     # publishes the current @openauto/* packages to it under the `local` tag
+pnpm publish:local     # publishes the current @openautoforum/* packages to it under the `local` tag
 ```
 
-Then, in your pack, create `.npmrc` with the line `@openauto:registry=http://localhost:4873` and use `local` as the version of every `@openauto/*` dependency (for example `"@openauto/brand-pack": "local"`). Run `pnpm publish:local` again whenever you pull new core changes, then reinstall in the pack.
+Then, in your pack, create `.npmrc` with the line `@openautoforum:registry=http://localhost:4873` and use `local` as the version of every `@openautoforum/*` dependency (for example `"@openautoforum/brand-pack": "local"`). Run `pnpm publish:local` again whenever you pull new core changes, then reinstall in the pack.
 
 ## The shape
 
@@ -22,7 +22,7 @@ Then, in your pack, create `.npmrc` with the line `@openauto:registry=http://loc
 
 ```ts
 import { fileURLToPath } from 'node:url';
-import { type BrandPackConfigInput, defineBrandPack, fromData } from '@openauto/brand-pack';
+import { type BrandPackConfigInput, defineBrandPack, fromData } from '@openautoforum/brand-pack';
 
 const config: BrandPackConfigInput = {
 	id: 'kestrel-motors', // lowercase letters, digits and dashes
@@ -62,7 +62,7 @@ export default defineBrandPack({
 | --- | --- |
 | `modules` | Any of `serviceScheduler`, `inventory`, `productComparison`. Each module needs providers: `serviceScheduler` needs `customers`, `dealers`, `service`; `inventory` needs `inventory`, `dealers`; `productComparison` needs `catalog`. Loading fails with a message naming the module and the missing provider. |
 | `ownedVehicles` | Defaults to `true`. Set `false` when the pack has no customer-owned vehicle records: the customer profile stays, but `get_customer_vehicles`, `get_vehicle_details` and the vehicle-list widget are neither registered nor listed by `get_system_capabilities`, and OAuth metadata does not advertise the `vehicles` scope (`scheduling` is advertised only with `serviceScheduler`). Without `serviceScheduler` the profile offers shopping follow-ups instead of scheduling ones. `serviceScheduler` then fails validation, since it books service for an owned vehicle. |
-| `locales`, `defaultLocale` | BCP 47 codes whose language is one the server has UI text for: `en`, `es` or `pt` (exported as `SUPPORTED_LANGUAGES` from `@openauto/brand-pack`). Region variants such as `pt-PT` or `es-ES` are accepted and use the `pt-BR` or `es-MX` messages. Any other language fails `pack validate` and pack loading. Localized strings (`notices`, catalog features) fall back to `defaultLocale`, then to the first available value. |
+| `locales`, `defaultLocale` | BCP 47 codes whose language is one the server has UI text for: `en`, `es` or `pt` (exported as `SUPPORTED_LANGUAGES` from `@openautoforum/brand-pack`). Region variants such as `pt-PT` or `es-ES` are accepted and use the `pt-BR` or `es-MX` messages. Any other language fails `pack validate` and pack loading. Localized strings (`notices`, catalog features) fall back to `defaultLocale`, then to the first available value. |
 | `market` | Country, currency, distance and odometer units (`mi` or `km`), IANA timezone. |
 | `theme` | Colors, optional logo, and `css.light` / `css.dark` variable overrides for widgets. |
 | `notices` | Localized `oauth`, `widget`, `inventory` and `simulatedInventory` disclaimers. |
@@ -70,7 +70,7 @@ export default defineBrandPack({
 | `imageOrigins` | Extra https origins your widgets may load images from. Images served by the pack itself need no entry. |
 | `inventorySnapshot` | Optional `{ asOf, listingHost }`, shown when inventory is a dated snapshot. |
 | `supportedCities` | Cities offered when searching for dealers. |
-| `inventoryHighlights`, `makes`, `homeDeliveryCountry`, `server.icons`, `server.websiteUrl` | Optional; see `BrandPackConfigSchema` in `@openauto/brand-pack`. |
+| `inventoryHighlights`, `makes`, `homeDeliveryCountry`, `server.icons`, `server.websiteUrl` | Optional; see `BrandPackConfigSchema` in `@openautoforum/brand-pack`. |
 
 ## Images: `/pack-assets/`
 
@@ -89,7 +89,7 @@ Add the directory to the `files` array of your `package.json` so it is published
 
 Provider data is not schema-checked when a pack loads or in `pack validate`; only the config is. Follow these conventions so the tools work and the data stays safe to publish:
 
-- Use 5-character `dealerId` values and 17-character VINs. The tool input schemas require these lengths, so other values load fine but fail at the first tool call that uses them. The conformance suite (`@openauto/server/conformance`) calls the scheduling tools with a dealer and VIN from your data, so it surfaces a wrong length there.
+- Use 5-character `dealerId` values and 17-character VINs. The tool input schemas require these lengths, so other values load fine but fail at the first tool call that uses them. The conformance suite (`@openautoforum/server/conformance`) calls the scheduling tools with a dealer and VIN from your data, so it surfaces a wrong length there.
 - Use reserved example domains for email addresses (`@example.com`, `@example.org`) and clearly fictional names. This is a convention, not a validation rule. Never use real customer or dealer data.
 - Keep STAR field names exact (`opCodeID`, `uom`, `serviceOperations`, `appointmentId`).
 
@@ -98,7 +98,7 @@ Provider data is not schema-checked when a pack loads or in `pack validate`; onl
 When data lives elsewhere, implement the provider interfaces yourself. They are all async, so they can call a database or an API:
 
 ```ts
-import { type BrandPackProviders, defineBrandPack } from '@openauto/brand-pack';
+import { type BrandPackProviders, defineBrandPack } from '@openautoforum/brand-pack';
 
 const inventory: NonNullable<BrandPackProviders['inventory']> = {
 	list: async () => fetchStock(), // InventoryVehicle[]
@@ -118,10 +118,10 @@ Prints a check mark when the config parses and every enabled module has its prov
 
 ## Run the conformance suite
 
-`@openauto/server/conformance` drives the real MCP tools against your pack and checks outputs against the published schemas. The whole test file:
+`@openautoforum/server/conformance` drives the real MCP tools against your pack and checks outputs against the published schemas. The whole test file:
 
 ```ts
-import { describeConformance } from '@openauto/server/conformance';
+import { describeConformance } from '@openautoforum/server/conformance';
 import pack from './index.js';
 
 describeConformance('my-pack', pack);

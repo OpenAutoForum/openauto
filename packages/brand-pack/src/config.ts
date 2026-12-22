@@ -1,5 +1,5 @@
-import { InventoryHighlightSchema } from '@openauto/standards/vehicle';
-import { InventoryPresentationSchema } from '@openauto/standards/vehicle/operations';
+import { InventoryHighlightSchema } from '@openautoforum/standards/vehicle';
+import { InventoryPresentationSchema } from '@openautoforum/standards/vehicle/operations';
 import { z } from 'zod';
 import { isSupportedLocale, unsupportedLocaleMessage } from './locales.js';
 

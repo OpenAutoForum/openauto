@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"title": "Open Auto MCP Operations",
-	"description": "MCP tool input/output contracts for all Open Auto tools. Generated from @openauto/standards Zod schemas. Domain types referenced via $ref from openauto-domain.schema.json.",
+	"description": "MCP tool input/output contracts for all Open Auto tools. Generated from @openautoforum/standards Zod schemas. Domain types referenced via $ref from openauto-domain.schema.json.",
 	"$defs": {
 		"GetSystemCapabilitiesInput": {
 			"type": "object",

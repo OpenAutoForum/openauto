@@ -1,4 +1,4 @@
-import type { MetricValue } from '@openauto/standards/shared';
+import type { MetricValue } from '@openautoforum/standards/shared';
 
 /**
  * Booking Wizard Types
@@ -79,7 +79,7 @@ export interface Dealer {
 	timezone?: string;
 }
 
-// Local Service shape (maps from @openauto/standards Operation via the hook layer)
+// Local Service shape (maps from @openautoforum/standards Operation via the hook layer)
 export interface Service {
 	id: string;
 	name: string;

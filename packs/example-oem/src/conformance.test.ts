@@ -1,4 +1,4 @@
-import { describeConformance } from '@openauto/server/conformance';
+import { describeConformance } from '@openautoforum/server/conformance';
 import pack from './index.js';
 
 describeConformance('example-oem', pack);

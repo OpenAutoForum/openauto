@@ -1,4 +1,4 @@
-import type { BrandPack } from '@openauto/brand-pack';
+import type { BrandPack } from '@openautoforum/brand-pack';
 import { testPack } from '../test-support/test-pack.js';
 import { describeConformance } from './index.js';
 

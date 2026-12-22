@@ -1,4 +1,4 @@
-import type { ComparisonVehicle } from '@openauto/standards/comparison';
+import type { ComparisonVehicle } from '@openautoforum/standards/comparison';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MCPAppContext, type MCPAppContextValue } from '../shared/hooks/use-mcp-app.js';

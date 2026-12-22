@@ -1,7 +1,7 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { Service } from '@openauto/brand-pack';
-import type { GetServiceOptionsByMileageOutput } from '@openauto/standards/scheduling/operations';
+import type { Service } from '@openautoforum/brand-pack';
+import type { GetServiceOptionsByMileageOutput } from '@openautoforum/standards/scheduling/operations';
 import {
 	GetBookingOptionsInputSchema,
 	GetBookingOptionsOutputSchema,
@@ -9,7 +9,7 @@ import {
 	GetServiceOptionsByMileageOutputSchema,
 	GetServiceOptionsInputSchema,
 	GetServiceOptionsOutputSchema,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import {
 	canonicalizeSelections,
 	getDealerOptions,

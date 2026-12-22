@@ -1,5 +1,5 @@
 {
-	"name": "@openauto/example-oem",
+	"name": "@openautoforum/example-oem",
 	"version": "0.1.0",
 	"description": "Fictional OEM brand pack (Kestrel Motors) for Open Auto: invented demo data for the default demo",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
@@ -38,12 +38,12 @@
 		}
 	},
 	"dependencies": {
-		"@openauto/brand-pack": "workspace:*"
+		"@openautoforum/brand-pack": "workspace:*"
 	},
 	"devDependencies": {
-		"@openauto/server": "workspace:*",
-		"@openauto/standards": "workspace:*",
-		"@openauto/tsconfig": "workspace:*",
+		"@openautoforum/server": "workspace:*",
+		"@openautoforum/standards": "workspace:*",
+		"@openautoforum/tsconfig": "workspace:*",
 		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2",
 		"vitest": "5.1.2"

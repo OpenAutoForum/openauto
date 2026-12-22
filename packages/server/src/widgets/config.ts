@@ -1,4 +1,4 @@
-import { type BrandPackConfig, type BrowserBrandConfig, toBrowserConfig } from '@openauto/brand-pack';
+import { type BrandPackConfig, type BrowserBrandConfig, toBrowserConfig } from '@openautoforum/brand-pack';
 import { normalizeLocale } from '../lib/locale-config.js';
 import { resolvePackAssetUrl } from '../lib/pack-asset-url.js';
 import { getRuntime } from '../pack/active-pack.js';

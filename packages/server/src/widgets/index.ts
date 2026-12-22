@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { OpenAutoModule } from '@openauto/brand-pack';
+import type { OpenAutoModule } from '@openautoforum/brand-pack';
 import { backendMessage } from '../lib/backend-i18n.js';
 import { resolveLocale } from '../lib/locale-config.js';
 import { needsCustomerAndDealerTools, servesOwnedVehicles } from '../lib/modules.js';

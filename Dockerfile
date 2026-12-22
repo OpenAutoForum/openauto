@@ -8,7 +8,7 @@ WORKDIR /repo
 COPY . .
 RUN pnpm install --frozen-lockfile \
  && pnpm build \
- && pnpm deploy --legacy --filter @openauto/cli --prod /app
+ && pnpm deploy --legacy --filter @openautoforum/cli --prod /app
 
 FROM node:24.23.0-alpine
 ENV NODE_ENV=production PORT=3200

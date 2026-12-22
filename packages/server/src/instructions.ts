@@ -1,4 +1,4 @@
-import type { BrandPackConfig, OpenAutoModule } from '@openauto/brand-pack';
+import type { BrandPackConfig, OpenAutoModule } from '@openautoforum/brand-pack';
 import { buildCapabilities } from './lib/capabilities-data.js';
 import { resolveLocale } from './lib/locale-config.js';
 import {

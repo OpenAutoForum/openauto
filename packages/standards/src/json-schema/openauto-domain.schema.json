@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"title": "Open Auto Domain Types",
-	"description": "Open Auto domain model types from spec §3.1 $defs. Generated from @openauto/standards Zod schemas. Shared types use $ref for deduplication.",
+	"description": "Open Auto domain model types from spec §3.1 $defs. Generated from @openautoforum/standards Zod schemas. Shared types use $ref for deduplication.",
 	"$defs": {
 		"AddressType": {
 			"type": "string",

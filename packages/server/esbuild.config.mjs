@@ -1,4 +1,4 @@
-// esbuild config for @openauto/server: per-file ESM output, dependencies stay external.
+// esbuild config for @openautoforum/server: per-file ESM output, dependencies stay external.
 import { glob } from 'node:fs/promises';
 import * as esbuild from 'esbuild';
 

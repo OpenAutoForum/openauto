@@ -1,8 +1,8 @@
 // Entity shapes that brand-pack providers return. These are provider-native shapes;
-// tool handlers translate them to @openauto/standards types.
+// tool handlers translate them to @openautoforum/standards types.
 
-import type { InventoryStatusType, OdometerUnit } from '@openauto/standards/shared';
-import type { InventoryHighlight, InventoryPriceChange } from '@openauto/standards/vehicle';
+import type { InventoryStatusType, OdometerUnit } from '@openautoforum/standards/shared';
+import type { InventoryHighlight, InventoryPriceChange } from '@openautoforum/standards/vehicle';
 
 export type Address = {
 	street: string;
@@ -169,7 +169,7 @@ export type InventoryVehicle = {
 };
 
 // --- Catalog (comparison) domain ---
-// Provider-native shapes. Do NOT normalize to @openauto/standards types here;
+// Provider-native shapes. Do NOT normalize to @openautoforum/standards types here;
 // tool handlers translate them.
 
 export interface CatalogModel {

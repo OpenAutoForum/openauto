@@ -1,4 +1,4 @@
-import type { Appointment } from '@openauto/standards/scheduling';
+import type { Appointment } from '@openautoforum/standards/scheduling';
 import { requireProvider } from '../pack/active-pack.js';
 import { backendMessage } from './backend-i18n.js';
 import { createAuthChallengeResponse } from './errors.js';

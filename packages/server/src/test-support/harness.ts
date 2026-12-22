@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { BrandPack } from '@openauto/brand-pack';
+import type { BrandPack } from '@openautoforum/brand-pack';
 import { createInMemoryClient, type InMemoryClient } from '../conformance/client.js';
 import type { RuntimeConfig } from '../runtime.js';
 import { testPack } from './test-pack.js';

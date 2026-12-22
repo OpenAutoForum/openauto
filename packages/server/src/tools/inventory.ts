@@ -5,13 +5,13 @@
  * Data source: the active pack's inventory provider, filtered + sorted in-handler.
  * Geo: explicit coordinates/ZIP → authenticated customer ZIP → host location.
  *
- * Input/output schemas imported from @openauto/standards operations.
+ * Input/output schemas imported from @openautoforum/standards operations.
  * Conforms to the current inventory search operation contract.
  */
 
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { BrandPackConfig, Dealer as DealerRecord, InventoryVehicle } from '@openauto/brand-pack';
+import type { BrandPackConfig, Dealer as DealerRecord, InventoryVehicle } from '@openautoforum/brand-pack';
 import type {
 	AppliedFilters,
 	Dealer,
@@ -19,14 +19,14 @@ import type {
 	InventorySearchResult,
 	PriceSummary,
 	SortField,
-} from '@openauto/standards';
-import { BodyStyleTypeSchema } from '@openauto/standards';
+} from '@openautoforum/standards';
+import { BodyStyleTypeSchema } from '@openautoforum/standards';
 import type {
 	AvailableInventoryFilters,
 	InventorySearchInput,
 	InventorySearchOutput,
-} from '@openauto/standards/vehicle/operations';
-import { InventorySearchInputSchema, InventorySearchOutputSchema } from '@openauto/standards/vehicle/operations';
+} from '@openautoforum/standards/vehicle/operations';
+import { InventorySearchInputSchema, InventorySearchOutputSchema } from '@openautoforum/standards/vehicle/operations';
 import { createMCPErrorResponse, ERROR_CODES } from '../lib/errors.js';
 import { inventoryHighlightGuidance, resolveInventoryHighlights } from '../lib/inventory-highlights.js';
 import { resolveInventoryLocation } from '../lib/inventory-location.js';

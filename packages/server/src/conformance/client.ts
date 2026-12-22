@@ -1,6 +1,6 @@
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { BrandPack } from '@openauto/brand-pack';
+import type { BrandPack } from '@openautoforum/brand-pack';
 import { activatePack } from '../pack/active-pack.js';
 import type { RuntimeConfig } from '../runtime.js';
 import { createMcpServer } from '../server.js';

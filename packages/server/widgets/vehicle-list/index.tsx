@@ -1,7 +1,7 @@
 import '../shared/main.css';
 
-import type { CustomerVehicle } from '@openauto/standards/customer';
-import type { ListCustomerVehiclesOutput } from '@openauto/standards/customer/operations';
+import type { CustomerVehicle } from '@openautoforum/standards/customer';
+import type { ListCustomerVehiclesOutput } from '@openautoforum/standards/customer/operations';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useIntl } from 'react-intl';

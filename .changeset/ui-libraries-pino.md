@@ -1,5 +1,5 @@
 ---
-"@openauto/server": patch
+"@openautoforum/server": patch
 ---
 
 Upgrade the widget UI libraries and the logger: `react-intl` 12, `lucide-react` 1.x, `@hookform/resolvers` 7 and `pino` 10 (a runtime dependency).

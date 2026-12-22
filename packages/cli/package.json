@@ -1,5 +1,5 @@
 {
-	"name": "@openauto/cli",
+	"name": "@openautoforum/cli",
 	"version": "0.1.0",
 	"description": "Open Auto command line: start a demo MCP server (optionally behind a public HTTPS tunnel), validate brand packs and smoke-test deployments",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
@@ -41,12 +41,12 @@
 	},
 	"dependencies": {
 		"@hono/node-server": "^2.1.11",
-		"@openauto/brand-pack": "workspace:*",
-		"@openauto/example-oem": "workspace:*",
-		"@openauto/server": "workspace:*"
+		"@openautoforum/brand-pack": "workspace:*",
+		"@openautoforum/example-oem": "workspace:*",
+		"@openautoforum/server": "workspace:*"
 	},
 	"devDependencies": {
-		"@openauto/tsconfig": "workspace:*",
+		"@openautoforum/tsconfig": "workspace:*",
 		"@types/node": "^24.19.4",
 		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2",

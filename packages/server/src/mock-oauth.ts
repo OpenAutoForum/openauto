@@ -13,7 +13,7 @@
  */
 
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
-import { resolveLocalized } from '@openauto/brand-pack';
+import { resolveLocalized } from '@openautoforum/brand-pack';
 import type { Context, Hono } from 'hono';
 import { z } from 'zod';
 import { type BackendMessageKey, backendMessage } from './lib/backend-i18n.js';

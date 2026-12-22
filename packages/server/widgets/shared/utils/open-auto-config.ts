@@ -1,4 +1,4 @@
-import type { BrowserBrandConfig, Localized } from '@openauto/brand-pack';
+import type { BrowserBrandConfig, Localized } from '@openautoforum/brand-pack';
 
 /** Shape of `window.__OPEN_AUTO_CONFIG__`, injected by the server from the pack's browser allowlist. */
 export interface OpenAutoWindowConfig {

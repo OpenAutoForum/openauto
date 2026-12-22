@@ -1,6 +1,6 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import { GetSystemCapabilitiesOutputSchema } from '@openauto/standards/capabilities/operations';
+import { GetSystemCapabilitiesOutputSchema } from '@openautoforum/standards/capabilities/operations';
 import { z } from 'zod';
 import { backendMessage } from '../lib/backend-i18n.js';
 import { buildCapabilities } from '../lib/capabilities-data.js';

@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { type BrandPackConfigInput, defineBrandPack, fromData } from '@openauto/brand-pack';
+import { type BrandPackConfigInput, defineBrandPack, fromData } from '@openautoforum/brand-pack';
 import { BRAND_DOMAIN, BRAND_ID, BRAND_NAME, MAKE } from './brand.js';
 import { catalogFeatures, catalogModels, catalogVersions } from './data/catalog.js';
 import { customers } from './data/customers.js';

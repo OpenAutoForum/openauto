@@ -1,4 +1,4 @@
-import type { Customer } from '@openauto/brand-pack';
+import type { Customer } from '@openautoforum/brand-pack';
 
 export const customers: Customer[] = [
 	{

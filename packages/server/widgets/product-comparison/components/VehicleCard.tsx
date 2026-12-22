@@ -1,4 +1,4 @@
-import type { ComparisonCategory } from '@openauto/standards/comparison';
+import type { ComparisonCategory } from '@openautoforum/standards/comparison';
 import { cn, useMCPApp } from '../../shared';
 import { Badge, Button } from '../../shared/components/ui';
 import { formatComparisonPrice, getComparisonCurrency, useComparisonCopy } from '../copy.js';

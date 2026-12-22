@@ -1,6 +1,6 @@
 import '../shared/main.css';
 
-import type { Dealer, SearchDealersResponse } from '@openauto/standards/dealer';
+import type { Dealer, SearchDealersResponse } from '@openautoforum/standards/dealer';
 import { Globe, MapPin, Phone } from 'lucide-react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';

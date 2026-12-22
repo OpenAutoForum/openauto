@@ -37,7 +37,7 @@ export const STEP_CONFIG: Record<WizardStepId, WizardStep> = {
 };
 
 /**
- * Vehicle shape sourced from @openauto/mock-data brand exports. Mirrored
+ * Vehicle shape sourced from @openautoforum/mock-data brand exports. Mirrored
  * locally so the widget bundle does not import from the server package.
  */
 export interface Vehicle {
@@ -130,9 +130,9 @@ export interface TransportOption {
 }
 
 /** Canonical server appointment contract; imports are erased from the widget bundle. */
-export type { Appointment } from '@openauto/standards/scheduling';
+export type { Appointment } from '@openautoforum/standards/scheduling';
 
-import type { Appointment } from '@openauto/standards/scheduling';
+import type { Appointment } from '@openautoforum/standards/scheduling';
 
 /**
  * Tracks which fields have been edited and their new values.

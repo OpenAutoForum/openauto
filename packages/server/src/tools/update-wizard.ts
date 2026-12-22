@@ -6,7 +6,7 @@ import {
 	StartUpdateWizardOutputSchema,
 	UpdateAppointmentInputSchema,
 	UpdateAppointmentOutputSchema,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import {
 	canonicalizeSelections,
 	getDealerTimezone,

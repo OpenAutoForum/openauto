@@ -33,7 +33,7 @@ function repositoryOf(path, homepage) {
 const rows = [];
 for (const [license, packages] of Object.entries(JSON.parse(raw))) {
 	for (const pkg of packages) {
-		if (pkg.name.startsWith('@openauto/')) continue;
+		if (pkg.name.startsWith('@openautoforum/')) continue;
 		pkg.versions.forEach((version, index) => {
 			rows.push({
 				name: pkg.name,

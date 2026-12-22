@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { Dealer as PackDealer, VehicleWithEngine } from '@openauto/brand-pack';
-import type { CustomerVehicle } from '@openauto/standards/customer';
-import type { Dealer } from '@openauto/standards/dealer';
+import type { Dealer as PackDealer, VehicleWithEngine } from '@openautoforum/brand-pack';
+import type { CustomerVehicle } from '@openautoforum/standards/customer';
+import type { Dealer } from '@openautoforum/standards/dealer';
 import {
 	CancelAppointmentInputSchema,
 	CancelAppointmentOutputSchema,
 	StartCancellationInputSchema,
 	type StartCancellationOutput,
 	StartCancellationOutputSchema,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import { getDealerTimezone, getTenantDealer } from '../data/scheduling-policy.js';
 import { isFutureAppointment } from '../data/time-slot-generator.js';
 import { backendMessage } from '../lib/backend-i18n.js';

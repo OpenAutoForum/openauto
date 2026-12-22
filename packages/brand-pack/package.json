@@ -1,5 +1,5 @@
 {
-	"name": "@openauto/brand-pack",
+	"name": "@openautoforum/brand-pack",
 	"version": "0.1.0",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {
@@ -44,13 +44,13 @@
 		}
 	},
 	"dependencies": {
-		"@openauto/standards": "workspace:*"
+		"@openautoforum/standards": "workspace:*"
 	},
 	"peerDependencies": {
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
-		"@openauto/tsconfig": "workspace:*",
+		"@openautoforum/tsconfig": "workspace:*",
 		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2",
 		"vitest": "5.1.2",
