@@ -185,3 +185,28 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PLAN: ${{ needs.release.outputs.plan }}
         run: node scripts/github-release.mjs
+
+  beta-comment:
+    if: >-
+      !cancelled() && github.event_name == 'workflow_run' &&
+      needs.release.result == 'success' && needs.smoke.result == 'success'
+    needs: [release, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    concurrency:
+      group: version-pr-beta-comment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update the tested beta install instructions on the current PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ github.event.workflow_run.head_sha }}
+          PLAN: ${{ needs.release.outputs.plan }}
+        run: node scripts/beta-comment.mjs
