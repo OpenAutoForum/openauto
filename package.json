@@ -24,6 +24,7 @@
 		"scan": "node scripts/scan-content.mjs --dir packages packs e2e",
 		"clean": "turbo run clean && rm -rf node_modules",
 		"changeset": "changeset",
+		"hotfix": "node scripts/hotfix.mjs",
 		"notices": "node scripts/generate-notices.mjs",
 		"registry:local": "bash scripts/registry-local.sh",
 		"publish:local": "bash scripts/publish-local.sh",
