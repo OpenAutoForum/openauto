@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@openautoforum/cli"><img src="https://img.shields.io/npm/v/@openautoforum/cli?color=FFCC00&amp;labelColor=000000" alt="Latest CLI version on npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-FFCC00?labelColor=000000" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D24-FFCC00?labelColor=000000" alt="Node.js 24 or newer">
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-FFCC00?labelColor=000000" alt="MCP server"></a>
@@ -57,6 +58,18 @@ flowchart LR
 ```
 
 One pack is active per process. The server never trusts the browser: widgets receive only an allowlisted, browser-safe slice of the pack configuration.
+
+## npm packages
+
+The [latest Open Auto MCP release](https://github.com/OpenAutoForum/openauto/releases/latest) lists the exact package versions tested together.
+
+| Package | Use it to |
+| --- | --- |
+| [`@openautoforum/cli`](https://www.npmjs.com/package/@openautoforum/cli) | Start the server, validate packs and test a deployment. |
+| [`@openautoforum/server`](https://www.npmjs.com/package/@openautoforum/server) | Embed the MCP server in your own application. |
+| [`@openautoforum/brand-pack`](https://www.npmjs.com/package/@openautoforum/brand-pack) | Define a brand pack and its data providers. |
+| [`@openautoforum/standards`](https://www.npmjs.com/package/@openautoforum/standards) | Work with shared automotive schemas and types. |
+| [`@openautoforum/example-oem`](https://www.npmjs.com/package/@openautoforum/example-oem) | Try the fictional Kestrel Motors demo pack. |
 
 ## Create your own pack
 
