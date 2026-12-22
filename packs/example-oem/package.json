@@ -1,6 +1,6 @@
 {
 	"name": "@openautoforum/example-oem",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Fictional OEM brand pack (Kestrel Motors) for Open Auto: invented demo data for the default demo",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {

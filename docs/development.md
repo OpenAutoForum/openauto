@@ -6,7 +6,7 @@ How to build, run, test and self-host Open Auto from a checkout of this reposito
 
 ## Run from a checkout
 
-Requires Node.js 24 or newer and git. The packages are not on npm yet, so run it from a checkout:
+Requires Node.js 24 or newer and git. To run from a checkout:
 
 ```bash
 git clone https://github.com/OpenAutoForum/openauto.git

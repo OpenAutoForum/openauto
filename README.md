@@ -17,7 +17,7 @@ This repository is its open-source reference implementation: an MCP server that 
 
 ## Quick start
 
-> **Note:** The packages are not on npm yet. Until they are, run Open Auto from a checkout: see [Run from a checkout](docs/development.md#run-from-a-checkout).
+Prefer to build locally? See [Run from a checkout](docs/development.md#run-from-a-checkout).
 
 Requires Node.js 24 or newer.
 

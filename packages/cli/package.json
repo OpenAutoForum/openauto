@@ -1,6 +1,6 @@
 {
 	"name": "@openautoforum/cli",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Open Auto command line: start a demo MCP server (optionally behind a public HTTPS tunnel), validate brand packs and smoke-test deployments",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {

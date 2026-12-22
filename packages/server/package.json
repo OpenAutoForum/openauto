@@ -1,6 +1,6 @@
 {
 	"name": "@openautoforum/server",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Open Auto MCP server core: active brand pack runtime, tools and widgets for agentic retail automotive experiences",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {
