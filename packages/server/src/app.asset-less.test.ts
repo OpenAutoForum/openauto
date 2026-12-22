@@ -1,4 +1,4 @@
-import type { BrandPack, InventoryVehicle } from '@openauto/brand-pack';
+import type { BrandPack, InventoryVehicle } from '@openautoforum/brand-pack';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
 import { resetActivePack } from './pack/active-pack.js';

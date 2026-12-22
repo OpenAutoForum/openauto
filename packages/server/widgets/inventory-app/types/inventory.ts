@@ -1,16 +1,16 @@
 /**
  * Widget-side types matching the server's inventory tool contracts.
  *
- * These mirror the shapes from @openauto/standards operations.ts and types.ts.
+ * These mirror the shapes from @openautoforum/standards operations.ts and types.ts.
  * We define them here rather than importing Zod schemas into the Vite bundle.
  */
 
-import type { InventoryHighlight } from '@openauto/standards/vehicle';
+import type { InventoryHighlight } from '@openautoforum/standards/vehicle';
 import type {
 	AvailableInventoryFilters as InventoryFilters,
 	InventoryPagination,
 	InventoryPresentation,
-} from '@openauto/standards/vehicle/operations';
+} from '@openautoforum/standards/vehicle/operations';
 
 // ── Server output shapes (read-only, match operations.ts) ────────────
 

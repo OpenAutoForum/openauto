@@ -12,7 +12,7 @@
  * interpolates config.name directly, since those carry no posture content.
  */
 
-import type { BrandPackConfig } from '@openauto/brand-pack';
+import type { BrandPackConfig } from '@openautoforum/brand-pack';
 import { getEnabledModules, type OpenAutoModule } from './modules.js';
 
 function getInventorySnapshotConstraint(config: BrandPackConfig): Record<string, unknown> {

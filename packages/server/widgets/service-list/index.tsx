@@ -1,10 +1,10 @@
 import '../shared/main.css';
 
-import type { Operation } from '@openauto/standards/scheduling';
+import type { Operation } from '@openautoforum/standards/scheduling';
 import type {
 	GetServiceOptionsByMileageOutput,
 	GetServiceOptionsOutput,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useIntl } from 'react-intl';

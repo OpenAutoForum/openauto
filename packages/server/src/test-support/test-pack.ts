@@ -9,7 +9,7 @@ import {
 	fromData,
 	type InventoryVehicle,
 	type VehicleWithEngine,
-} from '@openauto/brand-pack';
+} from '@openautoforum/brand-pack';
 
 // All data below is invented demo data for tests: fictional names, places and example.com contacts.
 

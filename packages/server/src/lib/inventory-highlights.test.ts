@@ -1,4 +1,4 @@
-import type { InventoryHighlight } from '@openauto/standards/vehicle';
+import type { InventoryHighlight } from '@openautoforum/standards/vehicle';
 import { describe, expect, it } from 'vitest';
 import {
 	InventoryHighlightPolicySchema,

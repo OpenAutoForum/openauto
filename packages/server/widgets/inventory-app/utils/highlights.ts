@@ -1,5 +1,5 @@
-import type { InventoryHighlight } from '@openauto/standards/vehicle';
-import type { InventoryPresentation } from '@openauto/standards/vehicle/operations';
+import type { InventoryHighlight } from '@openautoforum/standards/vehicle';
+import type { InventoryPresentation } from '@openautoforum/standards/vehicle/operations';
 import { type FormatterOptions, formatCurrencyPrecise } from './formatters.js';
 import { isRecord } from './helpers.js';
 

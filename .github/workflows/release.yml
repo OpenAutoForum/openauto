@@ -1,20 +1,7 @@
-# Release flow (changesets).
-#
-# The release job is self-sufficient: it installs, builds, tests and content-scans before publishing,
-# so it does not depend on CI finishing first.
-#
-# SAFETY: this workflow never publishes by accident. The job is gated by the repository variable
-# RELEASE_ENABLED, which maintainers set to 'true' deliberately at release time (T19). Until then,
-# pushes to main and manual dispatches skip the job entirely.
-#
-# When enabled, changesets/action opens a "Version Packages" PR; merging it publishes to npm with provenance
-# (publishConfig.provenance in each package, NPM_CONFIG_PROVENANCE below, and the id-token permission).
-# Third-party actions are pinned by commit SHA; the comment names the tag.
+# Enable only after configuring npm trusted publishing for every public package.
 name: Release
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -23,12 +10,12 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
   id-token: write
 
 jobs:
   release:
-    if: vars.RELEASE_ENABLED == 'true'
+    if: vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    environment: npm-production
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,10 +24,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
+      - name: Verify third-party notices
+        run: pnpm notices && git diff --exit-code -- THIRD_PARTY_NOTICES.md
       - run: pnpm build
       - run: pnpm test
+      - run: pnpm audit --prod --audit-level high
       - name: Content scan (source and built dist)
         env:
           CONTENT_DENYLIST: ${{ secrets.CONTENT_DENYLIST }}
@@ -53,13 +42,15 @@ jobs:
           test -n "$dists"
           # shellcheck disable=SC2086
           node scripts/scan-content.mjs --dir packages packs scripts $dists
+      - name: Require a reviewed version bump before publishing
+        run: |
+          if find .changeset -name '*.md' ! -name README.md | grep -q .; then
+            echo "::error::Run pnpm changeset version and merge the version PR first."
+            exit 1
+          fi
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           publish-script: pnpm changeset publish
-          version-script: pnpm changeset version
-          commit-message: 'chore(repo): version packages'
-          pr-title: 'chore(repo): version packages'
           github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true

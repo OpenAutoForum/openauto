@@ -4,25 +4,25 @@
  * Returns full detail for a single vehicle listing by vehicleKey.
  * Data source: the active pack's inventory provider, looked up by key.
  *
- * Input/output schemas imported from @openauto/standards operations.
+ * Input/output schemas imported from @openautoforum/standards operations.
  * Conforms to the current inventory listing operation contract.
  */
 
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { Dealer as DealerRecord } from '@openauto/brand-pack';
+import type { Dealer as DealerRecord } from '@openautoforum/brand-pack';
 import type {
 	Dealer,
 	VehicleIdentifier,
 	VehicleOption,
 	VehiclePriceSummary,
 	VehicleSpecification,
-} from '@openauto/standards';
-import type { InventoryGetListingInput, InventoryGetListingOutput } from '@openauto/standards/vehicle/operations';
+} from '@openautoforum/standards';
+import type { InventoryGetListingInput, InventoryGetListingOutput } from '@openautoforum/standards/vehicle/operations';
 import {
 	InventoryGetListingInputSchema,
 	InventoryGetListingOutputSchema,
-} from '@openauto/standards/vehicle/operations';
+} from '@openautoforum/standards/vehicle/operations';
 import { createMCPErrorResponse, ERROR_CODES } from '../lib/errors.js';
 import { inventoryHighlightGuidance, resolveInventoryHighlights } from '../lib/inventory-highlights.js';
 import { createLogger } from '../lib/logger.js';

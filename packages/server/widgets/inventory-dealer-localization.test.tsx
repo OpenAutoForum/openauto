@@ -1,4 +1,4 @@
-import type { SearchDealersResponse } from '@openauto/standards/dealer';
+import type { SearchDealersResponse } from '@openautoforum/standards/dealer';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import InventoryApp from './inventory-app/app/InventoryApp.js';

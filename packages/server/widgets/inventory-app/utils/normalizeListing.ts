@@ -1,7 +1,7 @@
 /**
  * Listing-result normalization for the detail panel.
  *
- * Maps the InventoryGetListingOutput (camelCase, from @openauto/standards)
+ * Maps the InventoryGetListingOutput (camelCase, from @openautoforum/standards)
  * into the flat InventoryListingDetail the view layer renders.
  */
 

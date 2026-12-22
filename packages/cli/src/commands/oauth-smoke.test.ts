@@ -10,7 +10,7 @@ beforeAll(async () => {
 	await new Promise<void>((resolve) => probe.listen(0, resolve));
 	const { port } = probe.address() as { port: number };
 	await new Promise<void>((resolve) => probe.close(() => resolve()));
-	running = await start({ pack: '@openauto/example-oem', port, tunnel: false }, { log: () => {} });
+	running = await start({ pack: '@openautoforum/example-oem', port, tunnel: false }, { log: () => {} });
 });
 afterAll(() => running?.close());
 afterEach(() => vi.restoreAllMocks());

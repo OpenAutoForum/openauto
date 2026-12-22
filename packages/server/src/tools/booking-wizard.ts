@@ -6,7 +6,7 @@ import {
 	BookAppointmentOutputSchema,
 	StartBookingInputSchema,
 	StartBookingOutputSchema,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import {
 	canonicalizeSelections,
 	getDealerTimezone,

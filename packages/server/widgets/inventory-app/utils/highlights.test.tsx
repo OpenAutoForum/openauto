@@ -1,5 +1,5 @@
-import type { InventoryHighlight } from '@openauto/standards/vehicle';
-import type { InventoryPresentation } from '@openauto/standards/vehicle/operations';
+import type { InventoryHighlight } from '@openautoforum/standards/vehicle';
+import type { InventoryPresentation } from '@openautoforum/standards/vehicle/operations';
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createIntl, RawIntlProvider } from 'react-intl';

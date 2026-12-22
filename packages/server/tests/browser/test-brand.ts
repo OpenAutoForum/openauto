@@ -1,4 +1,4 @@
-import { toBrowserConfig } from '@openauto/brand-pack';
+import { toBrowserConfig } from '@openautoforum/brand-pack';
 import { testPack } from '../../src/test-support/test-pack.js';
 
 /** Fictional BRL market used by the scheduler fixtures; prices are BRL, not converted USD. */

@@ -1,5 +1,5 @@
 /**
- * @openauto/standards — Open Auto Domain Model
+ * @openautoforum/standards — Open Auto Domain Model
  *
  * Published Language for the Open Auto ecosystem. Implements MCP Gateway
  * Design Spec v0.5.0 §3.1 $defs, organized by DDD bounded context.

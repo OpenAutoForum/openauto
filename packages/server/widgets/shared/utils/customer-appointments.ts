@@ -1,5 +1,5 @@
 import type { App } from '@modelcontextprotocol/ext-apps';
-import type { Appointment } from '@openauto/standards/scheduling';
+import type { Appointment } from '@openautoforum/standards/scheduling';
 import { getMarket, isAppointmentFuture } from './formatters.js';
 
 interface AppointmentDealer {

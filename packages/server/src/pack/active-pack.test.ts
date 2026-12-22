@@ -1,4 +1,4 @@
-import { BrandPackError } from '@openauto/brand-pack';
+import { BrandPackError } from '@openautoforum/brand-pack';
 import { afterEach, describe, expect, it } from 'vitest';
 import { testPack } from '../test-support/test-pack.js';
 import {

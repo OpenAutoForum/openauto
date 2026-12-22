@@ -1,9 +1,9 @@
 /** Pure locale types and formatting shared by the server and browser widgets. */
-import { localeLanguage, type SupportedLanguage } from '@openauto/brand-pack/locales';
+import { localeLanguage, type SupportedLanguage } from '@openautoforum/brand-pack/locales';
 
 export type SupportedLocale = 'en-US' | 'es-MX' | 'pt-BR';
 
-/** One message/formatter locale per language in @openauto/brand-pack's SUPPORTED_LANGUAGES. */
+/** One message/formatter locale per language in @openautoforum/brand-pack's SUPPORTED_LANGUAGES. */
 const LOCALE_BY_LANGUAGE: Record<SupportedLanguage, SupportedLocale> = { en: 'en-US', es: 'es-MX', pt: 'pt-BR' };
 
 export interface MarketConfig {

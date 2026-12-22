@@ -1,6 +1,6 @@
 {
-	"name": "@openauto/server",
-	"version": "0.1.0",
+	"name": "@openautoforum/server",
+	"version": "0.2.0",
 	"description": "Open Auto MCP server core: active brand pack runtime, tools and widgets for agentic retail automotive experiences",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {
@@ -18,10 +18,12 @@
 	"files": [
 		"LICENSE",
 		"NOTICE",
+		"THIRD_PARTY_NOTICES.md",
 		"README.md",
 		"dist"
 	],
 	"scripts": {
+		"prepack": "node ../../scripts/pack-notices.mjs",
 		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json && node scripts/build-widgets.mjs",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p widgets/tsconfig.json",
 		"clean": "rm -rf dist",
@@ -46,8 +48,8 @@
 		"@modelcontextprotocol/ext-apps": "^2.0.4",
 		"@modelcontextprotocol/hono": "^2.0.2",
 		"@modelcontextprotocol/server": "^2.4.0",
-		"@openauto/brand-pack": "workspace:*",
-		"@openauto/standards": "workspace:*",
+		"@openautoforum/brand-pack": "workspace:*",
+		"@openautoforum/standards": "workspace:*",
 		"hono": "^4.13.23",
 		"pino": "^10.4.0",
 		"pino-pretty": "^13.0.0",

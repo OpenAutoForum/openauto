@@ -37,7 +37,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM
 
 published() { # <name>
-	curl -fsS -o /dev/null "${REGISTRY}/@openauto%2f${1}/${VERSION}" 2>/dev/null
+	curl -fsS -o /dev/null "${REGISTRY}/@openautoforum%2f${1}/${VERSION}" 2>/dev/null
 }
 
 all_published=1
@@ -63,9 +63,9 @@ else
 fi
 
 for p in "${OA_PACKAGES[@]}"; do
-	npm dist-tag add "@openauto/$(basename "$p")@${VERSION}" local --registry "$REGISTRY" >/dev/null
+	npm dist-tag add "@openautoforum/$(basename "$p")@${VERSION}" local --registry "$REGISTRY" >/dev/null
 done
 
 AFTER="$(git status --porcelain)"
 [ "$BEFORE" = "$AFTER" ] || die "working tree changed during publish (before/after git status differ)"
-echo "Published @openauto/*@local -> ${VERSION}"
+echo "Published @openautoforum/*@local -> ${VERSION}"

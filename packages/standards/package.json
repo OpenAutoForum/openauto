@@ -1,6 +1,6 @@
 {
-	"name": "@openauto/standards",
-	"version": "0.1.0",
+	"name": "@openautoforum/standards",
+	"version": "0.2.0",
 	"homepage": "https://github.com/OpenAutoForum/openauto#readme",
 	"bugs": {
 		"url": "https://github.com/OpenAutoForum/openauto/issues"
@@ -17,11 +17,13 @@
 	"files": [
 		"LICENSE",
 		"NOTICE",
+		"THIRD_PARTY_NOTICES.md",
 		"README.md",
 		"dist",
 		"src/json-schema/*.schema.json"
 	],
 	"scripts": {
+		"prepack": "node ../../scripts/pack-notices.mjs",
 		"build": "node esbuild.config.mjs && tsc -p tsconfig.build.json",
 		"typecheck": "tsc --noEmit",
 		"generate:json-schema": "npx tsx src/json-schema/generate.ts && npx biome format --fix src/json-schema/openauto-domain.schema.json src/json-schema/openauto-operations.schema.json",

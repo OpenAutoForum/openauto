@@ -14,7 +14,7 @@ beforeAll(async () => {
 	);
 	await writeFile(
 		join(dir, 'french-pack.mjs'),
-		`import pack from '${import.meta.resolve('@openauto/example-oem')}';\nexport default { ...pack, config: { ...pack.config, defaultLocale: 'fr-FR', locales: ['fr-FR'] } };\n`,
+		`import pack from '${import.meta.resolve('@openautoforum/example-oem')}';\nexport default { ...pack, config: { ...pack.config, defaultLocale: 'fr-FR', locales: ['fr-FR'] } };\n`,
 	);
 	// An import-only package (no `require` condition) installed in the user's project.
 	const pkgDir = join(dir, 'node_modules', '@demo', 'import-only-pack');
@@ -43,7 +43,7 @@ describe('validatePack', () => {
 	});
 
 	it('accepts the example pack', async () => {
-		expect(await validatePack('@openauto/example-oem')).toEqual({ ok: true, errors: [] });
+		expect(await validatePack('@openautoforum/example-oem')).toEqual({ ok: true, errors: [] });
 	});
 
 	it('reports a pack that cannot be found', async () => {

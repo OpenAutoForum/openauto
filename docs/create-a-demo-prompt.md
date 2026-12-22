@@ -28,13 +28,13 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
 ## Rules
 
 - The installed packages are the source of truth. Read them before writing code:
-  - `node_modules/@openauto/brand-pack`: `README.md`, then the type declarations in `dist/` for
+  - `node_modules/@openautoforum/brand-pack`: `README.md`, then the type declarations in `dist/` for
     `BrandPackConfigInput`, `BrandPackConfigSchema`, `PackData`, `fromData` and the provider interfaces.
-  - `node_modules/@openauto/server/README.md` for the conformance suite (`@openauto/server/conformance`).
-  - `node_modules/@openauto/cli/README.md` and `npx openauto --help` for the commands.
+  - `node_modules/@openautoforum/server/README.md` for the conformance suite (`@openautoforum/server/conformance`).
+  - `node_modules/@openautoforum/cli/README.md` and `npx openauto --help` for the commands.
   - The guide https://github.com/OpenAutoForum/openauto/blob/main/docs/create-a-pack.md, if you can reach it.
-  - A complete working pack to copy from: install `@openauto/example-oem` as a dev dependency and read
-    `node_modules/@openauto/example-oem/dist` (config, data files, `assets/`).
+  - A complete working pack to copy from: install `@openautoforum/example-oem` as a dev dependency and read
+    `node_modules/@openautoforum/example-oem/dist` (config, data files, `assets/`).
   Never guess a field name: if the types do not have it, it does not exist.
 - People and their records are always invented: customer and advisor names, emails on reserved domains
   (`@example.com`, `@example.org`), phone numbers in a fictional range (555-01xx in the US), addresses, VINs.
@@ -50,13 +50,13 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
    - `package.json`: `"type": "module"`, `"engines": { "node": ">=24.0.0" }`, an `exports` map whose `.` entry
      points at `./dist/index.js` (types `./dist/index.d.ts`), `"files": ["dist", "assets"]`, scripts `build`
      (`tsc -p tsconfig.build.json`), `typecheck` (`tsc --noEmit`) and `test` (`vitest run`).
-   - Dependencies: `@openauto/brand-pack`, `@openauto/cli` (it runs the server, so it must be a runtime
-     dependency) and `zod` (a peer dependency of brand-pack). Dev dependencies: `@openauto/server`,
-     `@openauto/standards`, `@openauto/example-oem`, `typescript`, `@types/node` (major 24) and `vitest` at the
-     version range `@openauto/server` declares in its `peerDependencies` (check with `npm view` or its
+   - Dependencies: `@openautoforum/brand-pack`, `@openautoforum/cli` (it runs the server, so it must be a runtime
+     dependency) and `zod` (a peer dependency of brand-pack). Dev dependencies: `@openautoforum/server`,
+     `@openautoforum/standards`, `@openautoforum/example-oem`, `typescript`, `@types/node` (major 24) and `vitest` at the
+     version range `@openautoforum/server` declares in its `peerDependencies` (check with `npm view` or its
      `package.json`).
-   - If Registry is a URL: create `.npmrc` with the single line `@openauto:registry=<that URL>` and depend on
-     the `local` dist-tag (`"@openauto/brand-pack": "local"`, the same for the others). Otherwise use the latest
+   - If Registry is a URL: create `.npmrc` with the single line `@openautoforum:registry=<that URL>` and depend on
+     the `local` dist-tag (`"@openautoforum/brand-pack": "local"`, the same for the others). Otherwise use the latest
      published versions.
    - `tsconfig.json`: `target` ES2022, `module` and `moduleResolution` Node16, `strict`, `declaration`,
      `skipLibCheck`, `noEmitOnError`, `rootDir` `src`, `outDir` `dist`. `tsconfig.build.json` extends it and excludes
@@ -94,7 +94,7 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
 5. Validate with `npx openauto pack validate ./dist/index.js`. Fix the config until it prints a check mark.
 6. Run the conformance suite. Create `src/conformance.test.ts`:
    ```ts
-   import { describeConformance } from '@openauto/server/conformance';
+   import { describeConformance } from '@openautoforum/server/conformance';
    import pack from './index.js';
 
    describeConformance('<pack id>', pack);
@@ -110,7 +110,7 @@ widgets) into a demo for one brand. Work in the current directory, which is empt
    build container cannot reach it portably). Write a `Dockerfile` with a build stage (`node:24-alpine`,
    install, build, then `npm prune --omit=dev`) and a runtime stage that copies `package.json`, `node_modules`,
    `dist` and `assets`, runs as `USER node`, sets `EXPOSE 3200`, and starts with
-   `CMD ["node", "node_modules/@openauto/cli/dist/bin.js", "start", "--pack", "./dist/index.js", "--host", "0.0.0.0"]`.
+   `CMD ["node", "node_modules/@openautoforum/cli/dist/bin.js", "start", "--pack", "./dist/index.js", "--host", "0.0.0.0"]`.
    Build it, run it with `-p 3200:3200 -e JWT_SECRET=<random>`, and run both smoke tests again.
 9. Add scripts `start` (`openauto start --pack ./dist/index.js`) and `dev` (build, then start; rebuild on
    change if you can do it simply) so `npm start -- --tunnel` works. Write `README.md`: what the demo is,

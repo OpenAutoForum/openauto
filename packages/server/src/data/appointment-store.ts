@@ -1,6 +1,6 @@
-import type { SchedulingStore } from '@openauto/brand-pack';
-import type { Appointment, AppointmentUpdates } from '@openauto/standards/scheduling';
-import type { BookAppointmentInput } from '@openauto/standards/scheduling/operations';
+import type { SchedulingStore } from '@openautoforum/brand-pack';
+import type { Appointment, AppointmentUpdates } from '@openautoforum/standards/scheduling';
+import type { BookAppointmentInput } from '@openautoforum/standards/scheduling/operations';
 
 /** Default scheduling store used when a pack does not supply its own. State is per instance. */
 export function createInMemorySchedulingStore(): SchedulingStore {

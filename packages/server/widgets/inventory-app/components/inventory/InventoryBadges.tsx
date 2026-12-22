@@ -1,4 +1,4 @@
-import type { InventoryHighlight } from '@openauto/standards/vehicle';
+import type { InventoryHighlight } from '@openautoforum/standards/vehicle';
 import { Gauge, Tag, ThumbsUp } from 'lucide-react';
 import { useIntl } from 'react-intl';
 import { Badge } from '../../../shared/components/ui/Badge.js';

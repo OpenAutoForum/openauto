@@ -1,4 +1,4 @@
-import { type OpenAutoModule, OpenAutoModuleSchema } from '@openauto/brand-pack';
+import { type OpenAutoModule, OpenAutoModuleSchema } from '@openautoforum/brand-pack';
 import { getRuntime } from '../pack/active-pack.js';
 
 export { type OpenAutoModule, OpenAutoModuleSchema };

@@ -4,13 +4,13 @@
  * Discovery and comparison tools for the vehicle comparison domain.
  *
  * Data source: the active pack's catalog provider (provider-native Catalog* types).
- * Translation: inline toXxx() mappers convert Catalog types to @openauto/standards types.
+ * Translation: inline toXxx() mappers convert Catalog types to @openautoforum/standards types.
  * Conforms to the current comparison operation contracts.
  */
 
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { CatalogFeatures, CatalogModel, CatalogVersion } from '@openauto/brand-pack';
+import type { CatalogFeatures, CatalogModel, CatalogVersion } from '@openautoforum/brand-pack';
 import type {
 	BodyStyleType,
 	ComparisonCategory,
@@ -20,13 +20,13 @@ import type {
 	MakeType,
 	ProductModel,
 	ProductTrim,
-} from '@openauto/standards/comparison';
-import { BodyStyleTypeSchema } from '@openauto/standards/comparison';
+} from '@openautoforum/standards/comparison';
+import { BodyStyleTypeSchema } from '@openautoforum/standards/comparison';
 import type {
 	CompareProductsInput,
 	GetProductTrimsInput,
 	SearchProductsInput,
-} from '@openauto/standards/comparison/operations';
+} from '@openautoforum/standards/comparison/operations';
 import {
 	CompareProductsInputSchema,
 	CompareProductsOutputSchema,
@@ -34,7 +34,7 @@ import {
 	GetProductTrimsOutputSchema,
 	SearchProductsInputSchema,
 	SearchProductsOutputSchema,
-} from '@openauto/standards/comparison/operations';
+} from '@openautoforum/standards/comparison/operations';
 import { createMCPErrorResponse, ERROR_CODES } from '../lib/errors.js';
 import { createLogger } from '../lib/logger.js';
 import { resolvePackAssetUrl } from '../lib/pack-asset-url.js';

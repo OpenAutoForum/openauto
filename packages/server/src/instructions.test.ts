@@ -1,4 +1,4 @@
-import type { OpenAutoModule } from '@openauto/brand-pack';
+import type { OpenAutoModule } from '@openautoforum/brand-pack';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildInstructions } from './instructions.js';
 import { CATALOG_PHOTO_INSTRUCTION } from './lib/posture.js';

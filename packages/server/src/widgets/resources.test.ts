@@ -1,5 +1,5 @@
-import type { BrandPack } from '@openauto/brand-pack';
-import { toBrowserConfig } from '@openauto/brand-pack';
+import type { BrandPack } from '@openautoforum/brand-pack';
+import { toBrowserConfig } from '@openautoforum/brand-pack';
 import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

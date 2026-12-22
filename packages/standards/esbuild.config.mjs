@@ -1,4 +1,4 @@
-// esbuild config for @openauto/standards.
+// esbuild config for @openautoforum/standards.
 //
 // Each subdirectory's index.ts re-exports its sibling contracts.ts / types.ts files,
 // so those must be compiled as separate output files — not just the index entry points.

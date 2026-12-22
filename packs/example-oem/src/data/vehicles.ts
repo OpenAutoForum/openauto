@@ -1,4 +1,4 @@
-import type { VehicleWithEngine } from '@openauto/brand-pack';
+import type { VehicleWithEngine } from '@openautoforum/brand-pack';
 import { MAKE } from '../brand.js';
 
 export const vehicles: VehicleWithEngine[] = [

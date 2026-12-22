@@ -1,4 +1,4 @@
-import type { Dealer, DealerServiceHours } from '@openauto/brand-pack';
+import type { Dealer, DealerServiceHours } from '@openautoforum/brand-pack';
 import { BRAND_DOMAIN, BRAND_NAME, MAKE } from '../brand.js';
 
 const weekday = { open: '08:00', close: '17:30' };

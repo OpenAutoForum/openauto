@@ -1,4 +1,4 @@
-import type { InventoryVehicle } from '@openauto/brand-pack';
+import type { InventoryVehicle } from '@openautoforum/brand-pack';
 import { BRAND_DOMAIN, MAKE } from '../brand.js';
 import { dealers } from './dealers.js';
 import { modelImagePath } from './images.js';

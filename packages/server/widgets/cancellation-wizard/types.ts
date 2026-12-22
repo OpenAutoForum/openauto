@@ -1,4 +1,4 @@
-import type { Appointment } from '@openauto/standards/scheduling';
+import type { Appointment } from '@openautoforum/standards/scheduling';
 
 export const WIZARD_STEPS = ['selectAppointment', 'review', 'success'] as const;
 

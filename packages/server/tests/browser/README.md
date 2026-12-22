@@ -3,8 +3,8 @@
 Run from the repository root:
 
 ```bash
-pnpm --filter @openauto/server exec playwright install chromium webkit
-pnpm --filter @openauto/server test:browser
+pnpm --filter @openautoforum/server exec playwright install chromium webkit
+pnpm --filter @openautoforum/server test:browser
 ```
 
 These tests are not part of `pnpm test` (Vitest excludes `tests/browser`).

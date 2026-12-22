@@ -1,5 +1,5 @@
-import type { BrandPack } from '@openauto/brand-pack';
-import { InventorySearchOutputSchema } from '@openauto/standards/vehicle/operations';
+import type { BrandPack } from '@openautoforum/brand-pack';
+import { InventorySearchOutputSchema } from '@openautoforum/standards/vehicle/operations';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resetActivePack } from '../../../src/pack/active-pack.js';
 import { createTestClient } from '../../../src/test-support/harness.js';

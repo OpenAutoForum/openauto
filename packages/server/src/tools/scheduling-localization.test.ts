@@ -1,6 +1,6 @@
 import type { Client } from '@modelcontextprotocol/client';
-import type { BrandPack } from '@openauto/brand-pack';
-import type { Appointment } from '@openauto/standards/scheduling';
+import type { BrandPack } from '@openautoforum/brand-pack';
+import type { Appointment } from '@openautoforum/standards/scheduling';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getMarketConfig } from '../lib/locale-config.js';
 import { getSchedulingStore, requireProvider, resetActivePack } from '../pack/active-pack.js';

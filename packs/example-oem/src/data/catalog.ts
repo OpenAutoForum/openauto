@@ -1,4 +1,4 @@
-import type { CatalogFeature, CatalogFeatures, CatalogModel, CatalogVersion } from '@openauto/brand-pack';
+import type { CatalogFeature, CatalogFeatures, CatalogModel, CatalogVersion } from '@openautoforum/brand-pack';
 import { MAKE } from '../brand.js';
 
 const MODEL_YEAR = 2025;

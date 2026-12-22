@@ -1,4 +1,4 @@
-import { BrandPackConfigSchema, loadBrandPack, PACK_API_VERSION } from '@openauto/brand-pack';
+import { BrandPackConfigSchema, loadBrandPack, PACK_API_VERSION } from '@openautoforum/brand-pack';
 import { errorMessage } from '../errors.js';
 import { importPack } from '../lib/pack-loader.js';
 

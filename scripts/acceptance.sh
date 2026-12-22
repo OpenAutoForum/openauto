@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publishes the 5 public packages to a throwaway local Verdaccio and proves that
-# `npx @openauto/cli start` works from a clean container with no workspace mounted.
+# `npx @openautoforum/cli start` works from a clean container with no workspace mounted.
 #
 # Usage: scripts/acceptance.sh [--tunnel]
 set -euo pipefail
@@ -70,7 +70,7 @@ uplinks:
   npmjs:
     url: https://registry.npmjs.org/
 packages:
-  '@openauto/*':
+  '@openautoforum/*':
     access: $all
     publish: $authenticated
   '**':
@@ -113,10 +113,10 @@ step "Building"
 pnpm build
 
 step "Publishing to ${REGISTRY}"
-SCOPE_REGISTRY="$(pnpm config get @openauto:registry 2>/dev/null || true)"
+SCOPE_REGISTRY="$(pnpm config get @openautoforum:registry 2>/dev/null || true)"
 case "$SCOPE_REGISTRY" in
 	""|undefined|"http://localhost:4873/") ;;
-	*) die "@openauto:registry resolves to ${SCOPE_REGISTRY}; refusing to publish" ;;
+	*) die "@openautoforum:registry resolves to ${SCOPE_REGISTRY}; refusing to publish" ;;
 esac
 [ "$REGISTRY" = "http://localhost:4873" ] || die "refusing to publish to ${REGISTRY}"
 for p in "${PACKAGES[@]}"; do
@@ -126,22 +126,22 @@ done
 
 step "Checking workspace:* rewrites in published manifests"
 for name in standards brand-pack server example-oem cli; do
-	manifest="$(curl -fsS "${REGISTRY}/@openauto%2f${name}/${VERSION}")"
-	if printf '%s' "$manifest" | grep -q 'workspace:'; then die "@openauto/${name} still contains workspace: ranges"; fi
+	manifest="$(curl -fsS "${REGISTRY}/@openautoforum%2f${name}/${VERSION}")"
+	if printf '%s' "$manifest" | grep -q 'workspace:'; then die "@openautoforum/${name} still contains workspace: ranges"; fi
 	printf '%s' "$manifest" | node -e '
 		let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
 			const m=JSON.parse(s);
-			const deps=Object.entries({...m.dependencies}).filter(([k])=>k.startsWith("@openauto/"));
+			const deps=Object.entries({...m.dependencies}).filter(([k])=>k.startsWith("@openautoforum/"));
 			console.log(m.name+"@"+m.version, deps.map(([k,v])=>k+"@"+v).join(", ")||"(no internal deps)");
 			for(const [k,v] of deps) if(v!==process.argv[1]) {console.error("unexpected range "+k+"@"+v);process.exit(1)}
-		})' "$VERSION" || die "bad internal dependency range in @openauto/${name}"
+		})' "$VERSION" || die "bad internal dependency range in @openautoforum/${name}"
 done
 
 step "Running the CLI from a clean node:24-alpine container (${MODE})"
 cat >"${TMP}/inner.sh" <<'EOF'
 set -eu
 REG="http://${VERDACCIO}:4873"
-CLI="@openauto/cli@${VERSION}"
+CLI="@openautoforum/cli@${VERSION}"
 export npm_config_update_notifier=false
 npx --yes --registry "$REG" "$CLI" --help >/dev/null
 echo "npx resolved ${CLI} from ${REG}"

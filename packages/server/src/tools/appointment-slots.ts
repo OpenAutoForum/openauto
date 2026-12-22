@@ -5,7 +5,7 @@ import {
 	GetAppointmentsOutputSchema,
 	GetAvailableSlotsInputSchema,
 	GetAvailableSlotsOutputSchema,
-} from '@openauto/standards/scheduling/operations';
+} from '@openautoforum/standards/scheduling/operations';
 import {
 	canonicalizeSelections,
 	getDealerTimezone,

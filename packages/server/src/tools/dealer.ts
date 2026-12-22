@@ -1,8 +1,8 @@
 import { registerAppTool } from '@modelcontextprotocol/ext-apps/server';
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { Dealer as PackDealer } from '@openauto/brand-pack';
-import type { Dealer } from '@openauto/standards/dealer';
-import { DealerSearchInputSchema, DealerSearchOutputSchema } from '@openauto/standards/dealer/operations';
+import type { Dealer as PackDealer } from '@openautoforum/brand-pack';
+import type { Dealer } from '@openautoforum/standards/dealer';
+import { DealerSearchInputSchema, DealerSearchOutputSchema } from '@openautoforum/standards/dealer/operations';
 import { z } from 'zod';
 import { backendMessage } from '../lib/backend-i18n.js';
 import { createMCPErrorResponse, ERROR_CODES } from '../lib/errors.js';

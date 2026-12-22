@@ -1,4 +1,4 @@
-// esbuild config for @openauto/brand-pack: per-file ESM output, dependencies stay external.
+// esbuild config for @openautoforum/brand-pack: per-file ESM output, dependencies stay external.
 import { glob } from 'node:fs/promises';
 import * as esbuild from 'esbuild';
 

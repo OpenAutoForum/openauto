@@ -1,9 +1,9 @@
-import type { BrandPack, CatalogFeatures, CatalogModel, CatalogVersion } from '@openauto/brand-pack';
+import type { BrandPack, CatalogFeatures, CatalogModel, CatalogVersion } from '@openautoforum/brand-pack';
 import {
 	CompareProductsOutputSchema,
 	GetProductTrimsOutputSchema,
 	SearchProductsOutputSchema,
-} from '@openauto/standards/comparison/operations';
+} from '@openautoforum/standards/comparison/operations';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CATALOG_PHOTO_GUIDANCE, CATALOG_WIDGET_DUPLICATION_DO_NOT_SAY } from '../lib/posture.js';
 import { resetActivePack } from '../pack/active-pack.js';

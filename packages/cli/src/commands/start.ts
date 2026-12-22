@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto';
 import type { Server } from 'node:http';
 import { createAdaptorServer } from '@hono/node-server';
-import { BrandPackError, isSupportedLocale, loadBrandPack, unsupportedLocaleMessage } from '@openauto/brand-pack';
-import { createApp as serverCreateApp } from '@openauto/server';
+import { BrandPackError, isSupportedLocale, loadBrandPack, unsupportedLocaleMessage } from '@openautoforum/brand-pack';
+import { createApp as serverCreateApp } from '@openautoforum/server';
 import { CliError, interrupted } from '../errors.js';
 import { renderBanner } from '../lib/banner.js';
 import { isLoopbackHost, isWildcardHost } from '../lib/hosts.js';

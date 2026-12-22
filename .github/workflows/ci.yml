@@ -35,10 +35,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Verify third-party notices
+        run: pnpm notices && git diff --exit-code -- THIRD_PARTY_NOTICES.md
       - run: pnpm build
       - name: Generated JSON Schema is up to date
         run: |
-          pnpm --filter @openauto/standards generate:json-schema
+          pnpm --filter @openautoforum/standards generate:json-schema
           git diff --exit-code packages/standards/src/json-schema
       - run: pnpm typecheck
       - run: pnpm lint
@@ -84,8 +86,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       # A no-op while the image tag matches; downloads the browsers if @playwright/test moved ahead of it.
-      - run: pnpm --filter @openauto/server exec playwright install chromium webkit
-      - run: pnpm --filter @openauto/server exec playwright test --config tests/browser/playwright.config.ts $PROJECTS
+      - run: pnpm --filter @openautoforum/server exec playwright install chromium webkit
+      - run: pnpm --filter @openautoforum/server exec playwright test --config tests/browser/playwright.config.ts $PROJECTS
 
   # Widget end-to-end tests (sunpeak inspector + Playwright). Runs in the official Playwright image (keep the tag equal to the
   # @playwright/test version in e2e/apps/package.json) so the visual baselines, generated in the same image,

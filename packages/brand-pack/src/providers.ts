@@ -1,5 +1,5 @@
-import type { Appointment, AppointmentUpdates } from '@openauto/standards/scheduling';
-import type { BookAppointmentInput } from '@openauto/standards/scheduling/operations';
+import type { Appointment, AppointmentUpdates } from '@openautoforum/standards/scheduling';
+import type { BookAppointmentInput } from '@openautoforum/standards/scheduling/operations';
 import type { BrandPackConfig, BrandPackConfigInput, OpenAutoModule } from './config.js';
 import type {
 	Advisor,

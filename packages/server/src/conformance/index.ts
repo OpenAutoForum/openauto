@@ -7,9 +7,9 @@ import {
 	loadBrandPack,
 	type OpenAutoModule,
 	type VehicleWithEngine,
-} from '@openauto/brand-pack';
-import { SearchProductsOutputSchema } from '@openauto/standards/comparison/operations';
-import { DealerSearchOutputSchema } from '@openauto/standards/dealer/operations';
+} from '@openautoforum/brand-pack';
+import { SearchProductsOutputSchema } from '@openautoforum/standards/comparison/operations';
+import { DealerSearchOutputSchema } from '@openautoforum/standards/dealer/operations';
 import {
 	BookAppointmentOutputSchema,
 	CancelAppointmentOutputSchema,
@@ -17,8 +17,11 @@ import {
 	GetServiceOptionsOutputSchema,
 	StartBookingOutputSchema,
 	UpdateAppointmentOutputSchema,
-} from '@openauto/standards/scheduling/operations';
-import { InventoryGetListingOutputSchema, InventorySearchOutputSchema } from '@openauto/standards/vehicle/operations';
+} from '@openautoforum/standards/scheduling/operations';
+import {
+	InventoryGetListingOutputSchema,
+	InventorySearchOutputSchema,
+} from '@openautoforum/standards/vehicle/operations';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { getSchedulingStore, resetActivePack } from '../pack/active-pack.js';
 import { createInMemoryClient } from './client.js';

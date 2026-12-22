@@ -6,7 +6,7 @@ How to build, run, test and self-host Open Auto from a checkout of this reposito
 
 ## Run from a checkout
 
-Requires Node.js 24 or newer and git. The packages are not on npm yet, so run it from a checkout:
+Requires Node.js 24 or newer and git. To run from a checkout:
 
 ```bash
 git clone https://github.com/OpenAutoForum/openauto.git
@@ -33,7 +33,7 @@ Without `--tunnel` (`pnpm start`) the server listens on `http://127.0.0.1:3200` 
 ```bash
 pnpm openauto smoke http://127.0.0.1:3200          # checks a running server's tools and widgets
 pnpm openauto oauth-smoke http://127.0.0.1:3200    # checks the demo sign-in flow
-pnpm openauto pack validate @openauto/example-oem
+pnpm openauto pack validate @openautoforum/example-oem
 pnpm openauto --help
 ```
 
@@ -72,7 +72,7 @@ pnpm lint
 pnpm format            # check; use pnpm format:fix to apply
 pnpm test              # unit and integration tests, plus script tests
 pnpm scan              # content scan (skipped with a notice unless you have the private denylist)
-pnpm --filter @openauto/server test:browser   # widget browser tests (Playwright)
+pnpm --filter @openautoforum/server test:browser   # widget browser tests (Playwright)
 pnpm test:apps         # widget E2E through the ChatGPT and Claude host runtimes (sunpeak + Playwright)
 ```
 
@@ -80,7 +80,7 @@ pnpm test:apps         # widget E2E through the ChatGPT and Claude host runtimes
 
 The content scan checks for terms on a private denylist that only maintainers hold. Without it, `pnpm scan` and the hooks print a notice and pass; CI runs the full scan on pull requests from this repository, and the release job runs it again before publishing.
 
-The browser suite needs Playwright browsers: `pnpm --filter @openauto/server exec playwright install`.
+The browser suite needs Playwright browsers: `pnpm --filter @openautoforum/server exec playwright install`.
 
 ## Widget tests
 
@@ -121,7 +121,7 @@ Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](ht
 2. Start the demo server and keep this terminal open. The command builds the current checkout and serves its widget assets through a Cloudflare Quick Tunnel. Use only the fictional example pack for this public tunnel.
 
    ```bash
-   pnpm start --tunnel --host 127.0.0.1 --port 3392 --pack @openauto/example-oem
+   pnpm start --tunnel --host 127.0.0.1 --port 3392 --pack @openautoforum/example-oem
    ```
 
 3. Open `/health` on the printed tunnel origin and confirm that it returns `"status":"ok"`. In ChatGPT on the web, open **Plugins → + → Add custom MCP server** and enter the server's printed MCP URL, including `/mcp`. Name the plugin exactly **`openauto-live`**, choose **OAuth**, then create and install it. When prompted, connect with `avery.holloway@example.com` and any demo password. The registered-vehicles scenario uses Avery’s two demo vehicles. Each new Quick Tunnel gets a new URL. Point the plugin to the current URL or recreate it with the same name before rerunning the suite.
@@ -152,11 +152,11 @@ Keep `@babel/core` on 7.x in `packages/server`: React Compiler 1.0 (`babel-plugi
 
 | Package | Purpose |
 | --- | --- |
-| `@openauto/standards` | Zod schemas and operation contracts shared by every package (the published language). |
-| `@openauto/brand-pack` | Brand pack config schema, provider interfaces, `defineBrandPack`, `fromData`, `loadBrandPack`. |
-| `@openauto/server` | MCP server, mock OAuth, tools and widgets for the active pack; `@openauto/server/conformance` test suite. |
-| `@openauto/cli` | The `openauto` command: `start`, `pack validate`, `smoke`, `oauth-smoke`. |
-| `@openauto/example-oem` | Fictional demo brand pack, used as the default and as a template. |
+| `@openautoforum/standards` | Zod schemas and operation contracts shared by every package (the published language). |
+| `@openautoforum/brand-pack` | Brand pack config schema, provider interfaces, `defineBrandPack`, `fromData`, `loadBrandPack`. |
+| `@openautoforum/server` | MCP server, mock OAuth, tools and widgets for the active pack; `@openautoforum/server/conformance` test suite. |
+| `@openautoforum/cli` | The `openauto` command: `start`, `pack validate`, `smoke`, `oauth-smoke`. |
+| `@openautoforum/example-oem` | Fictional demo brand pack, used as the default and as a template. |
 
 ## Self-hosting with Docker
 
@@ -165,7 +165,7 @@ docker build -t openauto .
 docker run -p 3200:3200 -e BASE_URL=https://demo.your-host.example -e JWT_SECRET=$(openssl rand -hex 32) openauto
 ```
 
-The image runs as the unprivileged `node` user and binds `0.0.0.0` inside the container. Configure it with environment variables: `PORT` (default 3200), `PACK` (default `@openauto/example-oem`), `BASE_URL` (the public URL used for OAuth and widgets; it cannot be combined with `--tunnel`), `JWT_SECRET` and, optionally, `OPEN_AUTO_LOCALE`, `OPEN_AUTO_MODULES` and `DEALER_SEARCH_SCOPE`. `start` refuses a non-loopback `BASE_URL` without `JWT_SECRET`, because the built-in demo secret is public; keep the secret stable across restarts so connector sign-ins survive. Outside Docker, `OPENAUTO_HOST` sets the bind address (same as `--host`). To try it locally:
+The image runs as the unprivileged `node` user and binds `0.0.0.0` inside the container. Configure it with environment variables: `PORT` (default 3200), `PACK` (default `@openautoforum/example-oem`), `BASE_URL` (the public URL used for OAuth and widgets; it cannot be combined with `--tunnel`), `JWT_SECRET` and, optionally, `OPEN_AUTO_LOCALE`, `OPEN_AUTO_MODULES` and `DEALER_SEARCH_SCOPE`. `start` refuses a non-loopback `BASE_URL` without `JWT_SECRET`, because the built-in demo secret is public; keep the secret stable across restarts so connector sign-ins survive. Outside Docker, `OPENAUTO_HOST` sets the bind address (same as `--host`). To try it locally:
 
 ```bash
 docker run -p 127.0.0.1:3200:3200 -e BASE_URL=http://localhost:3200 openauto
@@ -188,7 +188,7 @@ Every change to a public package needs a changeset:
 pnpm changeset
 ```
 
-The five public packages (`@openauto/standards`, `@openauto/brand-pack`, `@openauto/server`, `@openauto/example-oem`, `@openauto/cli`) are versioned together.
+The five public packages (`@openautoforum/standards`, `@openautoforum/brand-pack`, `@openautoforum/server`, `@openautoforum/example-oem`, `@openautoforum/cli`) are versioned together.
 
 ## Content hygiene
 
@@ -208,7 +208,7 @@ To build packs against unpublished changes (for example in a separate repository
 
 ```bash
 pnpm registry:local   # starts Verdaccio 6.11.1 on http://localhost:4873 in the background; idempotent
-pnpm publish:local    # builds and publishes @openauto/*@0.0.0-local.<shortsha>[.<epoch>] under the `local` dist-tag
+pnpm publish:local    # builds and publishes @openautoforum/*@0.0.0-local.<shortsha>[.<epoch>] under the `local` dist-tag
 ```
 
-Storage persists in `~/.openauto/verdaccio` (log: `verdaccio.log`). The version gets an epoch suffix when the working tree is dirty. `package.json` files are restored afterwards and the script fails if `git status --porcelain` changed. Consumers set `@openauto:registry=http://localhost:4873` and depend on `@openauto/<name>@local`. Verdaccio 6.11 needs Node 24 or newer. Nothing is ever published to npm by these scripts.
+Storage persists in `~/.openauto/verdaccio` (log: `verdaccio.log`). The version gets an epoch suffix when the working tree is dirty. `package.json` files are restored afterwards and the script fails if `git status --porcelain` changed. Consumers set `@openautoforum:registry=http://localhost:4873` and depend on `@openautoforum/<name>@local`. Verdaccio 6.11 needs Node 24 or newer. Nothing is ever published to npm by these scripts.

@@ -1,4 +1,4 @@
-import { AppointmentTimeSlotsSchema } from '@openauto/standards/scheduling';
+import { AppointmentTimeSlotsSchema } from '@openautoforum/standards/scheduling';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateTimeSlots, isFutureAppointment } from './time-slot-generator.js';
 

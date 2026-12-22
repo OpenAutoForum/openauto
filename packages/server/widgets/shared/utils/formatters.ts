@@ -1,4 +1,4 @@
-import type { MetricValue } from '@openauto/standards/shared';
+import type { MetricValue } from '@openautoforum/standards/shared';
 import { getLocaleConfig, type LocaleConfig } from '../../../src/lib/locale-shared.js';
 
 export type { LocaleConfig };

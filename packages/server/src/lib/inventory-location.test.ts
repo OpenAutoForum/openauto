@@ -1,4 +1,4 @@
-import type { Customer } from '@openauto/brand-pack';
+import type { Customer } from '@openautoforum/brand-pack';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import zipcodes from 'zipcodes';
 import { activatePack, requireProvider, resetActivePack } from '../pack/active-pack.js';

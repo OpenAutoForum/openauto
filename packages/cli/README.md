@@ -1,4 +1,4 @@
-# @openauto/cli
+# @openautoforum/cli
 
 The `openauto` command for [Open Auto](https://github.com/OpenAutoForum/openauto): start a demo MCP server for agentic retail automotive experiences, optionally behind a public HTTPS tunnel, validate brand packs and smoke-test deployments.
 
@@ -7,12 +7,12 @@ Requires Node.js 24 or newer.
 ## Quick start
 
 ```bash
-npx @openauto/cli start --tunnel
+npx @openautoforum/cli start --tunnel
 ```
 
-This starts the server with the fictional demo brand (`@openauto/example-oem`), opens a Cloudflare Quick Tunnel and prints the MCP URL and the demo accounts. Add the MCP URL to ChatGPT as a connector with OAuth authentication and sign in with a demo account; any password works. See the [repository README](https://github.com/OpenAutoForum/openauto#connect-to-chatgpt) for the steps and the Quick Tunnel limits.
+This starts the server with the fictional demo brand (`@openautoforum/example-oem`), opens a Cloudflare Quick Tunnel and prints the MCP URL and the demo accounts. Add the MCP URL to ChatGPT as a connector with OAuth authentication and sign in with a demo account; any password works. See the [repository README](https://github.com/OpenAutoForum/openauto#connect-to-chatgpt) for the steps and the Quick Tunnel limits.
 
-Without `--tunnel` the server listens on `http://127.0.0.1:3200` only. To install the command instead of using `npx`: `npm install -g @openauto/cli`.
+Without `--tunnel` the server listens on `http://127.0.0.1:3200` only. To install the command instead of using `npx`: `npm install -g @openautoforum/cli`.
 
 ## Commands
 
@@ -35,7 +35,7 @@ openauto --help
 | Variable | Meaning |
 | --- | --- |
 | `PORT` | Port to listen on (default `3200`); `--port` wins. |
-| `PACK` | Brand pack package or path (default `@openauto/example-oem`); `--pack` wins. |
+| `PACK` | Brand pack package or path (default `@openautoforum/example-oem`); `--pack` wins. |
 | `OPENAUTO_HOST` | Address to bind (default `127.0.0.1`); `--host` wins. |
 | `BASE_URL` | Public URL used for OAuth and widgets; `--base-url` wins. Ignored with `--tunnel`. |
 | `JWT_SECRET` | Signing secret for the mock OAuth tokens. Required with a non-loopback base URL; generate one with `openssl rand -hex 32`. |

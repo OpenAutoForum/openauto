@@ -1,5 +1,5 @@
 import type { Client } from '@modelcontextprotocol/client';
-import { StartCancellationOutputSchema } from '@openauto/standards/scheduling/operations';
+import { StartCancellationOutputSchema } from '@openautoforum/standards/scheduling/operations';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getSchedulingStore, resetActivePack } from '../pack/active-pack.js';
 import { createTestClient } from '../test-support/harness.js';

@@ -245,7 +245,7 @@ describe('main', () => {
 
 	it('pack validate exits 0 for the example pack', async () => {
 		const t = io();
-		expect(await main(['pack', 'validate', '@openauto/example-oem'], t.io)).toBe(0);
+		expect(await main(['pack', 'validate', '@openautoforum/example-oem'], t.io)).toBe(0);
 		expect(t.out.join('\n')).toContain('✓');
 	});
 

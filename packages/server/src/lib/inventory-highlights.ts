@@ -2,8 +2,8 @@ import {
 	type InventoryHighlightPolicy,
 	InventoryHighlightPolicySchema,
 	type InventoryVehicle,
-} from '@openauto/brand-pack';
-import { InventoryHighlightSchema, type InventoryHighlight } from '@openauto/standards/vehicle';
+} from '@openautoforum/brand-pack';
+import { InventoryHighlightSchema, type InventoryHighlight } from '@openautoforum/standards/vehicle';
 import { createLogger } from './logger.js';
 
 const logger = createLogger('inventory-highlights');

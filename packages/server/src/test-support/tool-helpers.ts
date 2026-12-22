@@ -1,5 +1,5 @@
 import type { Client } from '@modelcontextprotocol/client';
-import type { BrandPack } from '@openauto/brand-pack';
+import type { BrandPack } from '@openautoforum/brand-pack';
 
 type ToolResult = Awaited<ReturnType<Client['callTool']>>;
 

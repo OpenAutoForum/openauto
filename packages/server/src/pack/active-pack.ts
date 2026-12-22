@@ -4,7 +4,7 @@ import {
 	type LoadedBrandPack,
 	loadBrandPack,
 	type SchedulingStore,
-} from '@openauto/brand-pack';
+} from '@openautoforum/brand-pack';
 import { createInMemorySchedulingStore } from '../data/appointment-store.js';
 import { parseDealerSearchScope } from '../lib/dealer-search-scope.js';
 import { createLogger } from '../lib/logger.js';

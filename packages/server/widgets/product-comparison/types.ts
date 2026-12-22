@@ -1,5 +1,9 @@
 import type React from 'react';
-import type { ComparisonCategory, ComparisonCategoryType, ComparisonVehicle } from '@openauto/standards/comparison';
+import type {
+	ComparisonCategory,
+	ComparisonCategoryType,
+	ComparisonVehicle,
+} from '@openautoforum/standards/comparison';
 
 // Maps focusCategory slug to catalog feature name substrings to look for (first match wins).
 export const FOCUS_FEATURE_HINTS: Record<ComparisonCategoryType, string[]> = {

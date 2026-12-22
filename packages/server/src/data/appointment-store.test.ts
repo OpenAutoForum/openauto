@@ -1,6 +1,6 @@
-import { AppointmentSchema } from '@openauto/standards/scheduling';
-import type { BookAppointmentInput } from '@openauto/standards/scheduling/operations';
-import type { SchedulingStore } from '@openauto/brand-pack';
+import { AppointmentSchema } from '@openautoforum/standards/scheduling';
+import type { BookAppointmentInput } from '@openautoforum/standards/scheduling/operations';
+import type { SchedulingStore } from '@openautoforum/brand-pack';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createInMemorySchedulingStore } from './appointment-store.js';
 
