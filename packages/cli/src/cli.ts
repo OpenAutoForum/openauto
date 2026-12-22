@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { type ParseArgsOptionsConfig, parseArgs } from 'node:util';
 import { runtimeConfigFromEnv } from '@openautoforum/server';
@@ -19,6 +20,7 @@ export const DEFAULT_PACK = '@openautoforum/example-oem';
 export const DEFAULT_PORT = 3200;
 
 const USAGE = `Usage:
+  openauto --version | -v
   openauto start [--pack <pkg>] [--port ${DEFAULT_PORT}] [--locale <tag>] [--tunnel]
                   [--host <addr>] [--base-url <url>] [--tunnel-url <url>]
   openauto pack validate <pkg>
@@ -219,6 +221,10 @@ async function run(argv: string[], io: CliIo): Promise<number> {
 				io,
 			);
 		}
+		case '--version':
+		case '-v':
+			io.stdout(createRequire(import.meta.url)('../package.json').version);
+			return 0;
 		case undefined:
 		case 'help':
 		case '--help':

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { describe, expect, it, vi } from 'vitest';
 import { main } from './cli.js';
@@ -29,6 +30,14 @@ function io(env: Record<string, string> = {}) {
 }
 
 describe('main', () => {
+	it.each(['--version', '-v'])('prints only the installed CLI version for %s', async (flag) => {
+		const t = io();
+		const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+		expect(await main([flag], t.io)).toBe(0);
+		expect(t.out).toEqual([manifest.version]);
+		expect(t.err).toEqual([]);
+	});
+
 	it('prints a CliError as one line without a stack trace and exits 1', async () => {
 		const t = io();
 		const code = await main(['start', '--port', 'nope'], {
