@@ -37,8 +37,7 @@ export const STEP_CONFIG: Record<WizardStepId, WizardStep> = {
 };
 
 /**
- * Vehicle shape sourced from @openautoforum/mock-data brand exports. Mirrored
- * locally so the widget bundle does not import from the server package.
+ * Mirror the vehicle fields locally so the widget bundle does not import the server package.
  */
 export interface Vehicle {
 	vin: string;

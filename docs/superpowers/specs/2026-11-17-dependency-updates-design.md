@@ -44,7 +44,7 @@ Security and stability. Bring every dependency in the monorepo to its latest ver
 - Playwright container `mcr.microsoft.com/playwright:v1.65.0-noble` must match the resolved `@playwright/test` version (visual baselines are byte-exact).
 - Docker base `node:22.23-alpine`; CI `node-version: 22`; `engines.node` `>=22.13.0`.
 - Repo is private; Dependabot alerts are disabled (API 404). No `dependabot.yml`.
-- Published packages (`standards`, `brand-pack`, `server`, `example-oem`, `cli`) are a changesets `fixed` group. `@openautoforum/server` exposes `vitest` as a peer (`^4.1.12`) for the conformance suite used by pack authors.
+- Published packages (`standards`, `brand-pack`, `server`, `example-oem`, `cli`) are a changesets `fixed` group. `@openauto/server` exposes `vitest` as a peer (`^4.1.12`) for the conformance suite used by pack authors.
 
 ## Approaches considered
 
@@ -87,7 +87,7 @@ Four PRs, merged in order, each branched from the updated `main` and passing the
 ### PR 3 — Toolchain
 
 - `typescript` 7, `vite` 8 + `@vitejs/plugin-react` 6, `vitest` 5, `esbuild` 0.28, `@biomejs/biome` 2.6 (run `biome migrate`, keep formatting diff in its own commit), `tsx` latest, `babel-plugin-react-compiler` latest.
-- `@openautoforum/server` peer `vitest` range moves to `^5` (breaking for pack authors' conformance setup) → changeset `minor` with a note.
+- `@openauto/server` peer `vitest` range moves to `^5` (breaking for pack authors' conformance setup) → changeset `minor` with a note.
 - If TS 7 blocks on a tool that needs the TS JS API, keep that tool's own `typescript` dependency where it resolves it, but the workspace compiles with 7.
 
 ### PR 4 — UI libraries + infra

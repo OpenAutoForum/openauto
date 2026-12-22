@@ -239,7 +239,7 @@ describe('main', () => {
 
 	it('pack validate exits 1 and lists the errors for a missing pack', async () => {
 		const t = io();
-		expect(await main(['pack', 'validate', '@openautoforum/does-not-exist'], t.io)).toBe(1);
+		expect(await main(['pack', 'validate', '@openauto/does-not-exist'], t.io)).toBe(1);
 		expect(t.out.join('\n')).toContain('✗');
 	});
 

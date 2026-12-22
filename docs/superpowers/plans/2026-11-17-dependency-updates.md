@@ -19,7 +19,7 @@
 - Changesets: published fixed group stays on 0.x. PR 1 `patch`; PRs 2 and 3 `minor` (breaking, with a migration note); PR 4 `patch`, or `minor` if a public surface changes.
 - GitHub Actions stay SHA-pinned with a `# vX.Y.Z` tag comment.
 - Commits: Conventional Commits, English, imperative. Repo history has no Jira scope, so use `chore(deps): …`, `ci(deps): …`, `feat(server): …`.
-- Quality gate per task, from the repo root: `pnpm install && pnpm build && pnpm typecheck && pnpm lint && pnpm format && pnpm test`, plus the JSON Schema drift check (`pnpm --filter @openautoforum/standards generate:json-schema && git diff --exit-code packages/standards/src/json-schema`). Tasks that touch widgets or transport also run `pnpm --filter @openautoforum/server test:browser` and `pnpm test:apps`.
+- Quality gate per task, from the repo root: `pnpm install && pnpm build && pnpm typecheck && pnpm lint && pnpm format && pnpm test`, plus the JSON Schema drift check (`pnpm --filter @openauto/standards generate:json-schema && git diff --exit-code packages/standards/src/json-schema`). Tasks that touch widgets or transport also run `pnpm --filter @openauto/server test:browser` and `pnpm test:apps`.
 - PR 2 does not merge until Weslley signs off the real-host checklist in its description.
 
 ## Review Focus
@@ -46,7 +46,7 @@
 - Test: `packages/cli/src/node-version.test.ts`
 
 - [ ] **Step 1:** Update `node-version.test.ts`: `assertNodeVersion('22.13.0')` throws `Open Auto needs Node >= 24.0.0 (found 22.13.0)`; `assertNodeVersion('24.0.0')` does not throw; the explicit-minimum case stays as is.
-- [ ] **Step 2:** Run `pnpm --filter @openautoforum/cli test -- node-version`. Expected: FAIL.
+- [ ] **Step 2:** Run `pnpm --filter @openauto/cli test -- node-version`. Expected: FAIL.
 - [ ] **Step 3:** Apply the engines, minimum constant, workflow, Dockerfile, `@types/node` and docs changes above; `pnpm install`.
 - [ ] **Step 4:** Run the quality gate. Expected: all green; fix any type error that `@types/node` 24 surfaces.
 - [ ] **Step 5:** `docker build -t openauto:node24 .` succeeds (skip with a note in the PR if Docker is unavailable).
@@ -109,9 +109,9 @@ Import mapping (all from the v2 package root, no deep paths):
 - Tool handler second argument: v1 `extra` → v2 context; auth is `ctx.http.authInfo`. `getAuthInfo` in `request-context.ts` takes the v2 context type and reads it there; locale `_meta` reading moves to wherever v2 exposes request `_meta` on the context.
 
 - [ ] **Step 1:** Update `request-context.test.ts` to build the v2 context shape (auth under `http.authInfo`) and keep its existing assertions.
-- [ ] **Step 2:** Run `pnpm --filter @openautoforum/server test -- request-context`. Expected: FAIL.
+- [ ] **Step 2:** Run `pnpm --filter @openauto/server test -- request-context`. Expected: FAIL.
 - [ ] **Step 3:** Swap dependencies, apply the import mapping and the context change, update the conformance in-memory client to v2.
-- [ ] **Step 4:** Run `pnpm --filter @openautoforum/server typecheck && pnpm --filter @openautoforum/server test`. Expected: green, with `app.ts` still failing only where Task 5 replaces the transport (stub-compile is acceptable only if Tasks 4 and 5 land in one commit).
+- [ ] **Step 4:** Run `pnpm --filter @openauto/server typecheck && pnpm --filter @openauto/server test`. Expected: green, with `app.ts` still failing only where Task 5 replaces the transport (stub-compile is acceptable only if Tasks 4 and 5 land in one commit).
 - [ ] **Step 5:** Commit `feat(server): migrate tools to MCP SDK v2 and ext-apps 2` (squash with Task 5 if `app.ts` cannot compile in between).
 
 ### Task 5: Serve 2026-07-28 and 2025-era clients over Hono
@@ -137,7 +137,7 @@ Shape (decided):
   - `authenticated tools/call on an auth-gated tool sees the token claims; unauthenticated gets the auth challenge result` (Review Focus 2; reuse the bearer token helper from `app.test.ts`)
   - `Host equal to the BASE_URL host passes; Host evil.example on a loopback bind gets 403` (Review Focus 4)
 - [ ] **Step 2:** In `app.transport-errors.test.ts`, bump the `initialize` fixture to `2025-11-25` and add `modern request with protocol version 1999-01-01 returns 400 with error code -32022` (Review Focus 3). Keep the 406 and 404 cases.
-- [ ] **Step 3:** Run `pnpm --filter @openautoforum/server test -- app.`. Expected: new tests FAIL.
+- [ ] **Step 3:** Run `pnpm --filter @openauto/server test -- app.`. Expected: new tests FAIL.
 - [ ] **Step 4:** Implement the route as decided above.
 - [ ] **Step 5:** Run the quality gate plus `test:browser` and `test:apps`. Expected: green.
 - [ ] **Step 6:** Commit `feat(server): serve MCP 2026-07-28 alongside 2025-era clients`.
@@ -149,7 +149,7 @@ Shape (decided):
 - Test: `packages/server/tests/browser/*`, `e2e/apps/tests/*`
 
 - [ ] **Step 1:** Apply the ext-apps 2.x client API changes from its changelog.
-- [ ] **Step 2:** Run `pnpm build && pnpm --filter @openautoforum/server test:browser && pnpm test:apps`. Expected: green; no widget test edited to pass unless the changelog documents the behaviour change (note it in the PR).
+- [ ] **Step 2:** Run `pnpm build && pnpm --filter @openauto/server test:browser && pnpm test:apps`. Expected: green; no widget test edited to pass unless the changelog documents the behaviour change (note it in the PR).
 - [ ] **Step 3:** Commit `feat(server): move widgets to ext-apps 2`.
 
 ### Task 7: CLI smoke proves both eras; changeset; open PR 2
@@ -162,7 +162,7 @@ Shape (decided):
 - Test: `packages/cli/src/commands/smoke.test.ts`, `oauth-smoke.test.ts`
 
 - [ ] **Step 1:** Add `smoke passes when the server offers 2026-07-28` and `smoke fails naming 2026-07-28 when discover does not offer it` to `smoke.test.ts` (mirror for `oauth-smoke.test.ts`).
-- [ ] **Step 2:** Run `pnpm --filter @openautoforum/cli test -- smoke`. Expected: FAIL.
+- [ ] **Step 2:** Run `pnpm --filter @openauto/cli test -- smoke`. Expected: FAIL.
 - [ ] **Step 3:** Implement the discover check.
 - [ ] **Step 4:** Run the quality gate and `scripts/acceptance.sh` (needs Docker). Expected: green.
 - [ ] **Step 5:** Commit `feat(cli): check MCP 2026-07-28 support in smoke tests`; add the changeset in `chore: add changeset for MCP SDK v2`.

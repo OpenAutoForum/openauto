@@ -84,7 +84,7 @@ The browser suite needs Playwright browsers: `pnpm --filter @openautoforum/serve
 
 ## Widget tests
 
-The widget end-to-end tests use [sunpeak](https://sunpeak.ai). sunpeak is a dev dependency of the private workspace package `e2e/apps` (`@openautoforum/e2e-apps`, declared in [`e2e/apps/package.json`](../e2e/apps/package.json)), not of the root `package.json`; the root script `pnpm test:apps` runs it through Turborepo. The specs are in [`e2e/apps/tests`](../e2e/apps/tests).
+The widget end-to-end tests use [sunpeak](https://sunpeak.ai). sunpeak is a dev dependency of the private workspace package `e2e/apps` (`@openauto/e2e-apps`, declared in [`e2e/apps/package.json`](../e2e/apps/package.json)), not of the root `package.json`; the root script `pnpm test:apps` runs it through Turborepo. The specs are in [`e2e/apps/tests`](../e2e/apps/tests).
 
 `e2e/apps` is never published. It drives the real server through sunpeak's inspector, which replays the ChatGPT and Claude app runtimes locally: no accounts, no API credits. Every spec runs on both hosts. It starts `packages/cli/dist/bin.js` on port 3391 with a fixed test-only `JWT_SECRET` and signs a demo-customer token, so the signed-in tools run for real against the Kestrel Motors example pack.
 
@@ -115,7 +115,7 @@ Run `pnpm test:apps:live` manually before releasing. The [Sunpeak live suite](ht
 
    ```bash
    pnpm install
-   pnpm --filter @openautoforum/e2e-apps exec playwright install chromium
+   pnpm --filter @openauto/e2e-apps exec playwright install chromium
    ```
 
 2. Start the demo server and keep this terminal open. The command builds the current checkout and serves its widget assets through a Cloudflare Quick Tunnel. Use only the fictional example pack for this public tunnel.

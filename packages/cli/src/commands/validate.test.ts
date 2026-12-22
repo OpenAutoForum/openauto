@@ -47,9 +47,9 @@ describe('validatePack', () => {
 	});
 
 	it('reports a pack that cannot be found', async () => {
-		const result = await validatePack('@openautoforum/does-not-exist', dir);
+		const result = await validatePack('@openauto/does-not-exist', dir);
 		expect(result.ok).toBe(false);
-		expect(result.errors[0]).toContain('@openautoforum/does-not-exist');
+		expect(result.errors[0]).toContain('@openauto/does-not-exist');
 	});
 
 	it('resolves an import-only package from the cwd', async () => {

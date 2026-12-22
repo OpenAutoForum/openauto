@@ -1,5 +1,5 @@
 {
-	"extends": "@openautoforum/tsconfig/node.json",
+	"extends": "@openauto/tsconfig/node.json",
 	"compilerOptions": { "noEmit": true, "types": ["node"] },
 	"include": ["*.ts", "tests/**/*.ts", "live/**/*.ts"]
 }

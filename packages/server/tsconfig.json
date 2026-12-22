@@ -1,5 +1,5 @@
 {
-	"extends": "@openautoforum/tsconfig/node.json",
+	"extends": "@openauto/tsconfig/node.json",
 	"compilerOptions": {
 		"outDir": "./dist",
 		"rootDir": "./src",

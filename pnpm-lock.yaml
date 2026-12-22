@@ -40,7 +40,7 @@ importers:
       '@openautoforum/cli':
         specifier: workspace:*
         version: link:../../packages/cli
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@playwright/test':
@@ -68,7 +68,7 @@ importers:
         specifier: workspace:*
         version: link:../standards
     devDependencies:
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       esbuild:
@@ -99,7 +99,7 @@ importers:
         specifier: workspace:*
         version: link:../server
     devDependencies:
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':
@@ -163,7 +163,7 @@ importers:
       '@hookform/resolvers':
         specifier: ^7.0.12
         version: 7.0.12(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@playwright/test':
@@ -241,7 +241,7 @@ importers:
 
   packages/standards:
     devDependencies:
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       esbuild:
@@ -271,7 +271,7 @@ importers:
       '@openautoforum/standards':
         specifier: workspace:*
         version: link:../../packages/standards
-      '@openautoforum/tsconfig':
+      '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       esbuild:

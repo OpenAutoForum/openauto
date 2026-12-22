@@ -60,7 +60,7 @@
 		"@babel/core": "^7.29.17",
 		"@formatjs/icu-messageformat-parser": "^3.5.23",
 		"@hookform/resolvers": "^7.0.12",
-		"@openautoforum/tsconfig": "workspace:*",
+		"@openauto/tsconfig": "workspace:*",
 		"@playwright/test": "^1.65.1",
 		"@rolldown/plugin-babel": "^0.3.2",
 		"@tailwindcss/vite": "^4.3.5",
