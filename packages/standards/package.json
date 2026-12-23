@@ -95,7 +95,7 @@
 	"devDependencies": {
 		"@openauto/tsconfig": "workspace:*",
 		"esbuild": "^0.28.2",
-		"typescript": "^7.0.2",
+		"typescript": "^7.1.2",
 		"vitest": "5.1.2",
 		"zod": "^4.3.6"
 	},
