@@ -37,12 +37,12 @@ importers:
 
   e2e/apps:
     devDependencies:
-      '@openautoforum/cli':
-        specifier: workspace:*
-        version: link:../../packages/cli
       '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
+      '@openautoforum/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -88,7 +88,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@4.13.26)
       '@openautoforum/brand-pack':
         specifier: workspace:*
         version: link:../brand-pack
@@ -119,7 +119,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@4.13.26)
       '@modelcontextprotocol/client':
         specifier: ^2.4.0
         version: 2.4.0
@@ -128,7 +128,7 @@ importers:
         version: 2.0.4(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(@modelcontextprotocol/server@2.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@modelcontextprotocol/hono':
         specifier: ^2.0.2
-        version: 2.0.2(@modelcontextprotocol/server@2.4.0)(hono@4.13.23)
+        version: 2.0.2(@modelcontextprotocol/server@2.4.0)(hono@4.13.26)
       '@modelcontextprotocol/server':
         specifier: ^2.4.0
         version: 2.4.0
@@ -139,8 +139,8 @@ importers:
         specifier: workspace:*
         version: link:../standards
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^4.13.26
+        version: 4.13.26
       pino:
         specifier: ^10.4.0
         version: 10.4.0
@@ -265,15 +265,15 @@ importers:
         specifier: workspace:*
         version: link:../../packages/brand-pack
     devDependencies:
+      '@openauto/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
       '@openautoforum/server':
         specifier: workspace:*
         version: link:../../packages/server
       '@openautoforum/standards':
         specifier: workspace:*
         version: link:../../packages/standards
-      '@openauto/tsconfig':
-        specifier: workspace:*
-        version: link:../../packages/tsconfig
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -2303,8 +2303,8 @@ packages:
     resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
     engines: {node: '>=16.9.0'}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   human-id@4.2.2:
@@ -3357,9 +3357,9 @@ snapshots:
       '@formatjs/icu-messageformat-parser': 3.5.23
       intl-messageformat: 12.2.1
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@4.13.26)':
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.26
 
   '@hookform/resolvers@7.0.12(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
     dependencies:
@@ -3429,16 +3429,16 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@modelcontextprotocol/hono@2.0.2(@modelcontextprotocol/server@2.4.0)(hono@4.13.23)':
+  '@modelcontextprotocol/hono@2.0.2(@modelcontextprotocol/server@2.4.0)(hono@4.13.26)':
     dependencies:
       '@modelcontextprotocol/server': 2.4.0
-      hono: 4.13.23
+      hono: 4.13.26
 
   '@modelcontextprotocol/node@2.1.2(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.23)
+      '@hono/node-server': 2.1.11(hono@4.13.26)
       '@modelcontextprotocol/server': 2.4.0
-      hono: 4.13.23
+      hono: 4.13.26
 
   '@modelcontextprotocol/server@2.4.0':
     dependencies:
@@ -4732,7 +4732,7 @@ snapshots:
 
   hono@4.13.19: {}
 
-  hono@4.13.23: {}
+  hono@4.13.26: {}
 
   human-id@4.2.2: {}
 
