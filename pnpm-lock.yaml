@@ -37,12 +37,12 @@ importers:
 
   e2e/apps:
     devDependencies:
-      '@openautoforum/cli':
-        specifier: workspace:*
-        version: link:../../packages/cli
       '@openauto/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
+      '@openautoforum/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -218,8 +218,8 @@ importers:
         specifier: ^7.93.0
         version: 7.93.0(@types/react@19.3.3)(react@19.3.1)
       react-intl:
-        specifier: ^12.2.3
-        version: 12.2.3(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^13.0.0
+        version: 13.0.0(@types/react@19.3.3)(react@19.3.1)
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
@@ -265,15 +265,15 @@ importers:
         specifier: workspace:*
         version: link:../../packages/brand-pack
     devDependencies:
+      '@openauto/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
       '@openautoforum/server':
         specifier: workspace:*
         version: link:../../packages/server
       '@openautoforum/standards':
         specifier: workspace:*
         version: link:../../packages/standards
-      '@openauto/tsconfig':
-        specifier: workspace:*
-        version: link:../../packages/tsconfig
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -716,8 +716,8 @@ packages:
   '@formatjs/icu-skeleton-parser@2.1.13':
     resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
 
-  '@formatjs/intl@6.2.1':
-    resolution: {integrity: sha512-ONOk8qLnUD0NOlWj6uSNEjeq/Ta9rJ6Z4LytoZMh2ILqXeCtlWGExgc5pYiLZ37kCBKkm3Pr365nz9Lmnhq7AQ==}
+  '@formatjs/intl@6.2.3':
+    resolution: {integrity: sha512-xvKVZ+qPcl71oWeiHETCiUCoYioxzXkG+qhiFyW+t20za1jb7NvyeQtYifCY2O8LFkb2qydfSXl+aqu1943bsw==}
 
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
@@ -2314,8 +2314,8 @@ packages:
   import-meta-resolve@4.2.0:
     resolution: {integrity: sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==}
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@13.0.0:
+    resolution: {integrity: sha512-vsGvnD+9LZNd069hpMX8kOQKFQLcoRoFhnO9bTtDUIG1oaBN1/zhk2XxmDZaEZKO0VTazCfB3MK3P6YL7B3Qrg==}
 
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
@@ -2563,8 +2563,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-intl@12.2.3:
-    resolution: {integrity: sha512-I/92NzqT4xrBe78r/cRfAjYnaMMI76bI9vriMu3ZOFQUg32bttsQKvbQHuu4cJ7xWK60WAngv/irnx5boDTA3g==}
+  react-intl@13.0.0:
+    resolution: {integrity: sha512-JWHmE/nY69LAQ82EZJVRgZLmohP5SzwLjK28sGxAMx+qoUGiGMGeRpScyaYHx+qAt0SnWnIZIGv/CiFNoBWz4w==}
     peerDependencies:
       '@types/react': '>=18.0.0'
       react: '>=18.0.0'
@@ -3351,11 +3351,11 @@ snapshots:
 
   '@formatjs/icu-skeleton-parser@2.1.13': {}
 
-  '@formatjs/intl@6.2.1':
+  '@formatjs/intl@6.2.3':
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
-      intl-messageformat: 12.2.1
+      intl-messageformat: 13.0.0
 
   '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
@@ -4738,7 +4738,7 @@ snapshots:
 
   import-meta-resolve@4.2.0: {}
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@13.0.0:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
@@ -5000,12 +5000,12 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  react-intl@12.2.3(@types/react@19.3.3)(react@19.3.1):
+  react-intl@13.0.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@formatjs/icu-messageformat-parser': 3.5.23
-      '@formatjs/intl': 6.2.1
+      '@formatjs/intl': 6.2.3
       '@types/react': 19.3.3
-      intl-messageformat: 12.2.1
+      intl-messageformat: 13.0.0
       react: 19.3.1
 
   react-remove-scroll-bar@2.3.8(@types/react@19.3.3)(react@19.3.1):
