@@ -32,12 +32,12 @@
 		"brand:render": "node scripts/render-brand.mjs"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
-		"@changesets/cli": "^3.1.0",
-		"@types/node": "^24.19.4",
-		"tsx": "^4.23.15",
-		"turbo": "2.11.13",
-		"typescript": "^7.0.2",
+		"@biomejs/biome": "2.6.11",
+		"@changesets/cli": "^3.2.0",
+		"@types/node": "^24.19.5",
+		"tsx": "^4.23.16",
+		"turbo": "2.11.17",
+		"typescript": "^7.1.2",
 		"vitest": "5.1.2"
 	},
 	"license": "Apache-2.0"

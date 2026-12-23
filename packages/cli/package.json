@@ -40,16 +40,16 @@
 		}
 	},
 	"dependencies": {
-		"@hono/node-server": "^2.1.11",
+		"@hono/node-server": "^2.1.13",
 		"@openautoforum/brand-pack": "workspace:*",
 		"@openautoforum/example-oem": "workspace:*",
 		"@openautoforum/server": "workspace:*"
 	},
 	"devDependencies": {
 		"@openauto/tsconfig": "workspace:*",
-		"@types/node": "^24.19.4",
+		"@types/node": "^24.19.5",
 		"esbuild": "^0.28.2",
-		"typescript": "^7.0.2",
+		"typescript": "^7.1.2",
 		"vitest": "5.1.2"
 	},
 	"publishConfig": {
