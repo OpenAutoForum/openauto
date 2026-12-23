@@ -1,7 +1,7 @@
 # Open Auto demo server. Build: docker build -t openauto .
 # Run:   docker run -p 3200:3200 -e BASE_URL=https://your.public.host -e JWT_SECRET=$(openssl rand -hex 32) openauto
 
-FROM node:24.23.0-alpine AS build
+FROM node:24.24.0-alpine AS build
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
 RUN corepack enable
 WORKDIR /repo
@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile \
  && pnpm build \
  && pnpm deploy --legacy --filter @openautoforum/cli --prod /app
 
-FROM node:24.23.0-alpine
+FROM node:24.24.0-alpine
 ENV NODE_ENV=production PORT=3200
 WORKDIR /app
 COPY --from=build --chown=node:node /app ./
