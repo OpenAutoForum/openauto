@@ -50,7 +50,7 @@
 		"@modelcontextprotocol/server": "^2.4.0",
 		"@openautoforum/brand-pack": "workspace:*",
 		"@openautoforum/standards": "workspace:*",
-		"hono": "^4.13.23",
+		"hono": "^5.0.3",
 		"pino": "^10.4.0",
 		"pino-pretty": "^13.0.0",
 		"zipcodes": "^8.0.0",
